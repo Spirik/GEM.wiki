@@ -32,6 +32,8 @@ Connect one terminal of each momentary switch both to its corresponding Arduino 
 
 Connect LCD screen to SparkFun Graphic LCD Serial Backpack through its 20 control pins. Connect TX pin of backpack to digital pin 8 of Arduino, connect RX pin of backpack to digital pin 9 of Arduino. Connect backpack to 5V power source and to ground (through its Vin and GND pins respectively).
 
+![](/Spirik/GEM/wiki/images/ex_GEM_01_basic_bb_edited_1776.png)
+
 ## Use
 
-This test bench is compatible with the examples supplied with the GEM library (if not stated otherwise). After compiling and uploading sketch to Arduino, wait while LCD screen boots and menu is being initialized and drawn to the screen. See description of the specific example for details.
+This test bench is compatible with the [examples](https://github.com/Spirik/GEM/tree/master/examples) supplied with the GEM library (if not stated otherwise). After compiling and uploading sketch to Arduino, wait while LCD screen boots and menu is being initialized and drawn to the screen. See description of the specific example for details.
