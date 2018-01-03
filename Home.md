@@ -2,4 +2,5 @@ Welcome to the GEM wiki!
 
 This wiki extends the information provided in [Readme](https://github.com/Spirik/GEM/blob/master/README.md) and provides additional documentation for [examples](https://github.com/Spirik/GEM/tree/master/examples) supplied with the library.
 
-* [[Initial setup|Initial-setup]]: updating backpack's firmware.
+* [[Initial setup|Initial-setup]] (updating backpack's firmware)
+* [[Test bench|Test-bench]] (project configuration used with examples)
