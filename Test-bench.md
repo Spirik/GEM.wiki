@@ -24,6 +24,8 @@ Schematic is simple. Each switch is connected to the input pin 2 to 7 of Arduino
 
 SparkFun Graphic LCD Serial Backpack is attached to LCD screen and connected to the 5V power source and to digital pins 8 and 9 of Arduino for serial communication via SoftwareSerial library.
 
+![](/Spirik/GEM/wiki/images/ex_GEM_01_basic_schem_edited_1400.png)
+
 ## Breadboard
 
 Connect one terminal of each momentary switch both to its corresponding Arduino input pin (2, 3, 4, 5, 6, 7) and to ground through 10kOhm pulldown resistor. Connect the opposite terminal to 5V.
