@@ -1,3 +1,5 @@
+![](/Spirik/GEM/wiki/images/test-bench_GEM_hero_edited_1400.jpg)
+
 The following basic configuration can be prepared in order to follow along with the examples provided with the library.
 
 * [About](#about)
