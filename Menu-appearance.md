@@ -41,5 +41,32 @@ GEM menu(glcd[, menuPointerType[, menuItemsPerScreen[, menuItemHeight[, menuPage
 
 ## Examples
 
-![](/Spirik/GEM/wiki/images/customization-1400.gif)
+![](/Spirik/GEM/wiki/images/gem-customization-canvas-01-1400.jpg)
 
+***
+
+![](/Spirik/GEM/wiki/images/gem-customization-canvas-02-1400.jpg)
+
+***
+
+![](/Spirik/GEM/wiki/images/gem-customization-canvas-03-1400.jpg)
+
+***
+
+![](/Spirik/GEM/wiki/images/gem-customization-canvas-04-1400.jpg)
+
+***
+
+![](/Spirik/GEM/wiki/images/gem-customization-canvas-05-1400.jpg)
+
+***
+
+![](/Spirik/GEM/wiki/images/gem-customization-canvas-06-1400.jpg)
+
+***
+
+![](/Spirik/GEM/wiki/images/gem-customization-canvas-07-1400.jpg)
+
+***
+
+![](/Spirik/GEM/wiki/images/gem-customization-canvas-08-1400.jpg)
