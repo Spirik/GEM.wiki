@@ -4,3 +4,5 @@ This wiki extends the information provided in [Readme](https://github.com/Spirik
 
 * [[Initial setup|Initial-setup]] (updating backpack's firmware)
 * [[Test bench|Test-bench]] (project configuration used with examples)
+* Customization:
+  * [[Menu appearance|Menu-appearance]] (font size, menu item's height, etc.)
