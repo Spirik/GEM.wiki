@@ -1,10 +1,12 @@
-Appearance of the menu can be slightly customized by adjusting options passed to `GEM` constructor:
+Appearance of the menu can be customized by adjusting options passed to `GEM` constructor:
 
 ```cpp
 GEM menu(glcd[, menuPointerType[, menuItemsPerScreen[, menuItemHeight[, menuPageScreenTopOffset[, menuValuesLeftOffset]]]]]);
 ```
 
 ## Options
+
+![](/Spirik/GEM/wiki/images/customization-legend.png)
 
 * **menuPointerType**  [*optional*]  
   *Type*: `byte`  
@@ -39,5 +41,5 @@ GEM menu(glcd[, menuPointerType[, menuItemsPerScreen[, menuItemHeight[, menuPage
 
 ## Examples
 
-![GEM customization](http://spirik.ru/downloads/misc/gem/customization.gif)
+![](/Spirik/GEM/wiki/images/customization-1400.gif)
 
