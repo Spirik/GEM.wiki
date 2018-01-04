@@ -46,6 +46,24 @@ or
 glcd.toggleSplash(0)
 ```
 
-### Custom logo
+### Custom sprite
 
 It is possible to overwrite default SparkFun logo with custom 32 byte sprite. Refer to the AltSerialGraphicLCD [manual](http://www.jasspa.com/serialGLCD/AltSerialGraphicLCD_v1_38.pdf) by Jon Green.
+
+## GEM splash
+
+Displaying of GEM splash can be customized in the following ways.
+
+### Hide version number
+
+Version number can be turned off by calling the following command before `menu.init()`:
+
+```cpp
+menu.hideVersion()
+```
+
+### Custom sprite
+
+It is possible to display custom sprite instead of GEM logo. The following is the format of the sprite as described in AltSerialGraphicLCD library documentation:
+
+> The sprite commences with two bytes which are the width and height of the image in pixels. The pixel data is organised as rows of 8 vertical pixels per byte where the least significant bit (LSB) is the top-left pixel and the most significant bit (MSB) tends towards the bottom-left pixel. A complete row of 8 vertical pixels across the image width comprises the first row, this is then followed by the next row of 8 vertical pixels and so on. Where the image height is not an exact multiple of 8 bits then any unused bits are typically set to zero (although this does not matter).
