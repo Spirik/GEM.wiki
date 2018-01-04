@@ -246,3 +246,21 @@ Add menu item to existing menu page (generally in `setup()` function of the sket
 ```cpp
 menuPageMain.addMenuItem(menuItemName);
 ```
+
+## Make menu item readonly
+
+You can mark menu item as readonly during its creation, e.g.:
+
+```cpp
+GEMItem menuItemByteNumber("Byte:", byteNumber, GEM_READONLY);
+GEMItem menuItemName("Name:", name, myNameSelect, GEM_READONLY);
+```
+
+Note, that you cannot specify both readonly mode and callback in the same constructor. However, you can set readonly mode for menu item with (or without) callback explicitly later using `GEMItem::setReadonly()` method:
+
+```cpp
+menuItemByteNumber.setReadonly();
+menuItemName.setReadonly();
+```
+
+Readonly menu items are marked with symbol `^` and won't allow user to interact with the associated variable. Of course, it still can be changed programmatically.
