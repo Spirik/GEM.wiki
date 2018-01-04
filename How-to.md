@@ -138,3 +138,111 @@ Add menu item to existing menu page (generally in `setup()` function of the sket
 ```cpp
 menuPageMain.addMenuItem(menuItemName);
 ```
+
+## Create `byte` option select
+
+Define `byte` variable:
+
+```cpp
+byte byteNumber = 42;
+```
+
+Create array of options:
+
+```cpp
+SelectOptionByte optionsArray[] = {{"Opt 1", 10}, {"Opt 2", 42}, {"Opt 3", 115}};
+```
+
+Supply array of options to `GEMSelect` constructor (note that length of the array should be explicitly supplied/calculated because array is passed by reference):
+
+```cpp
+GEMSelect myByteSelect(3, optionsArray);
+// or
+GEMSelect myByteSelect(sizeof(optionsArray)/sizeof(SelectOptionByte), optionsArray);
+// or (no need to explicitly define optionsArray[] in this case)
+GEMSelect myByteSelect(3, (SelectOptionByte[]){{"Opt 1", 10}, {"Opt 2", 42}, {"Opt 3", 115}});
+```
+
+Create menu item linked to `byteNumber` variable and to `myByteSelect`, and labeled "Number":
+
+```cpp
+GEMItem menuItemByteNumber("Number:", byteNumber, myByteSelect);
+```
+
+Add menu item to existing menu page (generally in `setup()` function of the sketch, before `menu.drawMenu()` is called):
+
+```cpp
+menuPageMain.addMenuItem(menuItemByteNumber);
+```
+
+## Create `int` option select
+
+Define `int` variable:
+
+```cpp
+byte intNumber = -512;
+```
+
+Create array of options:
+
+```cpp
+SelectOptionInt optionsArray[] = {{"Opt 1", -512}, {"Opt 2", 0}, {"Opt 3", 512}};
+```
+
+Supply array of options to `GEMSelect` constructor (note that length of the array should be explicitly supplied/calculated because array is passed by reference):
+
+```cpp
+GEMSelect myIntSelect(3, optionsArray);
+// or
+GEMSelect myIntSelect(sizeof(optionsArray)/sizeof(SelectOptionInt), optionsArray);
+// or (no need to explicitly define optionsArray[] in this case)
+GEMSelect myIntSelect(3, (SelectOptionInt[]){{"Opt 1", -512}, {"Opt 2", 0}, {"Opt 3", 512}});
+```
+
+Create menu item linked to `intNumber` variable and to `myIntSelect`, and labeled "Number":
+
+```cpp
+GEMItem menuItemIntNumber("Number:", intNumber, myIntSelect);
+```
+
+Add menu item to existing menu page (generally in `setup()` function of the sketch, before `menu.drawMenu()` is called):
+
+```cpp
+menuPageMain.addMenuItem(menuItemIntNumber);
+```
+
+## Create `char[n]` option select
+
+There is no restriction on the length of character array that can be used with option select. However, make sure that character array of associated with menu item variable (of type `char[n]`) is big enough to hold select option with the longest value to avoid overflows. Define `char[n]` variable:
+
+```cpp
+char[5] name = "Alex";
+```
+
+Create array of options:
+
+```cpp
+SelectOptionChar optionsArray[] = {{"Alexander", "Alex"}, {"Michael", "Mike"}, {"Peter", "Pete"}};
+```
+
+Supply array of options to `GEMSelect` constructor (note that length of the array should be explicitly supplied/calculated because array is passed by reference):
+
+```cpp
+GEMSelect myNameSelect(3, optionsArray);
+// or
+GEMSelect myNameSelect(sizeof(optionsArray)/sizeof(SelectOptionChar), optionsArray);
+// or (no need to explicitly define optionsArray[] in this case)
+GEMSelect myNameSelect(3, (SelectOptionChar[]){{"Alexander", "Alex"}, {"Michael", "Mike"}, {"Peter", "Pete"}});
+```
+
+Create menu item linked to `name` variable and to `myNameSelect`, and labeled "Name":
+
+```cpp
+GEMItem menuItemName("Name:", name, myNameSelect);
+```
+
+Add menu item to existing menu page (generally in `setup()` function of the sketch, before `menu.drawMenu()` is called):
+
+```cpp
+menuPageMain.addMenuItem(menuItemName);
+```
