@@ -6,3 +6,4 @@ This wiki extends the information provided in [Readme](https://github.com/Spirik
 * [[Test bench|Test-bench]] (project configuration used with examples)
 * Customization:
   * [[Menu appearance|Menu-appearance]] (font size, menu item's height, etc.)
+  * [[Splash screen|Splash-screen]] (modify, disable, load custom sprite)
