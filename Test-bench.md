@@ -38,4 +38,4 @@ Connect LCD screen to SparkFun Graphic LCD Serial Backpack through its 20 contro
 
 ## Use
 
-This test bench is compatible with the [examples](https://github.com/Spirik/GEM/tree/master/examples) supplied with the GEM library (if not stated otherwise). After compiling and uploading sketch to Arduino, wait while LCD screen boots and menu is being initialized and drawn to the screen. See description of the specific example for details.
+This test bench is compatible with the [examples](https://github.com/Spirik/GEM/tree/master/examples) supplied with the GEM library (if not stated otherwise). After compiling and uploading sketch to Arduino, wait while LCD screen boots and menu is being initialized and drawn to the screen. You now may use push buttons to navigate and interact with the menu. See description of the specific example for details.
