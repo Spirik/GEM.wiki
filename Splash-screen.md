@@ -9,13 +9,13 @@ Displaying of AltSerialGraphicLCD splash can be customized in the following ways
 This is default mode of AltSerialGraphicLCD splash. Run the following command with your `glcd` object before calling `glcd.reset()` prior initialization of the menu:
 
 ```cpp
-glcd.set(GLCD_ID_SPLASH, 1)
+glcd.set(GLCD_ID_SPLASH, 1);
 ```
 
 or
 
 ```cpp
-glcd.toggleSplash(1)
+glcd.toggleSplash(1);
 ```
 
 ### Just logo
@@ -23,13 +23,13 @@ glcd.toggleSplash(1)
 Run the following command with your `glcd` object before calling `glcd.reset()` prior initialization of the menu:
 
 ```cpp
-glcd.set(GLCD_ID_SPLASH, 2)
+glcd.set(GLCD_ID_SPLASH, 2);
 ```
 
 or
 
 ```cpp
-glcd.toggleSplash(2)
+glcd.toggleSplash(2);
 ```
 
 ### Empty screen
@@ -37,13 +37,13 @@ glcd.toggleSplash(2)
 Run the following command with your `glcd` object before calling `glcd.reset()` prior initialization of the menu:
 
 ```cpp
-glcd.set(GLCD_ID_SPLASH, 0)
+glcd.set(GLCD_ID_SPLASH, 0);
 ```
 
 or
 
 ```cpp
-glcd.toggleSplash(0)
+glcd.toggleSplash(0);
 ```
 
 ### Custom sprite
@@ -59,7 +59,7 @@ Displaying of GEM splash can be customized in the following ways.
 Version number can be turned off by calling the following command before `menu.init()`:
 
 ```cpp
-menu.hideVersion()
+menu.hideVersion();
 ```
 
 ### Custom sprite
@@ -69,3 +69,21 @@ It is possible to display custom sprite instead of GEM logo. The following is th
 > The sprite commences with two bytes which are the width and height of the image in pixels. The pixel data is organised as rows of 8 vertical pixels per byte where the least significant bit (LSB) is the top-left pixel and the most significant bit (MSB) tends towards the bottom-left pixel. A complete row of 8 vertical pixels across the image width comprises the first row, this is then followed by the next row of 8 vertical pixels and so on. Where the image height is not an exact multiple of 8 bits then any unused bits are typically set to zero (although this does not matter).
 
 ![](/Spirik/GEM/wiki/images/sprite-structure.png)
+
+To define a custom sprite, create an array of bytes stored in [flash (program) memory](https://www.arduino.cc/reference/en/language/variables/utilities/progmem/):
+
+```cpp
+static const uint8_t customSprite [] PROGMEM = {
+  15, 15,
+  0,0,0,128,192,96,48,24,140,196,228,252,252,248,0,0,
+  0,31,57,56,60,62,59,59,51,55,39,63,31,0,0,0
+};
+```
+
+Then run the following command before `menu.init()`:
+
+```cpp
+menu.setSplash(customSprite);
+```
+
+This will result in custom sprite drawn in the center of the screen during initialization.
