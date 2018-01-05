@@ -140,7 +140,7 @@ menuPageMain.addMenuItem(menuItemFlag);
 `GEM_STR_LEN` (equals 17) is the only length of the editable `char` array currently supported by GEM (keep in mind that the last element is reserved for terminating character, so the actual length available for user data is `GEM_STR_LEN - 1` or 16). Using length different from `GEM_STR_LEN` may cause overflows and unpredicted behaviour. Define `char[17]` or `char[GEM_STR_LEN]` variable:
 
 ```cpp
-char name[GEM_STR_LEN] = "Jack Daniels"
+char name[GEM_STR_LEN] = "Jack Daniels";
 ```
 
 Create menu item linked to `name` variable and labeled "Name":
