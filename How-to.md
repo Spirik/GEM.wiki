@@ -1,4 +1,20 @@
-The following is a small cheatsheet on how to do common tasks when creating a menu.
+The following is a small reference on how to do common tasks when creating a menu:
+
+* [Create menu object](#create-menu-object)
+* [Init and draw menu to the screen](#init-and-draw-menu-to-the-screen)
+* [Create menu page](#create-menu-page)
+* [Create `byte` menu item](#create-byte-menu-item)
+* [Create `int` menu item](#create-int-menu-item)
+* [Create `boolean` menu item](#create-boolean-menu-item)
+* [Create `char[17]` (a.k.a. `char[GEM_STR_LEN]`) menu item](#create-char17-aka-chargem_str_len-menu-item)
+* [Create `byte` option select](#create-byte-option-select)
+* [Create `int` option select](#create-int-option-select)
+* [Create `char[n]` option select](#create-charn-option-select)
+* [Add menu item callback](#add-menu-item-callback)
+* [Make menu item readonly](#make-menu-item-readonly)
+* [Create button (basic)](#create-button-basic)
+* [Create button (advanced, with custom context)](#create-button-advanced-with-custom-context)
+* [Create submenu](#create-submenu)
 
 ## Create menu object
 
