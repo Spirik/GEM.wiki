@@ -283,7 +283,7 @@ void loadPreset() {
       interval = 500;
       break;
     case "Pete":
-      interval = 1024;
+      interval = 1000;
       break;
   }
 }
@@ -307,7 +307,7 @@ menuItemName.setReadonly();
 
 Readonly menu items are marked with symbol `^` and won't allow user to interact with the associated variable. Of course, it still can be changed programmatically.
 
-## Create button
+## Create button (basic)
 
 To create menu button that will call certain user-defined function, you should first forward-declare this function before supplying it to menu item `GEMItem` constructor:
 
@@ -325,7 +325,7 @@ void printData() {
 }
 ```
 
-## Create button with custom `AppContext`
+## Create button (advanced, with custom context)
 
 To create menu button that will create new context (which can have its own enter (setup) and exit callbacks as well as loop function), you should first forward-declare initial function before supplying it to menu item `GEMItem` constructor:
 
@@ -381,3 +381,17 @@ void buttonContextExit() {
 ```
 
 To exit currently running context and return to menu, press button associated with `GEM_KEY_CANCEL` key (only if `context.allowExit` flag is set to its default value of `true`, otherwise you should handle exit from the loop manually and call `context.exit()` explicitly) - `context.exit()` callback will be called.
+
+## Create submenu
+
+Create additional menu page:
+
+```cpp
+GEMPage menuPageParty("Party Hard");
+```
+
+Add it to another existing menu page by specifying it as a parent (generally in `setup()` function of the sketch, before `menu.drawMenu()` is called):
+
+```cpp
+menuPageParty.setParentMenuPage(menuPageMain);
+```
