@@ -400,14 +400,16 @@ To exit currently running context and return to menu, press button associated wi
 
 ## Create submenu
 
-Create additional menu page:
+Create additional menu page and menu item linked to this page:
 
 ```cpp
-GEMPage menuPageParty("Party Hard");
+GEMPage menuPageSettings("Settings");
+GEMItem menuItemMainSettings("Settings", menuPageSettings);
 ```
 
-Add it to another existing menu page by specifying it as a parent (generally in `setup()` function of the sketch, before `menu.drawMenu()` is called):
+Add menu item to existing menu page, where you'd like the link to the submenu to appear, and specify parent menu page, so that menu would know what page to return to when exiting submenu (generally in `setup()` function of the sketch, before `menu.drawMenu()` is called):
 
 ```cpp
-menuPageParty.setParentMenuPage(menuPageMain);
+menuPageMain.addMenuItem(menuItemMainSettings);
+menuPageSettings.setParentMenuPage(menuPageMain);
 ```
