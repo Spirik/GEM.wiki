@@ -254,6 +254,9 @@ You can define function that will be called when associated with menu item varia
 ```cpp
 void validateInterval();
 GEMItem menuItemInterval("Interval:", interval, validateInterval);
+
+void loadPreset();
+GEMItem menuItemName("Name:", name, myNameSelect, loadPreset);
 ```
 
 Later in the sketch define this function:
@@ -263,6 +266,25 @@ void validateInterval() {
   // Do something, e.g. validate value of the variable and change it accordingly:
   if (interval < 0) {
     interval = 0;
+  }
+}
+
+void loadPreset() {
+  // Do something, e.g. print selected value to Serial Monitor:
+  Serial.print("Name option set: ");
+  Serial.println(name);
+  // ...or apply predefined values to other variables
+  // based on the selected option, thus creating sort of preset selector
+  switch (name) {
+    case "Alex":
+      interval = 120;
+      break;
+    case "Mike":
+      interval = 500;
+      break;
+    case "Pete":
+      interval = 1024;
+      break;
   }
 }
 ```
