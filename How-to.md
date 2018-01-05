@@ -16,6 +16,7 @@ The following is a small reference on how to do common tasks when creating a men
 * [Create button (advanced, with custom context)](#create-button-advanced-with-custom-context)
 * [Create submenu](#create-submenu)
 * [Detect key presses with `KeyDetector`](#detect-key-presses-with-keydetector)
+* [Control menu from your sketch](#control-menu-from-your-sketch)
 
 ## Create menu object
 
@@ -470,4 +471,36 @@ void loop() {
     menu.registerKeyPress(myKeyDetector.trigger);
   }
 }
+```
+
+## Control menu from your sketch
+
+To make menu perform requested operation (navigate, enter or exit edit mode, save variable, etc.) call `menu.registerKeyPress()` method with one of the GEM key identifiers as an argument:
+
+```cpp
+menu.registerKeyPress(GEM_KEY_NONE); // Do nothing
+
+menu.registerKeyPress(GEM_KEY_UP); // Navigate up through the menu items list,
+                                   // select next value of the digit/char
+                                   // of editable variable, or previous option in select
+
+menu.registerKeyPress(GEM_KEY_RIGHT); // Navigate through the link to another (child) menu page,
+                                      // select next digit/char of editable variable,
+                                      // execute code associated with button
+
+menu.registerKeyPress(GEM_KEY_DOWN); // Navigate down through the menu items list,
+                                     // select previous value of the digit/char
+                                     // of editable variable, or next option in select
+
+menu.registerKeyPress(GEM_KEY_LEFT); // Navigate through the Back button to the previous menu page,
+                                     // select previous digit/char of editable variable
+
+menu.registerKeyPress(GEM_KEY_CANCEL); // Navigate to the previous (parent) menu page,
+                                       // exit edit mode without saving the variable,
+                                       // exit context loop if allowed within context's settings
+
+menu.registerKeyPress(GEM_KEY_OK); // Toggle boolean menu item, enter edit mode
+                                   // of the associated non-boolean variable,
+                                   // exit edit mode with saving the variable,
+                                   // execute code associated with button
 ```
