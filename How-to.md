@@ -340,8 +340,8 @@ Later in the sketch define this function:
 void buttonAction() {
   // Declaration of context functions
   menu.context.loop = buttonContextLoop;
-  menu.context.enter = buttonContextEnter;
-  menu.context.exit = buttonContextExit;
+  menu.context.enter = buttonContextEnter; // Optional
+  menu.context.exit = buttonContextExit; // Optional
   // Call of context functions
   menu.context.enter();
   //menu.context.allowExit = false; // Set to false if required to manually exit
@@ -350,7 +350,7 @@ void buttonAction() {
 }
 ```
 
-Then define all context-related functions (enter and exit callbacks, and loop function):
+Then define all context-related functions (optional enter and exit callbacks, and loop function):
 
 ```cpp
 void buttonContextEnter() {
