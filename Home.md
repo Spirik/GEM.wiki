@@ -5,5 +5,6 @@ This wiki extends the information provided in [Readme](https://github.com/Spirik
 * [[Initial setup|Initial-setup]] (updating backpack's firmware)
 * [[Test bench|Test-bench]] (project configuration used with examples)
 * Customization:
-  * [[Menu appearance|Menu-appearance]] (font size, menu item's height, etc.)
+  * [[Menu appearance|Menu-appearance]] (menu item's width, height, etc.)
   * [[Splash screen|Splash-screen]] (modify, disable, load custom sprite)
+* [[How to|How-to]] (create menu items, buttons, add callbacks, use context, etc.)
