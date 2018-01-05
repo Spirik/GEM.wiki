@@ -15,6 +15,7 @@ The following is a small reference on how to do common tasks when creating a men
 * [Create button (basic)](#create-button-basic)
 * [Create button (advanced, with custom context)](#create-button-advanced-with-custom-context)
 * [Create submenu](#create-submenu)
+* [Detect key presses with `KeyDetector`](#detect-key-presses-with-keydetector)
 
 ## Create menu object
 
@@ -412,4 +413,61 @@ Add menu item to existing menu page, where you'd like the link to the submenu to
 ```cpp
 menuPageMain.addMenuItem(menuItemMainSettings);
 menuPageSettings.setParentMenuPage(menuPageMain);
+```
+
+## Detect key presses with `KeyDetector`
+
+KeyDetector library provides an easy way to detect single digital push button presses. To make use of it, first define pins you want to detect signal on:
+
+```cpp
+const byte downPin = 2;
+const byte leftPin = 3;
+const byte rightPin = 4;
+const byte upPin = 5;
+const byte cancelPin = 6;
+const byte okPin = 7;
+```
+
+Create array of `Key` objects that will link GEM key identifiers with corresponding pin:
+
+```cpp
+Key keys[] = {{GEM_KEY_UP, upPin}, {GEM_KEY_RIGHT, rightPin}, {GEM_KEY_DOWN, downPin}, {GEM_KEY_LEFT, leftPin}, {GEM_KEY_CANCEL, cancelPin}, {GEM_KEY_OK, okPin}};
+```
+
+Create `KeyDetector` object:
+
+```cpp
+KeyDetector myKeyDetector(keys, sizeof(keys)/sizeof(Key));
+```
+
+To account for switch bounce effect of the buttons (if occur) you may want to specify `debounceDelay` (in ms) as the second argument to `KeyDetector` constructor:
+
+```cpp
+KeyDetector myKeyDetector(keys, sizeof(keys)/sizeof(Key), 10);
+```
+
+Specify push buttons pin modes in `setup()` routine:
+
+```cpp
+pinMode(downPin, INPUT);
+pinMode(leftPin, INPUT);
+pinMode(rightPin, INPUT);
+pinMode(upPin, INPUT);
+pinMode(cancelPin, INPUT);
+pinMode(okPin, INPUT);
+```
+
+Modify the `loop()` function to include key detection routines as follows:
+
+```cpp
+void loop() {
+  // If menu is ready to accept button press...
+  if (menu.readyForKey()) {
+    // ...detect key press using KeyDetector library
+    myKeyDetector.detect();
+    // Pass pressed button to menu
+    // (pressed button ID is stored in trigger property of KeyDetector object)
+    menu.registerKeyPress(myKeyDetector.trigger);
+  }
+}
 ```
