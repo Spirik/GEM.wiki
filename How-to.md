@@ -306,3 +306,21 @@ menuItemName.setReadonly();
 ```
 
 Readonly menu items are marked with symbol `^` and won't allow user to interact with the associated variable. Of course, it still can be changed programmatically.
+
+## Create button
+
+To create menu button that will call certain user-defined function, you should first forward-declare this function before supplying it to menu item `GEMItem` constructor:
+
+```cpp
+void printData();
+GEMItem menuItemPrintButton("Print", printData);
+```
+
+Later in the sketch define this function:
+
+```cpp
+void printData() {
+  Serial.print("Number is: ");
+  Serial.println(number);
+}
+```
