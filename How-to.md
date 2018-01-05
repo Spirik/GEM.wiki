@@ -247,6 +247,26 @@ Add menu item to existing menu page (generally in `setup()` function of the sket
 menuPageMain.addMenuItem(menuItemName);
 ```
 
+## Add menu item callback
+
+You can define function that will be called when associated with menu item variable is successfully saved. You should forward-declare it before supplying it to menu item `GEMItem` constructor:
+
+```cpp
+void validateInterval();
+GEMItem menuItemInterval("Interval:", interval, validateInterval);
+```
+
+Later in the sketch define this function:
+
+```cpp
+void validateInterval() {
+  // Do something, e.g. validate value of the variable and change it accordingly:
+  if (interval < 0) {
+    interval = 0;
+  }
+}
+```
+
 ## Make menu item readonly
 
 You can mark menu item as readonly during its creation, e.g.:
@@ -256,7 +276,7 @@ GEMItem menuItemByteNumber("Byte:", byteNumber, GEM_READONLY);
 GEMItem menuItemName("Name:", name, myNameSelect, GEM_READONLY);
 ```
 
-Note, that you cannot specify both readonly mode and callback in the same constructor. However, you can set readonly mode for menu item with (or without) callback explicitly later using `GEMItem::setReadonly()` method:
+Note, that you cannot specify both readonly mode and callback (see above) in the same constructor. However, you can set readonly mode for menu item with (or without) callback explicitly later using `GEMItem::setReadonly()` method:
 
 ```cpp
 menuItemByteNumber.setReadonly();
