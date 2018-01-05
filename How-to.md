@@ -324,3 +324,59 @@ void printData() {
   Serial.println(number);
 }
 ```
+
+## Create button with custom `AppContext`
+
+To create menu button that will create new context (which can have its own enter (setup) and exit callbacks as well as loop function), you should first forward-declare initial function before supplying it to menu item `GEMItem` constructor:
+
+```cpp
+void buttonAction();
+GEMItem menuItemButton("Blink!", buttonAction);
+```
+
+Later in the sketch define this function:
+
+```cpp
+void buttonAction() {
+  // Declaration of context functions
+  menu.context.loop = buttonContextLoop;
+  menu.context.enter = buttonContextEnter;
+  menu.context.exit = buttonContextExit;
+  // Call of context functions
+  menu.context.enter();
+  //menu.context.allowExit = false; // Set to false if required to manually exit
+                                    // the context loop from within the loop itself
+                                    // (default is true)
+}
+```
+
+Then define all context-related functions (enter and exit callbacks, and loop function):
+
+```cpp
+void buttonContextEnter() {
+  // Running some user-defined routines that usually belongs to setup()
+  // Clear LCD screen
+  glcd.clearScreen();
+  // Initialize digital pin LED_BUILTIN as an output.
+  pinMode(LED_BUILTIN, OUTPUT);
+}
+
+void buttonContextLoop() {
+  // Do something in the loop() function you would normally do in the sketch, e.g. blink built in LED
+  digitalWrite(LED_BUILTIN, HIGH);
+  delay(500);
+  digitalWrite(LED_BUILTIN, LOW);
+  delay(500);
+}
+
+void buttonContextExit() {
+  // Draw menu back to screen
+  menu.drawMenu();
+  // Clear context (assigns `nullptr` values to function pointers
+  // of the `context` property of the `GEM` object
+  // and resets `allowExit` flag to its default state)
+  menu.clearContext();
+}
+```
+
+To exit currently running context and return to menu, press button associated with Cancel key (only if `context.allowExit` flag is set to its default value of `true`, otherwise you should handle exit from the loop manually) - `context.exit()` callback will be called.
