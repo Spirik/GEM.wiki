@@ -362,7 +362,8 @@ void buttonContextEnter() {
 }
 
 void buttonContextLoop() {
-  // Do something in the loop() function you would normally do in the sketch, e.g. blink built in LED
+  // Do something in the loop() function you would normally do in the sketch,
+  // e.g. blink built in LED
   digitalWrite(LED_BUILTIN, HIGH);
   delay(500);
   digitalWrite(LED_BUILTIN, LOW);
