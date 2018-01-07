@@ -1,3 +1,5 @@
+![](/Spirik/GEM/wiki/images/ex_GEM_01_basic_hero_edited_1400.jpg)
+
 Additional documentation for an [example](https://github.com/Spirik/GEM/blob/master/examples/Example-01_Basic/Example-01_Basic.ino) supplied with the GEM library that demonstrates basic usage of a library.
 
 * [About](#about)
