@@ -1,3 +1,5 @@
+![](/Spirik/GEM/wiki/images/splash_GEM_hero_edited_1400.jpg)
+
 There are two consequent splash screens drawn on the display during initialization. The first one is being SparkFun logo (by default) which is drawn during `glcd.reset()` command. It is controlled by AltSerialGraphicLCD library and can be turned off or changed through `GLCD` object methods. The second one is GEM logo with library version number and is drawn during `menu.init()` command. It can be customized through `GEM` object methods.
 
 * [GLCD splash](#glcd-splash)
