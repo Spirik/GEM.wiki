@@ -67,8 +67,6 @@ glcd.toggleSplash(0);
 
 It is possible to overwrite default SparkFun logo with custom 32 byte sprite. Refer to the AltSerialGraphicLCD [manual](http://www.jasspa.com/serialGLCD/AltSerialGraphicLCD_v1_38.pdf) by Jon Green.
 
-***
-
 ## GEM splash
 
 Displaying of GEM splash can be customized in the following ways.
