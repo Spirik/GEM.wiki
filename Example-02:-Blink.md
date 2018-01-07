@@ -39,3 +39,5 @@ Setting "Interval" variable to the value less then 50 will result in it set to t
 To exit Blink loop press "Cancel" button (attached to pin 6).
 
 `delay()` based Blink ("Blink v1" button) makes it harder to exit the loop due to the blocking nature of the [`delay()`](https://www.arduino.cc/reference/en/language/functions/time/delay/) function - carefully match timing of exit key presses with the blink cycles. [`millis()`](https://www.arduino.cc/en/Tutorial/BlinkWithoutDelay) based blink ("Blink v2" button) has no such restriction - program flow is not paused and key press allows to exit Blink routine immediately.
+
+![](/Spirik/GEM/wiki/images/gem-ex-02-blink-run-1400.gif)
