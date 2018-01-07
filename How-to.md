@@ -37,6 +37,8 @@ GLCD glcd(serialLCD);
 GEM menu(glcd);
 ```
 
+> _Related examples_: [[Example 01: Basic|Example-01:-Basic]], [[Example 02: Blink|Example-02:-Blink]], [[Example 03: Party Hard!|Example-03:-Party-Hard!]]
+
 ## Init and draw menu to the screen
 
 Generally in `setup()` function of the sketch:
@@ -65,6 +67,8 @@ menu.setMenuPageCurrent(menuPageMain);
 menu.drawMenu();
 ```
 
+> _Related examples_: [[Example 01: Basic|Example-01:-Basic]], [[Example 02: Blink|Example-02:-Blink]], [[Example 03: Party Hard!|Example-03:-Party-Hard!]]
+
 ## Create menu page
 
 Create menu page labeled "Main Menu":
@@ -78,6 +82,8 @@ Add menu page to menu and set it as current (generally in `setup()` function of 
 ```cpp
 menu.setMenuPageCurrent(menuPageMain);
 ```
+
+> _Related examples_: [[Example 01: Basic|Example-01:-Basic]], [[Example 02: Blink|Example-02:-Blink]], [[Example 03: Party Hard!|Example-03:-Party-Hard!]]
 
 ## Create `byte` menu item
 
@@ -119,6 +125,8 @@ Add menu item to existing menu page (generally in `setup()` function of the sket
 menuPageMain.addMenuItem(menuItemIntNumber);
 ```
 
+> _Related examples_: [[Example 01: Basic|Example-01:-Basic]], [[Example 02: Blink|Example-02:-Blink]], [[Example 03: Party Hard!|Example-03:-Party-Hard!]]
+
 ## Create `boolean` menu item
 
 Define `boolean` variable:
@@ -139,6 +147,8 @@ Add menu item to existing menu page (generally in `setup()` function of the sket
 menuPageMain.addMenuItem(menuItemFlag);
 ```
 
+> _Related examples_: [[Example 01: Basic|Example-01:-Basic]], [[Example 03: Party Hard!|Example-03:-Party-Hard!]]
+
 ## Create `char[17]` (a.k.a. `char[GEM_STR_LEN]`) menu item
 
 `GEM_STR_LEN` (equals 17) is the only length of the editable `char` array currently supported by GEM (keep in mind that the last element is reserved for terminating character, so the actual length available for user data is `GEM_STR_LEN - 1` or 16). Using length different from `GEM_STR_LEN` may cause overflows and unpredicted behaviour. Define `char[17]` or `char[GEM_STR_LEN]` variable:
@@ -158,6 +168,8 @@ Add menu item to existing menu page (generally in `setup()` function of the sket
 ```cpp
 menuPageMain.addMenuItem(menuItemName);
 ```
+
+> _Related examples_: [[Example 02: Blink|Example-02:-Blink]]
 
 ## Create `byte` option select
 
@@ -194,6 +206,8 @@ Add menu item to existing menu page (generally in `setup()` function of the sket
 ```cpp
 menuPageMain.addMenuItem(menuItemByteNumber);
 ```
+
+> _Related examples_: [[Example 03: Party Hard!|Example-03:-Party-Hard!]]
 
 ## Create `int` option select
 
@@ -309,6 +323,8 @@ void loadPreset() {
 }
 ```
 
+> _Related examples_: [[Example 02: Blink|Example-02:-Blink]], [[Example 03: Party Hard!|Example-03:-Party-Hard!]]
+
 ## Make menu item readonly
 
 You can mark menu item as readonly during its creation, e.g.:
@@ -327,6 +343,8 @@ menuItemName.setReadonly();
 
 Readonly menu items are marked with symbol `^` and won't allow user to interact with the associated variable. Of course, it still can be changed programmatically.
 
+> _Related examples_: [[Example 03: Party Hard!|Example-03:-Party-Hard!]]
+
 ## Create button (basic)
 
 To create menu button that will call certain user-defined function, you should first forward-declare this function before supplying it to menu item `GEMItem` constructor:
@@ -344,6 +362,8 @@ void printData() {
   Serial.println(number);
 }
 ```
+
+> _Related examples_: [[Example 01: Basic|Example-01:-Basic]]
 
 ## Create button (advanced, with custom context)
 
@@ -402,6 +422,8 @@ void buttonContextExit() {
 
 To exit currently running context and return to menu, press button associated with `GEM_KEY_CANCEL` key (only if `context.allowExit` flag is set to its default value of `true`, otherwise you should handle exit from the loop manually and call `context.exit()` explicitly) - `context.exit()` callback will be called.
 
+> _Related examples_: [[Example 02: Blink|Example-02:-Blink]], [[Example 03: Party Hard!|Example-03:-Party-Hard!]]
+
 ## Create submenu
 
 Create additional menu page and menu item linked to this page:
@@ -417,6 +439,8 @@ Add menu item to existing menu page, where you'd like the link to the submenu to
 menuPageMain.addMenuItem(menuItemMainSettings);
 menuPageSettings.setParentMenuPage(menuPageMain);
 ```
+
+> _Related examples_: [[Example 02: Blink|Example-02:-Blink]]
 
 ## Detect key presses with `KeyDetector`
 
@@ -474,6 +498,8 @@ void loop() {
   }
 }
 ```
+
+> _Related examples_: [[Example 01: Basic|Example-01:-Basic]], [[Example 02: Blink|Example-02:-Blink]], [[Example 03: Party Hard!|Example-03:-Party-Hard!]]
 
 ## Control menu from your sketch
 
