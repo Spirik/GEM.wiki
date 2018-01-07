@@ -46,3 +46,5 @@ Pressing "Let's Rock!" button will launch animation loop, consisting of 5 sprite
 Enabling "Strobe" mode will result in 2nd and 4th frames of the animation being drawn in inversed mode.
 
 To exit animation loop press "Cancel" button (attached to pin 6).
+
+![](/Spirik/GEM/wiki/images/gem-ex-03-party-hard-run-1400.gif)
