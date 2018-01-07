@@ -1,3 +1,5 @@
+![](/Spirik/GEM/wiki/images/how-to_GEM_hero_edited_1400.jpg)
+
 The following is a small reference on how to do common tasks when creating a menu:
 
 * [Create menu object](#create-menu-object)
