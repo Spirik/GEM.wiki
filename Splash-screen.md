@@ -21,6 +21,10 @@ or
 glcd.toggleSplash(1);
 ```
 
+![](/Spirik/GEM/wiki/images/gem-splash-03-1400.jpg)
+
+***
+
 ### Just logo
 
 Run the following command with your `glcd` object before calling `glcd.reset()` prior initialization of the menu:
@@ -34,6 +38,10 @@ or
 ```cpp
 glcd.toggleSplash(2);
 ```
+
+![](/Spirik/GEM/wiki/images/gem-splash-02-1400.jpg)
+
+***
 
 ### Empty screen
 
@@ -49,6 +57,10 @@ or
 glcd.toggleSplash(0);
 ```
 
+![](/Spirik/GEM/wiki/images/gem-splash-01-1400.jpg)
+
+***
+
 ### Custom sprite
 
 It is possible to overwrite default SparkFun logo with custom 32 byte sprite. Refer to the AltSerialGraphicLCD [manual](http://www.jasspa.com/serialGLCD/AltSerialGraphicLCD_v1_38.pdf) by Jon Green.
@@ -57,6 +69,14 @@ It is possible to overwrite default SparkFun logo with custom 32 byte sprite. Re
 
 Displaying of GEM splash can be customized in the following ways.
 
+### Default splash
+
+By default GEM splash features logo and library version number:
+
+![](/Spirik/GEM/wiki/images/gem-splash-04-1400.jpg)
+
+***
+
 ### Hide version number
 
 Version number can be turned off by calling the following command before `menu.init()`:
@@ -64,6 +84,10 @@ Version number can be turned off by calling the following command before `menu.i
 ```cpp
 menu.hideVersion();
 ```
+
+![](/Spirik/GEM/wiki/images/gem-splash-05-1400.jpg)
+
+***
 
 ### Custom sprite
 
@@ -89,4 +113,14 @@ Then run the following command before `menu.init()`:
 menu.setSplash(customSprite);
 ```
 
-This will result in custom sprite drawn in the center of the screen during initialization.
+This will result in custom sprite drawn in the center of the screen during initialization. Version number in the case of using custom sprite will be prepended with library name:
+
+![](/Spirik/GEM/wiki/images/gem-splash-06-1400.jpg)
+
+Version number can be hidden in this case as well:
+
+```cpp
+menu.hideVersion();
+```
+
+![](/Spirik/GEM/wiki/images/gem-splash-07-1400.jpg)
