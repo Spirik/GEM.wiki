@@ -12,7 +12,7 @@ Additional documentation for an [example](https://github.com/Spirik/GEM/blob/mas
 
 This example demonstrates creation of simple one page menu with one editable menu item associated with `int` variable, one with `boolean` variable, and a button, pressing of which will result in `int` variable value printed to Serial monitor if `boolean` variable is set to `true`.
 
-More detailed walkthrough of this example can be found in library [Readme](https://github.com/Spirik/GEM/tree/readme-video#how-to-use).
+More detailed walkthrough of this example can be found in [Readme](https://github.com/Spirik/GEM/tree/readme-video#how-to-use).
 
 ## Highlights
 
