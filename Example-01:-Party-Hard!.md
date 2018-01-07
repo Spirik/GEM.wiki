@@ -43,4 +43,6 @@ Setting "Interval" variable to the negative value (in "Custom" mode of the "Temp
 
 Pressing "Let's Rock!" button will launch animation loop, consisting of 5 sprites consequently drawn to the screen with delay determined by the value of "Interval" variable (in ms). Setting "Interval" to 0 (or selecting "Manual" option from "Tempo" select) will enable manual navigation through animation frames  by using "Left" and "Right" push-buttons (attached to pins 3 and 4 respectively).
 
+Enabling "Strobe" mode will result in 2nd and 4th frames of the animation being drawn in inversed mode.
+
 To exit animation loop press "Cancel" button (attached to pin 6).
