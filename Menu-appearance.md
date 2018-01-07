@@ -1,5 +1,3 @@
-![](/Spirik/GEM/wiki/images/how-to_GEM_hero_edited_1400.jpg)
-
 Appearance of the menu can be customized by adjusting options passed to `GEM` constructor:
 
 ```cpp
@@ -45,30 +43,62 @@ GEM menu(glcd[, menuPointerType[, menuItemsPerScreen[, menuItemHeight[, menuPage
 
 ![](/Spirik/GEM/wiki/images/gem-customization-canvas-01-1400.jpg)
 
+```cpp
+GEM menu(glcd);
+```
+
 ***
 
 ![](/Spirik/GEM/wiki/images/gem-customization-canvas-02-1400.jpg)
+
+```cpp
+GEM menu(glcd, GEM_POINTER_ROW, 5, 10, 10, 80);
+```
 
 ***
 
 ![](/Spirik/GEM/wiki/images/gem-customization-canvas-03-1400.jpg)
 
+```cpp
+GEM menu(glcd, GEM_POINTER_DASH, 5, 10, 10, 80);
+```
+
 ***
 
 ![](/Spirik/GEM/wiki/images/gem-customization-canvas-04-1400.jpg)
+
+```cpp
+GEM menu(glcd, GEM_POINTER_ROW, 4, 10, 16, 80);
+```
 
 ***
 
 ![](/Spirik/GEM/wiki/images/gem-customization-canvas-05-1400.jpg)
 
+```cpp
+GEM menu(glcd, GEM_POINTER_ROW, 4, 14, 8, 80);
+```
+
 ***
 
 ![](/Spirik/GEM/wiki/images/gem-customization-canvas-06-1400.jpg)
+
+```cpp
+GEM menu(glcd, GEM_POINTER_ROW, 7, 8, 8, 80);
+```
 
 ***
 
 ![](/Spirik/GEM/wiki/images/gem-customization-canvas-07-1400.jpg)
 
+```cpp
+GEM menu(glcd, GEM_POINTER_ROW, 9, 6, 10, 80);
+```
+
 ***
 
 ![](/Spirik/GEM/wiki/images/gem-customization-canvas-08-1400.jpg)
+
+```cpp
+GEM menu(glcd, GEM_POINTER_DASH, 9, 6, 10, 80);
+```
