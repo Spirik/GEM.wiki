@@ -1,3 +1,5 @@
+![](/Spirik/GEM/wiki/images/ex_GEM_02_blink_hero_edited_1400.jpg)
+
 Additional documentation for an [example](https://github.com/Spirik/GEM/blob/master/examples/Example-02_Blink/Example-02_Blink.ino) supplied with the GEM library that demonstrates creation of submenu, validation callback and button actions with custom [context](https://github.com/Spirik/GEM/tree/readme-video#appcontext).
 
 * [About](#about)
