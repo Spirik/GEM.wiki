@@ -18,6 +18,7 @@ In this example it will be shown how to:
 
 * create editable menu item associated with [`int` variable](https://github.com/Spirik/GEM/wiki/How-to#create-int-menu-item);
 * create editable menu item associated with [`char[17]` variable](https://github.com/Spirik/GEM/wiki/How-to#create-char17-aka-chargem_str_len-menu-item);
+* add menu item [callback](https://github.com/Spirik/GEM/wiki/How-to#add-menu-item-callback);
 * create [submenu](https://github.com/Spirik/GEM/wiki/How-to#create-submenu);
 * create button with [context-based action](https://github.com/Spirik/GEM/wiki/How-to#create-button-advanced-with-custom-context).
 
