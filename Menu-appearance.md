@@ -1,3 +1,5 @@
+![](/Spirik/GEM/wiki/images/how-to_GEM_hero_edited_1400.jpg)
+
 Appearance of the menu can be customized by adjusting options passed to `GEM` constructor:
 
 ```cpp
