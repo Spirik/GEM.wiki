@@ -31,7 +31,7 @@ This example relies on the Test bench configuration described [[here|Test-bench]
 
 ## Sketch
 
-Annotated sketch is supplied with the library and can be found at "examples/Example-03_Party-Hard/[Example-03_Party-Hard.ino](https://github.com/Spirik/GEM/blob/master/examples/Example-03_Party-Hard/Example-03_Party-Hard.ino)".
+Annotated sketch (as well as additional file containing animation sprites) is supplied with the library and can be found at "examples/Example-03_Party-Hard/[Example-03_Party-Hard](https://github.com/Spirik/GEM/blob/master/examples/Example-03_Party-Hard/)".
 
 ## Run
 
