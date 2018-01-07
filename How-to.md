@@ -418,7 +418,7 @@ menuPageSettings.setParentMenuPage(menuPageMain);
 
 ## Detect key presses with `KeyDetector`
 
-KeyDetector library provides an easy way to detect single digital push button presses. To make use of it, first define pins you want to detect signal on:
+KeyDetector library provides an easy way to detect single digital push-button presses. To make use of it, first define pins you want to detect signal on:
 
 ```cpp
 const byte downPin = 2;
@@ -447,7 +447,7 @@ To account for switch bounce effect of the buttons (if occur) you may want to sp
 KeyDetector myKeyDetector(keys, sizeof(keys)/sizeof(Key), 10);
 ```
 
-Specify push buttons pin modes in `setup()` routine:
+Specify push-buttons pin modes in `setup()` routine:
 
 ```cpp
 pinMode(downPin, INPUT);
