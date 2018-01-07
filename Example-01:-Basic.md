@@ -18,7 +18,6 @@ In this example it will be shown how to:
 
 * create editable menu item associated with [`int` variable](https://github.com/Spirik/GEM/wiki/How-to#create-int-menu-item);
 * create editable menu item associated with [`boolean` variable](https://github.com/Spirik/GEM/wiki/How-to#create-boolean-menu-item);
-* add menu item [callback](https://github.com/Spirik/GEM/wiki/How-to#add-menu-item-callback);
 * create button with [basic action](https://github.com/Spirik/GEM/wiki/How-to#create-button-basic).
 
 ## Schematic and Breadboard
