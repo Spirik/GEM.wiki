@@ -10,3 +10,4 @@ This wiki extends the information provided in [Readme](https://github.com/Spirik
 * [[How to|How-to]] (create menu items, buttons, add callbacks, use context, etc.)
 * Examples:
   * [[Example 01: Basic|Example-01:-Basic]] (editable `int` and `boolean` menu items, basic button action)
+  * [[Example 02: Blink|Example-02:-Blink]] (submenu, context-based button action)
