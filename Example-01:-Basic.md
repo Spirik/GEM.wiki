@@ -1,5 +1,11 @@
 Additional documentation for an [example](https://github.com/Spirik/GEM/blob/master/examples/Example-01_Basic/Example-01_Basic.ino) supplied with the GEM library that demonstrates basic usage of a library.
 
+* [About](#about)
+* [Highlights](#highlights)
+* [Schematic and Breadboard](#schematic-and-breadboard)
+* [Sketch](#sketch)
+* [Run](#run)
+
 ## About
 
 This example demonstrates creation of simple one page menu with one editable menu item associated with `int` variable, one with `boolean` variable, and a button, pressing of which will result in `int` variable value printed to Serial monitor if `boolean` variable is set to `true`.
@@ -8,7 +14,7 @@ More detailed walkthrough of this example can be found in library [Readme](https
 
 ## Highlights
 
-In this example will be shown how to:
+In this example it will be shown how to:
 
 * create editable menu item associated with [`int` variable](https://github.com/Spirik/GEM/wiki/How-to#create-int-menu-item);
 * create editable menu item associated with [`boolean` variable](https://github.com/Spirik/GEM/wiki/How-to#create-boolean-menu-item);
