@@ -444,7 +444,13 @@ menuPageSettings.setParentMenuPage(menuPageMain);
 
 ## Detect key presses with `KeyDetector`
 
-KeyDetector library provides an easy way to detect single digital push-button presses. To make use of it, first define pins you want to detect signal on:
+[KeyDetector](https://github.com/Spirik/KeyDetector) library provides an easy way to detect single digital push-button presses. To make use of it, first install and include it into your sketch:
+
+```cpp
+#include <KeyDetector.h>
+```
+
+Then define pins you want to detect signal on:
 
 ```cpp
 const byte downPin = 2;
