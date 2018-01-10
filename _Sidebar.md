@@ -1,4 +1,5 @@
 # General
+* [[Home|Home]]
 * [[Initial setup|Initial-setup]]
 * [[How to|How-to]]
 # Customization
