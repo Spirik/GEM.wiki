@@ -1,11 +1,11 @@
-# General
+## General
 * [[Home|Home]]
 * [[Initial setup|Initial-setup]]
 * [[How to|How-to]]
-# Customization
+## Customization
 * [[Menu appearance|Menu-appearance]]
 * [[Splash screen|Splash-screen]]
-# Examples
+## Examples
 * [[Test bench|Test-bench]]
 * [[Example 01: Basic|Example-01:-Basic]]
 * [[Example 02: Blink|Example-02:-Blink]]
