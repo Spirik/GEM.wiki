@@ -1,6 +1,6 @@
 ![](/Spirik/GEM/wiki/images/ex_GEM_03_party-hard_hero_edited_1400.jpg)
 
-Additional documentation for an [example](https://github.com/Spirik/GEM/blob/master/examples/Example-03_Party-Hard/Example-03_Party-Hard.ino) supplied with the GEM library that demonstrates creation of option select with callback (for preset selection), editable menu items with validation callbacks, setting readonly mode, creation of [context](https://github.com/Spirik/GEM#appcontext) with `context.allowExit` set to `false` in order to use push-buttons to control scene within context's loop.
+Additional documentation for an [example](https://github.com/Spirik/GEM/blob/master/examples) supplied with the GEM library that demonstrates creation of option select with callback (for preset selection), editable menu items with validation callbacks, setting readonly mode, creation of [context](https://github.com/Spirik/GEM#appcontext) with `context.allowExit` set to `false` in order to use push-buttons to control scene within context's loop.
 
 * [About](#about)
 * [Highlights](#highlights)
@@ -29,11 +29,13 @@ In this example it will be shown how to:
 
 ## Schematic and Breadboard
 
-This example relies on the Test bench configuration described [[here|Test-bench]].
+This example relies on the Test bench configuration ([[AltSerialGraphicLCD version|Test-bench-for-AltSerialGraphicLCD-version]] and [[U8g2 version|Test-bench-for-U8g2-version]]).
 
 ## Sketch
 
-Annotated sketch (as well as additional file containing animation sprites) is supplied with the library and can be found at "examples/[Example-03_Party-Hard](https://github.com/Spirik/GEM/blob/master/examples/Example-03_Party-Hard/)".
+Annotated sketch (as well as additional file containing animation sprites) is supplied with the library and can be found at:
+* "examples/AltSerialGraphicLCD/[Example-03_Party-Hard](https://github.com/Spirik/GEM/blob/master/examples/AltSerialGraphicLCD/Example-03_Party-Hard)" (AltSerialGraphicLCD version) 
+* "examples/U8g2/[Example-03_Party-Hard](https://github.com/Spirik/GEM/blob/master/examples/U8g2/Example-03_Party-Hard)" (U8g2 version).
 
 ## Run
 

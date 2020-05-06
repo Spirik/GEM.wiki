@@ -2,8 +2,13 @@
 
 The following is a small reference on how to do common tasks when creating a menu:
 
-* [Create menu object](#create-menu-object)
-* [Init and draw menu to the screen](#init-and-draw-menu-to-the-screen)
+* Create menu object
+  * [AltSerialGraphicLCD version](#create-menu-object-altserialgraphiclcd-version)
+  * [U8g2 version](#create-menu-object-u8g2-version)
+* Init and draw menu to the screen
+  * [AltSerialGraphicLCD version](#init-and-draw-menu-to-the-screen-altserialgraphiclcd-version)
+  * [U8g2 version](#init-and-draw-menu-to-the-screen-u8g2-version)
+* [Enable Cyrillic](#enable-cyrillic)
 * [Create menu page](#create-menu-page)
 * [Create `byte` menu item](#create-byte-menu-item)
 * [Create `int` menu item](#create-int-menu-item)
@@ -18,9 +23,10 @@ The following is a small reference on how to do common tasks when creating a men
 * [Create button (advanced, with custom context)](#create-button-advanced-with-custom-context)
 * [Create submenu](#create-submenu)
 * [Detect key presses with `KeyDetector`](#detect-key-presses-with-keydetector)
+* [Detect key presses with `U8g2`](#detect-key-presses-with-u8g2)
 * [Control menu from your sketch](#control-menu-from-your-sketch)
 
-## Create menu object
+## Create menu object (AltSerialGraphicLCD version)
 
 With default settings, where `glcd` is an object of class `GLCD` that uses SoftwareSerial to communicate with LCD equipped with SparkFun Graphic LCD Serial Backpack:
 
@@ -39,7 +45,25 @@ GEM menu(glcd);
 
 > _Related examples_: [[Example 01: Basic|Example-01:-Basic]], [[Example 02: Blink|Example-02:-Blink]], [[Example 03: Party Hard!|Example-03:-Party-Hard!]]
 
-## Init and draw menu to the screen
+## Create menu object (U8g2 version)
+
+First, choose proper [constructor](https://github.com/olikraus/u8g2/wiki/u8g2setupcpp) of U8g2 library, based on LCD controller being used and desired configuration (`U8G2_KS0108_128X64_1` in the example). Then proceed as follows:
+
+```cpp
+// Create an instance of the U8g2 library.
+// Use constructor that matches your setup (see https://github.com/olikraus/u8g2/wiki/u8g2setupcpp for details).
+// This instance is used to call all the subsequent U8g2 functions (internally from GEM library,
+// or manually in your sketch if it is required).
+// Please update the pin numbers according to your setup. Use U8X8_PIN_NONE if the reset pin is not connected
+U8G2_KS0108_128X64_1 u8g2(U8G2_R0, 8, 9, 10, 11, 12, 13, 18, 19, /*enable=*/ A0, /*dc=*/ A1, /*cs0=*/ A3, /*cs1=*/ A2, /*cs2=*/ U8X8_PIN_NONE, /* reset=*/ U8X8_PIN_NONE);   // Set R/W to low!
+
+// Menu object
+GEM_u8g2 menu(u8g2);`
+```
+
+> _Related examples_: [[Example 01: Basic|Example-01:-Basic]], [[Example 02: Blink|Example-02:-Blink]], [[Example 03: Party Hard!|Example-03:-Party-Hard!]]
+
+## Init and draw menu to the screen (AltSerialGraphicLCD version)
 
 Generally in `setup()` function of the sketch:
 
@@ -68,6 +92,44 @@ menu.drawMenu();
 ```
 
 > _Related examples_: [[Example 01: Basic|Example-01:-Basic]], [[Example 02: Blink|Example-02:-Blink]], [[Example 03: Party Hard!|Example-03:-Party-Hard!]]
+
+## Init and draw menu to the screen (U8g2 version)
+
+Generally in `setup()` function of the sketch:
+
+```cpp
+// U8g2 library init.
+u8g2.begin();
+
+// Menu init
+menu.init();
+
+// Menu setup: add menu items to menu pages to menu here (see below for examples)
+menuPageMain.addMenuItem(menuItemByte);
+menu.setMenuPageCurrent(menuPageMain);
+
+// Menu draw
+menu.drawMenu();
+```
+
+Optionally, to utilize built-in key press event detection features of U8g2 library, supply `u8g2.begin()` method with pin numbers the push-buttons are attached to ([read more](#detect-key-presses-with-u8g2) for details):
+
+```cpp
+// U8g2 library init. Pass pin numbers the buttons are connected to.
+// The push-buttons should be wired with pullup resistors (so the LOW means that the button is pressed)
+u8g2.begin(/*Select/OK=*/ 7, /*Right/Next=*/ 4, /*Left/Prev=*/ 3, /*Up=*/ 5, /*Down=*/ 2, /*Home/Cancel=*/ 6);
+```
+
+> _Related examples_: [[Example 01: Basic|Example-01:-Basic]], [[Example 02: Blink|Example-02:-Blink]], [[Example 03: Party Hard!|Example-03:-Party-Hard!]]
+
+## Enable Cyrillyc
+
+For U8g2 version of GEM only. You may use Cyrillic in menu title, menu item labels (including buttons and menu page links), and select options. Editable strings with Cyrillic characters are **not supported** (edit mode of such strings may lead to unpredictable results due to incompatibility with 2-byte characters). Increases required program storage space, use cautiously. By default Cyrillic typeset is off. To enable Cyrillic support, call `enableCyrillic()` method before `init()`:
+
+```cpp
+menu.enableCyrillic();
+```
+> _Related examples_: [[Example 01: Basic|Example-01:-Basic]]
 
 ## Create menu page
 
@@ -411,6 +473,8 @@ void buttonContextLoop() {
 }
 
 void buttonContextExit() {
+  // Set GEM specific settings to their values
+  menu.reInit();
   // Draw menu back to screen
   menu.drawMenu();
   // Clear context (assigns `nullptr` values to function pointers
@@ -506,6 +570,27 @@ void loop() {
 ```
 
 > _Related examples_: [[Example 01: Basic|Example-01:-Basic]], [[Example 02: Blink|Example-02:-Blink]], [[Example 03: Party Hard!|Example-03:-Party-Hard!]]
+
+## Detect key presses with `U8g2`
+
+If you are using U8g2 version of GEM, you can utilize [U8g2](https://github.com/olikraus/U8g2_Arduino) library built-in key press event detection (although it is still possible to use other key detection methods as well). To use it, first supply [`u8g2.begin()`](https://github.com/olikraus/u8g2/wiki/u8g2reference#begin) method with pin numbers the push-buttons are attached to:
+
+```cpp
+u8g2.begin(/*Select/OK=*/ 7, /*Right/Next=*/ 4, /*Left/Prev=*/ 3, /*Up=*/ 5, /*Down=*/ 2, /*Home/Cancel=*/ 6);
+```
+
+Modify the `loop()` function to include press event detection through [`u8g2.getMenuEvent()`](https://github.com/olikraus/u8g2/wiki/u8g2reference#getmenuevent) method as follows:
+
+```cpp
+void loop() {
+  // If menu is ready to accept button press...
+  if (menu.readyForKey()) {
+    // ...detect key press using U8g2 library
+    // and pass pressed button to menu
+    menu.registerKeyPress(u8g2.getMenuEvent());
+  }
+}
+```
 
 ## Control menu from your sketch
 

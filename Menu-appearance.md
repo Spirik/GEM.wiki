@@ -1,7 +1,15 @@
-Appearance of the menu can be customized by adjusting options passed to `GEM` constructor:
+Appearance of the menu can be customized by adjusting options passed to `GEM` constructor.
+
+AltSerialGraphicLCD version:
 
 ```cpp
 GEM menu(glcd[, menuPointerType[, menuItemsPerScreen[, menuItemHeight[, menuPageScreenTopOffset[, menuValuesLeftOffset]]]]]);
+```
+
+U8g2 version:
+
+```cpp
+GEM_u8g2 menu(u8g2[, menuPointerType[, menuItemsPerScreen[, menuItemHeight[, menuPageScreenTopOffset[, menuValuesLeftOffset]]]]]);
 ```
 
 ## Options
@@ -35,9 +43,11 @@ GEM menu(glcd[, menuPointerType[, menuItemsPerScreen[, menuItemHeight[, menuPage
   *Type*: `byte`  
   *Units*: dots  
   *Default*: `86`  
-  Offset from the left of the screen to the value of the associated with menu item variable (effectively the space left for the title of the menu item to be printed on screen). Suitable for 128x64 screen with other variables at their default values; 86 - maximum value for 128x64 screen.
+  Offset from the left of the screen to the value of the associated with menu item variable (effectively the space left for the title of the menu item to be printed on screen). Suitable for 128x64 screen with other variables at their default values; 86 - recommended value for 128x64 screen.
 
 > **Note:** carefully choose values of `menuItemsPerScreen`, `menuItemHeight`, `menuPageScreenTopOffset`, `menuValuesLeftOffset` in accordance to the actual size of your LCD screen. Default values of these options are suitable for 128x64 screens. But that is not the only possible option: the other combination of values you set may also be suitable - just calculate them correctly and see what works best for you.
+
+> **Note:** long title of the menu page `GEMPage` won't overflow to the new line in U8g2 version and will be truncated at the edge of the screen.
 
 ## Examples
 
@@ -70,6 +80,8 @@ GEM menu(glcd, GEM_POINTER_DASH, 5, 10, 10, 80);
 ```cpp
 GEM menu(glcd, GEM_POINTER_ROW, 4, 10, 16, 80);
 ```
+
+> **Note:** screenshot of the AltSerialGraphicLCD version is shown, long title of the menu page won't overflow to the new line in U8g2 version and will be truncated at the edge of the screen.
 
 ***
 

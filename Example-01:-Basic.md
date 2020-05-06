@@ -1,6 +1,6 @@
 ![](/Spirik/GEM/wiki/images/ex_GEM_01_basic_hero_edited_1400.jpg)
 
-Additional documentation for an [example](https://github.com/Spirik/GEM/blob/master/examples/Example-01_Basic/Example-01_Basic.ino) supplied with the GEM library that demonstrates basic usage of a library.
+Additional documentation for an [example](https://github.com/Spirik/GEM/blob/master/examples) supplied with the GEM library that demonstrates basic usage of a library.
 
 * [About](#about)
 * [Highlights](#highlights)
@@ -12,7 +12,9 @@ Additional documentation for an [example](https://github.com/Spirik/GEM/blob/mas
 
 This example demonstrates creation of simple one page menu with one editable menu item associated with `int` variable, one with `boolean` variable, and a button, pressing of which will result in `int` variable value printed to Serial monitor if `boolean` variable is set to `true`.
 
-More detailed walkthrough of this example can be found in [Readme](https://github.com/Spirik/GEM#how-to-use).
+More detailed walkthrough of this example can be found in Readme ([AltSerialGraphicLCD version](https://github.com/Spirik/GEM#how-to-use-with-altserialgraphiclcd) and [U8g2 version](https://github.com/Spirik/GEM#how-to-use-with-u8g2)).
+
+Cyrillic version of this example (for U8g2 version of GEM only) can be found [here](https://github.com/Spirik/GEM/blob/master/examples/U8g2/Example-04_Basic_Cyr/Example-04_Basic_Cyr.ino).
 
 ## Highlights
 
@@ -24,11 +26,15 @@ In this example it will be shown how to:
 
 ## Schematic and Breadboard
 
-This example relies on the Test bench configuration described [[here|Test-bench]].
+This example relies on the Test bench configuration ([[AltSerialGraphicLCD version|Test-bench-for-AltSerialGraphicLCD-version]] and [[U8g2 version|Test-bench-for-U8g2-version]]).
 
 ## Sketch
 
-Annotated sketch is supplied with the library and can be found at "examples/Example-01_Basic/[Example-01_Basic.ino](https://github.com/Spirik/GEM/blob/master/examples/Example-01_Basic/Example-01_Basic.ino)".
+Annotated sketch is supplied with the library and can be found at:
+* "examples/AltSerialGraphicLCD/Example-01_Basic/[Example-01_Basic.ino](https://github.com/Spirik/GEM/blob/master/examples/AltSerialGraphicLCD/Example-01_Basic/Example-01_Basic.ino)" (AltSerialGraphicLCD version) 
+* "examples/U8g2/Example-01_Basic/[Example-01_Basic.ino](https://github.com/Spirik/GEM/blob/master/examples/U8g2/Example-01_Basic/Example-01_Basic.ino)" (U8g2 version).
+
+Additional Cyrillic version of this example is available for U8g2 version of GEM at "examples/U8g2/Example-04_Basic_Cyr/[Example-04_Basic_Cyr.ino](https://github.com/Spirik/GEM/blob/master/examples/U8g2/Example-04_Basic_Cyr/Example-04_Basic_Cyr.ino)". 
 
 ## Run
 

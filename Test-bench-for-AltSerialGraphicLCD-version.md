@@ -10,7 +10,7 @@ The following basic configuration can be prepared in order to follow along with 
 
 ## About
 
-Test bench consists of 128x64 Graphic LCD screen with properly [[configured|Initial-setup]] SparkFun Graphic LCD Serial Backpack and 6 push-buttons (momentary switches) used to navigate through the menu: four directional controls, one Cancel, and one Ok.
+Test bench for AltSerialGraphicLCD version of library consists of 128x64 Graphic LCD screen with properly [[configured|Initial-setup]] SparkFun Graphic LCD Serial Backpack and 6 push-buttons (momentary switches) used to navigate through the menu: four directional controls, one Cancel, and one Ok.
 
 ## Parts List
 
@@ -26,7 +26,7 @@ Schematic is simple. Each switch is connected to the input pin 2 to 7 of Arduino
 
 SparkFun Graphic LCD Serial Backpack is attached to LCD screen and connected to the 5V power source and to digital pins 8 and 9 of Arduino for serial communication via SoftwareSerial library.
 
-![](/Spirik/GEM/wiki/images/ex_GEM_01_basic_schem_edited_1400.png)
+![](/Spirik/GEM/wiki/images/ex_GEM_01_basic_schem_edited_1400_o.png)
 
 ## Breadboard
 
@@ -34,8 +34,8 @@ Connect one terminal of each momentary switch both to its corresponding Arduino 
 
 Connect LCD screen to SparkFun Graphic LCD Serial Backpack through its 20 control pins. Connect TX pin of backpack to digital pin 8 of Arduino, connect RX pin of backpack to digital pin 9 of Arduino. Connect backpack to 5V power source and to ground (through its Vin and GND pins respectively).
 
-![](/Spirik/GEM/wiki/images/ex_GEM_01_basic_bb_edited_1776.png)
+![](/Spirik/GEM/wiki/images/ex_GEM_01_basic_bb_edited_1776_o.png)
 
 ## Use
 
-This test bench is compatible with the [examples](https://github.com/Spirik/GEM/tree/master/examples) supplied with the GEM library (if not stated otherwise). After compiling and uploading sketch to Arduino, wait while LCD screen boots and menu is being initialized and drawn to the screen. You now may use push-buttons to navigate and interact with the menu. See description of the specific example for details.
+This test bench is compatible with the [AltSerialGraphicLCD examples](https://github.com/Spirik/GEM/tree/master/examples/AltSerialGraphicLCD) supplied with the GEM library (if not stated otherwise). After compiling and uploading sketch to Arduino, wait while LCD screen boots and menu is being initialized and drawn to the screen. You now may use push-buttons to navigate and interact with the menu. See description of the specific example for details.

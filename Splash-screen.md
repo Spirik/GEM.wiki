@@ -1,9 +1,15 @@
 ![](/Spirik/GEM/wiki/images/splash_GEM_hero_edited_1400.jpg)
 
-There are two consequent splash screens drawn on the display during initialization. The first one is being SparkFun logo (by default) which is drawn during `glcd.reset()` command. It is controlled by AltSerialGraphicLCD library and can be turned off or changed through `GLCD` object methods. The second one is GEM logo with library version number and is drawn during `menu.init()` command. It can be customized through `GEM` object methods.
+For AltSerialGraphicLCD version of library there are two consequent splash screens drawn on the display during initialization. The first one is being SparkFun logo (by default) which is drawn during `glcd.reset()` command. It is controlled by AltSerialGraphicLCD library and can be turned off or changed through `GLCD` object methods.
 
-* [GLCD splash](#glcd-splash)
+The second one is GEM logo with library version number and is drawn during `menu.init()` command. It can be customized through `GEM` object methods.
+
+U8g2 version displays only the latter splash screen.
+
+* [GLCD splash](#glcd-splash) (AltSerialGraphicLCD version only)
 * [GEM splash](#gem-splash)
+* [Custom splash](#custom-splash-altserialgraphiclcd-version) (AltSerialGraphicLCD version)
+* [Custom splash](#custom-splash-u8g2-version) (U8g2 version)
 
 ## GLCD splash
 
@@ -89,9 +95,7 @@ menu.hideVersion();
 
 ![](/Spirik/GEM/wiki/images/gem-splash-05-1400.jpg)
 
-***
-
-### Custom sprite
+## Custom splash (AltSerialGraphicLCD version)
 
 It is possible to display custom sprite instead of GEM logo. The following is the format of the sprite as described in AltSerialGraphicLCD library documentation:
 
@@ -113,6 +117,39 @@ Then run the following command before `menu.init()`:
 
 ```cpp
 menu.setSplash(customSprite);
+```
+
+This will result in custom sprite drawn in the center of the screen during initialization. Version number in the case of using custom sprite will be prepended with library name:
+
+![](/Spirik/GEM/wiki/images/gem-splash-06-1400.jpg)
+
+Version number can be hidden in this case as well:
+
+```cpp
+menu.hideVersion();
+```
+
+![](/Spirik/GEM/wiki/images/gem-splash-07-1400.jpg)
+
+## Custom splash (U8g2 version)
+
+It is possible to display custom image instead of GEM logo. The image should be presented in [XBM](https://en.wikipedia.org/wiki/X_BitMap) format.
+
+To define a custom XBM image, create an array of bytes stored in [flash (program) memory](https://www.arduino.cc/reference/en/language/variables/utilities/progmem/) (using an `U8X8_PROGMEM` alias from U8g2 library) and define two macro aliases for width and height of the image:
+
+```cpp
+#define splash_width  12
+#define splash_height 12
+static const unsigned char splash_bits [] U8X8_PROGMEM = {
+  0xc0,0xf7,0x60,0xfe,0x30,0xfe,0x18,0xff,0x8c,0xff,0xc6,0xff,
+  0xe3,0xff,0xf1,0xff,0x19,0xff,0x7f,0xfc,0xff,0xfd,0xfe,0xf7
+};
+```
+
+Then run the following command before `menu.init()`:
+
+```cpp
+menu.setSplash(splash_width, splash_height, splash_bits);
 ```
 
 This will result in custom sprite drawn in the center of the screen during initialization. Version number in the case of using custom sprite will be prepended with library name:

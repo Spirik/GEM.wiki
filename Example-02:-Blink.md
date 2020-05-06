@@ -1,6 +1,6 @@
 ![](/Spirik/GEM/wiki/images/ex_GEM_02_blink_hero_edited_1400.jpg)
 
-Additional documentation for an [example](https://github.com/Spirik/GEM/blob/master/examples/Example-02_Blink/Example-02_Blink.ino) supplied with the GEM library that demonstrates creation of submenu, validation callback and button actions with custom [context](https://github.com/Spirik/GEM#appcontext).
+Additional documentation for an [example](https://github.com/Spirik/GEM/blob/master/examples) supplied with the GEM library that demonstrates creation of submenu, validation callback and button actions with custom [context](https://github.com/Spirik/GEM#appcontext).
 
 * [About](#about)
 * [Highlights](#highlights)
@@ -10,7 +10,7 @@ Additional documentation for an [example](https://github.com/Spirik/GEM/blob/mas
 
 ## About
 
-This example demonstrates creation of two page menu with one editable menu item associated with `int` variable, one with `char[17]` variable, and two buttons, pressing of which will result in blinking with internal LED: one button will launch `delay()` based routine and create context with `context.allowExit` set to `true`, and the second one - `millis()` based routine with `context.allowExit` set to `false`, that will require manual exit from the context's loop with explicit call to `context.exit()` routine.
+This example demonstrates creation of two page menu with one editable menu item associated with `int` variable, one with `char[17]` variable, and two buttons, pressing of which will result in flashing of label on the screen (and blinking with internal LED for AltSerialGraphicLCD version): one button will launch `delay()` based routine and create context with `context.allowExit` set to `true`, and the second one - `millis()` based routine with `context.allowExit` set to `false`, that will require manual exit from the context's loop with explicit call to `context.exit()` routine.
 
 Callback function is attached to menu item linked to `int` variable, making sure that variable is within allowable range.
 
@@ -26,17 +26,19 @@ In this example it will be shown how to:
 
 ## Schematic and Breadboard
 
-This example relies on the Test bench configuration described [[here|Test-bench]].
+This example relies on the Test bench configuration ([[AltSerialGraphicLCD version|Test-bench-for-AltSerialGraphicLCD-version]] and [[U8g2 version|Test-bench-for-U8g2-version]]).
 
 ## Sketch
 
-Annotated sketch is supplied with the library and can be found at "examples/Example-02_Blink/[Example-02_Blink.ino](https://github.com/Spirik/GEM/blob/master/examples/Example-02_Blink/Example-02_Blink.ino)".
+Annotated sketch is supplied with the library and can be found at:
+* "examples/AltSerialGraphicLCD/Example-02_Blink/[Example-02_Blink.ino](https://github.com/Spirik/GEM/blob/master/examples/AltSerialGraphicLCD/Example-02_Blink/Example-02_Blink.ino)" (AltSerialGraphicLCD version) 
+* "examples/U8g2/Example-02_Blink/[Example-02_Blink.ino](https://github.com/Spirik/GEM/blob/master/examples/U8g2/Example-02_Blink/Example-02_Blink.ino)" (U8g2 version).
 
 ## Run
 
 After compiling and uploading sketch to Arduino, wait while LCD screen boots and menu is being initialized and drawn to the screen. Then start pressing the push-buttons and navigate through the menu. Pressing "Ok" button (attached to pin 7) will trigger edit mode of the "Interval" or "Label" variable, or invoke action associated with "Blink v1" and "Blink v2" menu buttons.
 
-Setting "Interval" variable to the value less then 50 will result in it set to the value of 50 automatically. Launching then one of the "Blink" actions will result in internal LED of Arduino board blink with specified interval (in ms). Text on the screen of LCD, defined by the "Label" variable, will blink as well.
+Setting "Interval" variable to the value less then 50 will result in it set to the value of 50 automatically. Launching then one of the "Blink" actions will result in flashing of "Label" variable value on the screen (and blinking with internal LED of Arduino board for AltSerialGraphicLCD version) with specified interval (in ms).
 
 To exit Blink loop press "Cancel" button (attached to pin 6).
 
