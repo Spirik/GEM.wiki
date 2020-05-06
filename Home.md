@@ -1,4 +1,4 @@
-Welcome to the GEM wiki!
+**Welcome to the GEM wiki!**
 
 This wiki extends the information provided in [Readme](https://github.com/Spirik/GEM/blob/master/README.md) and provides additional documentation for [examples](https://github.com/Spirik/GEM/tree/master/examples) supplied with the library.
 
