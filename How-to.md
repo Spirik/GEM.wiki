@@ -394,6 +394,8 @@ You can mark menu item as readonly during its creation, e.g.:
 ```cpp
 GEMItem menuItemByteNumber("Byte:", byteNumber, GEM_READONLY);
 GEMItem menuItemName("Name:", name, myNameSelect, GEM_READONLY);
+GEMItem menuItemButton("Print", printData, GEM_READONLY);
+GEMItem menuItemSettings("Settings", menuPageSettings, GEM_READONLY);
 ```
 
 Note, that you cannot specify both readonly mode and callback (see above) in the same constructor. However, you can set readonly mode for menu item with (or without) callback explicitly later using `GEMItem::setReadonly()` method:
@@ -403,7 +405,7 @@ menuItemByteNumber.setReadonly();
 menuItemName.setReadonly();
 ```
 
-Readonly menu items are marked with symbol `^` and won't allow user to interact with the associated variable. Of course, it still can be changed programmatically.
+Readonly menu items are marked with symbol `^` and won't allow user to interact with the associated variable (as well as activate readonly menu links or buttons). Of course, it still can be changed programmatically.
 
 > _Related examples_: [[Example 03: Party Hard!|Example-03:-Party-Hard!]]
 
