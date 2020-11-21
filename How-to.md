@@ -12,10 +12,14 @@ The following is a small reference on how to do common tasks when creating a men
 * [Create menu page](#create-menu-page)
 * [Create `byte` menu item](#create-byte-menu-item)
 * [Create `int` menu item](#create-int-menu-item)
+* [Create `float` menu item](#create-float-menu-item)
+* [Create `double` menu item](#create-double-menu-item)
 * [Create `boolean` menu item](#create-boolean-menu-item)
 * [Create `char[17]` (a.k.a. `char[GEM_STR_LEN]`) menu item](#create-char17-aka-chargem_str_len-menu-item)
 * [Create `byte` option select](#create-byte-option-select)
 * [Create `int` option select](#create-int-option-select)
+* [Create `float` option select](#create-float-option-select)
+* [Create `double` option select](#create-double-option-select)
 * [Create `char[n]` option select](#create-charn-option-select)
 * [Add menu item callback](#add-menu-item-callback)
 * [Make menu item readonly](#make-menu-item-readonly)
@@ -25,6 +29,7 @@ The following is a small reference on how to do common tasks when creating a men
 * [Detect key presses with `KeyDetector`](#detect-key-presses-with-keydetector)
 * [Detect key presses with `U8g2`](#detect-key-presses-with-u8g2)
 * [Control menu from your sketch](#control-menu-from-your-sketch)
+* [Disable floating-point support](#disable-floating-point-support)
 
 ## Create menu object (AltSerialGraphicLCD version)
 
@@ -189,6 +194,66 @@ menuPageMain.addMenuItem(menuItemIntNumber);
 
 > _Related examples_: [[Example 01: Basic|Example-01:-Basic]], [[Example 02: Blink|Example-02:-Blink]], [[Example 03: Party Hard!|Example-03:-Party-Hard!]]
 
+## Create `float` menu item
+
+Define `float` variable:
+
+```cpp
+float floatNumber = 3.1416;
+```
+
+Create menu item linked to `floatNumber` variable and labeled "Float":
+
+```cpp
+GEMItem menuItemFloatNumber("Float:", floatNumber);
+```
+
+Add menu item to existing menu page (generally in `setup()` function of the sketch, before `menu.drawMenu()` is called):
+
+```cpp
+menuPageMain.addMenuItem(menuItemFloatNumber);
+```
+
+By default, `float` variable is displayed with 6 digits after decimal point (and rounded accordingly if necessary), i.e. `3.141600`. To change that, call `GEMItem::setPrecision()` method:
+
+```cpp
+menuItemFloatNumber.setPrecision(3);
+```
+
+That will result in `3.142` being displayed as a value of the menu item (and that will overwrite original value of `3.1416` upon saving).
+
+> See [Floating-point variables](https://github.com/Spirik/GEM#floating-point-variables) section of Readme for more details on `float` and `double` variables support.
+
+## Create `double` menu item
+
+Define `double` variable:
+
+```cpp
+double doubleNumber = -2.7183;
+```
+
+Create menu item linked to `doubleNumber` variable and labeled "Double":
+
+```cpp
+GEMItem menuItemDoubleNumber("Double:", doubleNumber);
+```
+
+Add menu item to existing menu page (generally in `setup()` function of the sketch, before `menu.drawMenu()` is called):
+
+```cpp
+menuPageMain.addMenuItem(menuItemDoubleNumber);
+```
+
+By default, `double` variable is displayed with 6 digits after decimal point (and rounded accordingly if necessary), i.e. `-2.718300`. To change that, call `GEMItem::setPrecision()` method:
+
+```cpp
+menuItemDoubleNumber.setPrecision(3);
+```
+
+That will result in `-2.718` being displayed as a value of the menu item (and that will overwrite original value of `-2.718` upon saving).
+
+> See [Floating-point variables](https://github.com/Spirik/GEM#floating-point-variables) section of Readme for more details on `float` and `double` variables support.
+
 ## Create `boolean` menu item
 
 Define `boolean` variable:
@@ -276,7 +341,7 @@ menuPageMain.addMenuItem(menuItemByteNumber);
 Define `int` variable:
 
 ```cpp
-byte intNumber = -512;
+int intNumber = -512;
 ```
 
 Create array of options:
@@ -305,6 +370,78 @@ Add menu item to existing menu page (generally in `setup()` function of the sket
 
 ```cpp
 menuPageMain.addMenuItem(menuItemIntNumber);
+```
+
+## Create `float` option select
+
+Define `float` variable:
+
+```cpp
+float floatNumber = -3.14;
+```
+
+Create array of options:
+
+```cpp
+SelectOptionFloat optionsArray[] = {{"Opt 1", -3.14}, {"Opt 2", 0}, {"Opt 3", 3.14}};
+```
+
+Supply array of options to `GEMSelect` constructor (note that length of the array should be explicitly supplied/calculated because array is passed by reference):
+
+```cpp
+GEMSelect myFloatSelect(3, optionsArray);
+// or
+GEMSelect myFloatSelect(sizeof(optionsArray)/sizeof(SelectOptionFloat), optionsArray);
+// or (no need to explicitly define optionsArray[] in this case)
+GEMSelect myFloatSelect(3, (SelectOptionFloat[]){{"Opt 1", -3.14}, {"Opt 2", 0}, {"Opt 3", 3.14}});
+```
+
+Create menu item linked to `floatNumber` variable and to `myFloatSelect`, and labeled "Number":
+
+```cpp
+GEMItem menuItemFloatNumber("Number:", floatNumber, myFloatSelect);
+```
+
+Add menu item to existing menu page (generally in `setup()` function of the sketch, before `menu.drawMenu()` is called):
+
+```cpp
+menuPageMain.addMenuItem(menuItemFloatNumber);
+```
+
+## Create `double` option select
+
+Define `double` variable:
+
+```cpp
+double doubleNumber = -2.7183;
+```
+
+Create array of options:
+
+```cpp
+SelectOptionDouble optionsArray[] = {{"Opt 1", -2.7183}, {"Opt 2", 0}, {"Opt 3", 2.7183}};
+```
+
+Supply array of options to `GEMSelect` constructor (note that length of the array should be explicitly supplied/calculated because array is passed by reference):
+
+```cpp
+GEMSelect myDoubleSelect(3, optionsArray);
+// or
+GEMSelect myDoubleSelect(sizeof(optionsArray)/sizeof(SelectOptionDouble), optionsArray);
+// or (no need to explicitly define optionsArray[] in this case)
+GEMSelect myDoubleSelect(3, (SelectOptionDouble[]){{"Opt 1", -2.7183}, {"Opt 2", 0}, {"Opt 3", 2.7183}});
+```
+
+Create menu item linked to `doubleNumber` variable and to `myDoubleSelect`, and labeled "Number":
+
+```cpp
+GEMItem menuItemDoubleNumber("Number:", doubleNumber, myDoubleSelect);
+```
+
+Add menu item to existing menu page (generally in `setup()` function of the sketch, before `menu.drawMenu()` is called):
+
+```cpp
+menuPageMain.addMenuItem(menuItemDoubleNumber);
 ```
 
 ## Create `char[n]` option select
@@ -398,7 +535,7 @@ GEMItem menuItemButton("Print", printData, GEM_READONLY);
 GEMItem menuItemSettings("Settings", menuPageSettings, GEM_READONLY);
 ```
 
-Note, that you cannot specify both readonly mode and callback (see above) in the same constructor. However, you can set readonly mode for menu item with (or without) callback explicitly later using `GEMItem::setReadonly()` method:
+Note that you cannot specify both readonly mode and callback (see above) in the same constructor. However, you can set readonly mode for menu item with (or without) callback explicitly later using `GEMItem::setReadonly()` method:
 
 ```cpp
 menuItemByteNumber.setReadonly();
@@ -625,3 +762,19 @@ menu.registerKeyPress(GEM_KEY_OK); // Toggle boolean menu item, enter edit mode
                                    // exit edit mode with saving the variable,
                                    // execute code associated with button
 ```
+
+## Disable floating-point support
+
+It is possible to exclude support for editable `float` and `double` variables to save some space on your chip (up to 10% of program storage space on UNO). For that, locate file [config.h](https://github.com/Spirik/GEM/blob/master/src/config.h) that comes with the library, open it and comment out corresponding inclusion, i.e. change this line:
+
+```cpp
+#include "config/support-float-edit.h"
+```
+
+to
+
+```cpp
+// #include "config/support-float-edit.h"
+```
+
+Note that [option selects](#create-float-option-select) support `float` and `double` variables regardless of this setting.
