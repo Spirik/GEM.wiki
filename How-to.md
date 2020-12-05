@@ -23,6 +23,7 @@ The following is a small reference on how to do common tasks when creating a men
 * [Create `char[n]` option select](#create-charn-option-select)
 * [Add menu item callback](#add-menu-item-callback)
 * [Make menu item readonly](#make-menu-item-readonly)
+* [Hide or show menu item](#hide-or-show-menu-item)
 * [Create button (basic)](#create-button-basic)
 * [Create button (advanced, with custom context)](#create-button-advanced-with-custom-context)
 * [Create submenu](#create-submenu)
@@ -526,6 +527,8 @@ void loadPreset() {
 
 ## Make menu item readonly
 
+Readonly menu items are marked with symbol `^` and won't allow user to interact with the associated variable (as well as activate readonly menu links or buttons). Of course, it still can be changed programmatically.
+
 You can mark menu item as readonly during its creation, e.g.:
 
 ```cpp
@@ -538,13 +541,45 @@ GEMItem menuItemSettings("Settings", menuPageSettings, GEM_READONLY);
 Note that you cannot specify both readonly mode and callback (see above) in the same constructor. However, you can set readonly mode for menu item with (or without) callback explicitly later using `GEMItem::setReadonly()` method:
 
 ```cpp
-menuItemByteNumber.setReadonly();
-menuItemName.setReadonly();
+menuItemByteNumber.setReadonly(); // Enable readonly mode
+menuItemName.setReadonly(false); // Disable readonly mode
 ```
 
-Readonly menu items are marked with symbol `^` and won't allow user to interact with the associated variable (as well as activate readonly menu links or buttons). Of course, it still can be changed programmatically.
+To get current state of the menu item use `GEMItem.getReadonly()` method:
+
+```cpp
+boolean isReadonly = menuItemByteNumber.getReadonly();
+```
+
+You can use it to toggle readonly mode of the menu item by supplying its negated output directly to `GEMItem::setReadonly()` method:
+
+```cpp
+menuItemByteNumber.setReadonly(!menuItemByteNumber.getReadonly());
+```
 
 > _Related examples_: [[Example 03: Party Hard!|Example-03:-Party-Hard!]]
+
+## Hide or show menu item
+
+Hidden menu items won't be printed to the screen the next time menu is drawn (and user won't be able to activate them via graphical interface of the menu). To hide or show menu item use the following methods:
+
+```cpp
+menuItemByteNumber.hide(); // Hide
+menuItemPrintButton.hide(false); // Show
+menuItemName.show(); // Show
+```
+
+To get current state of the menu item use `GEMItem.getHidden()` method:
+
+```cpp
+boolean isHidden = menuItemByteNumber.getHidden();
+```
+
+You can use it to toggle menu item visibility by supplying its negated output directly to `GEMItem::hide()` method:
+
+```cpp
+menuItemByteNumber.hide(!menuItemByteNumber.getHidden());
+```
 
 ## Create button (basic)
 
