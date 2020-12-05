@@ -542,6 +542,7 @@ Note that you cannot specify both readonly mode and callback (see above) in the 
 
 ```cpp
 menuItemByteNumber.setReadonly(); // Enable readonly mode
+menuItemIntNumber.setReadonly(true); // Enable readonly mode
 menuItemName.setReadonly(false); // Disable readonly mode
 ```
 
@@ -565,6 +566,7 @@ Hidden menu items won't be printed to the screen the next time menu is drawn (an
 
 ```cpp
 menuItemByteNumber.hide(); // Hide
+menuItemIntButton.hide(true); // Hide
 menuItemPrintButton.hide(false); // Show
 menuItemName.show(); // Show
 ```
