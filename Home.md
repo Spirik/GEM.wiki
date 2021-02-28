@@ -1,3 +1,5 @@
+![](/Spirik/GEM/wiki/images/wiki_GEM_hero_edited_1808.jpg)
+
 **Welcome to the GEM wiki!**
 
 This wiki extends the information provided in [Readme](https://github.com/Spirik/GEM/blob/master/README.md) and provides additional documentation for [examples](https://github.com/Spirik/GEM/tree/master/examples) supplied with the library.
