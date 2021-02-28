@@ -23,12 +23,6 @@ This is default mode of AltSerialGraphicLCD splash. Run the following command wi
 glcd.set(GLCD_ID_SPLASH, 1);
 ```
 
-or
-
-```cpp
-glcd.toggleSplash(1);
-```
-
 ![](/Spirik/GEM/wiki/images/gem-splash-03-1400.jpg)
 
 ***
@@ -41,12 +35,6 @@ Run the following command with your `glcd` object before calling `glcd.reset()` 
 glcd.set(GLCD_ID_SPLASH, 2);
 ```
 
-or
-
-```cpp
-glcd.toggleSplash(2);
-```
-
 ![](/Spirik/GEM/wiki/images/gem-splash-02-1400.jpg)
 
 ***
@@ -57,12 +45,6 @@ Run the following command with your `glcd` object before calling `glcd.reset()` 
 
 ```cpp
 glcd.set(GLCD_ID_SPLASH, 0);
-```
-
-or
-
-```cpp
-glcd.toggleSplash(0);
 ```
 
 ![](/Spirik/GEM/wiki/images/gem-splash-01-1400.jpg)
@@ -91,6 +73,16 @@ Version number can be turned off by calling the following command before `menu.i
 
 ```cpp
 menu.hideVersion();
+```
+
+***
+
+### Set splash screen delay (or disable splash screen)
+
+By default splash screen is displayed for 1000ms. You can change this by calling `menu.setSplashDelay()` method and supplying it with required delay in ms. Maximum supported value is 65535ms. Setting to 0 will disable splash screen. Should be called before `menu.init()`:
+
+```cpp
+menu.setSplashDelay(0);
 ```
 
 ![](/Spirik/GEM/wiki/images/gem-splash-05-1400.jpg)
