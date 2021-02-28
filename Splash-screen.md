@@ -75,6 +75,8 @@ Version number can be turned off by calling the following command before `menu.i
 menu.hideVersion();
 ```
 
+![](/Spirik/GEM/wiki/images/gem-splash-05-1400.jpg)
+
 ***
 
 ### Set splash screen delay (or disable splash screen)
@@ -85,7 +87,7 @@ By default splash screen is displayed for 1000ms. You can change this by calling
 menu.setSplashDelay(0);
 ```
 
-![](/Spirik/GEM/wiki/images/gem-splash-05-1400.jpg)
+![](/Spirik/GEM/wiki/images/gem-splash-01-1400.jpg)
 
 ## Custom splash (AltSerialGraphicLCD version)
 
