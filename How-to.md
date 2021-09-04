@@ -713,7 +713,7 @@ Create `KeyDetector` object:
 KeyDetector myKeyDetector(keys, sizeof(keys)/sizeof(Key));
 ```
 
-To account for switch bounce effect of the buttons (if occur) you may want to specify `debounceDelay` (in ms) as the second argument to `KeyDetector` constructor:
+To account for switch bounce effect of the buttons (if occur) you may want to specify `debounceDelay` (in ms) as the third argument to `KeyDetector` constructor:
 
 ```cpp
 KeyDetector myKeyDetector(keys, sizeof(keys)/sizeof(Key), 10);
@@ -767,6 +767,8 @@ void loop() {
   }
 }
 ```
+
+> _Related examples_: [[Example 01: Basic|Example-01:-Basic]], [[Example 02: Blink|Example-02:-Blink]], [[Example 03: Party Hard!|Example-03:-Party-Hard!]]
 
 ## Control menu from your sketch
 
