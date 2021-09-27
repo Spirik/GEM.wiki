@@ -22,7 +22,7 @@ Test bench for U8g2 version of library consists of 128x64 Graphic LCD screen (wi
 
 ## Schematic
 
-Each switch is connected to the input pin 2 to 7 of Arduino using pullup resistor (so the LOW means that the button is pressed). Note, that this is different from how test bench for AltSerialGraphicLCD version is wired. You may wish to implement additional debounce filtering to minify chances of false readings at the moment of button press.
+Each switch is connected to the input pin 2 to 7 of Arduino using pullup resistor (so the LOW means that the button is pressed). Note, that this is different from how test bench for AltSerialGraphicLCD or Adafruit GFX version is wired. You may wish to implement additional debounce filtering to minify chances of false readings at the moment of button press.
 
 LCD screen is wired as described below.
 

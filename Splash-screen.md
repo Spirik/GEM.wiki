@@ -4,12 +4,13 @@ For AltSerialGraphicLCD version of library there are two consequent splash scree
 
 The second one is GEM logo with library version number and is drawn during `menu.init()` command. It can be customized through `GEM` object methods.
 
-U8g2 version displays only the latter splash screen.
+U8g2 and Adafruit GFX versions show only the latter splash screen.
 
 * [GLCD splash](#glcd-splash) (AltSerialGraphicLCD version only)
 * [GEM splash](#gem-splash)
 * [Custom splash](#custom-splash-altserialgraphiclcd-version) (AltSerialGraphicLCD version)
 * [Custom splash](#custom-splash-u8g2-version) (U8g2 version)
+* [Custom splash](#custom-splash-adafruit-gfx-version) (Adafruit GFX version)
 
 ## GLCD splash
 
@@ -157,3 +158,40 @@ menu.hideVersion();
 ```
 
 ![](/Spirik/GEM/wiki/images/gem-splash-07-1400.jpg)
+
+## Custom splash (Adafruit GFX version)
+
+It is possible to display custom image instead of GEM logo. The following is the format of the bitmap as described in Adafruit GFX library documentation:
+
+> A contiguous block of bits, where each `1` bit sets the corresponding pixel to 'color', while each `0` bit is skipped.
+
+Bitmap must be presented as a byte array and located in program memory using the PROGMEM directive, width and height of the bitmap must be supplied as a first and second argument to the function respectively. Should be called before `GEM_adafruit_gfx::init()`. See [Bitmaps](https://learn.adafruit.com/adafruit-gfx-graphics-library/graphics-primitives#bitmaps-2002806-39) section of Adafruit GFX documentation for more details and [image2cpp](http://javl.github.io/image2cpp/) webtool for online bitmap conversion.
+
+To define a custom bitmap image, create an array of bytes stored in [flash (program) memory](https://www.arduino.cc/reference/en/language/variables/utilities/progmem/) and define two macro aliases for width and height of the image:
+
+```cpp
+#define splash_width  12
+#define splash_height 12
+static const unsigned char splash_bits [] PROGMEM = {
+  0x03, 0xe0, 0x06, 0x70, 0x0c, 0x70, 0x18, 0xf0, 0x31, 0xf0, 0x63, 0xf0, 0xc7, 0xf0, 0x8f, 0xf0, 
+	0x98, 0xf0, 0xfe, 0x30, 0xff, 0xb0, 0x7f, 0xe0
+};
+```
+
+Then run the following command before `menu.init()`:
+
+```cpp
+menu.setSplash(splash_width, splash_height, splash_bits);
+```
+
+This will result in custom sprite drawn in the center of the screen during initialization. Version number in the case of using custom sprite will be prepended with library name:
+
+![](/Spirik/GEM/wiki/images/gem-agfx-splash-06-1400.jpg)
+
+Version number can be hidden in this case as well:
+
+```cpp
+menu.hideVersion();
+```
+
+![](/Spirik/GEM/wiki/images/gem-agfx-splash-07-1400.jpg)

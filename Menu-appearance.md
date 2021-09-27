@@ -12,6 +12,12 @@ U8g2 version:
 GEM_u8g2 menu(u8g2[, menuPointerType[, menuItemsPerScreen[, menuItemHeight[, menuPageScreenTopOffset[, menuValuesLeftOffset]]]]]);
 ```
 
+Adafruit GFX version:
+
+```cpp
+GEM_adafruit_gfx menu(tft[, menuPointerType[, menuItemsPerScreen[, menuItemHeight[, menuPageScreenTopOffset[, menuValuesLeftOffset]]]]]);
+```
+
 ## Options
 
 ![](/Spirik/GEM/wiki/images/customization-legend.png)
@@ -24,8 +30,9 @@ GEM_u8g2 menu(u8g2[, menuPointerType[, menuItemsPerScreen[, menuItemHeight[, men
 
 * **menuItemsPerScreen** [*optional*]  
   *Type*: `byte`   
+  *Values*: number, `GEM_ITEMS_COUNT_AUTO` (alias for `0`)  
   *Default*: `5`  
-  Count of the menu items per screen. Suitable for 128x64 screen with other variables at their default values.
+  Count of the menu items per screen. Suitable for 128x64 screen with other variables at their default values. If set to `GEM_ITEMS_COUNT_AUTO` (available since GEM ver. 1.3), the number of menu items will be determined automatically based on actual height of the screen.
 
 * **menuItemHeight** [*optional*]  
   *Type*: `byte`  
@@ -113,4 +120,83 @@ GEM menu(glcd, GEM_POINTER_ROW, 9, 6, 10, 80);
 
 ```cpp
 GEM menu(glcd, GEM_POINTER_DASH, 9, 6, 10, 80);
+```
+
+## Changing color (Adafruit GFX version only)
+
+In Adafruit GFX version of GEM it is possible to change text (foreground) and background colors of the color-capable display:
+
+```cpp
+menu.setForegroundColor(0x0000);
+menu.setBackgroundColor(0xFFFF);
+```
+
+Both methods accept color in a 16-bit RGB representation. Adafruit GFX aliases, e.g. `ST77XX_WHITE`, `ST77XX_BLACK`, `ST77XX_RED`, etc. are supported. See Adafruit GFX [documentation](https://learn.adafruit.com/adafruit-gfx-graphics-library/coordinate-system-and-units) for detailed description of a format:
+
+> For color-capable displays, colors are represented as unsigned 16-bit values. Some displays may physically be capable of more or fewer bits than this, but the library operates with 16-bit values... these are easy for the Arduino to work with while also providing a consistent data type across all the different displays. The primary color components — red, green and blue — are all “packed” into a single 16-bit variable, with the most significant 5 bits conveying red, middle 6 bits conveying green, and least significant 5 bits conveying blue.
+
+![](/Spirik/GEM/wiki/images/agfx-color-structure.png)
+
+Color change will take effect next time menu is drawn. Default values: foreground color 0xFFFF (white), background color 0x0000 (black).
+
+> Note that it is possible that some displays may have "inverted" color representation (when R, G, B components come in different order, e.g. B, G, R). If that is the case, try initializing display with different "tab" argument passed to `tft.initR()` function, e.g. `tft.initR(INITR_BLACKTAB)`, or `tft.initR(INITR_GREENTAB)`, etc. Or just reformat your 16-bit number accordingly.
+
+### Examples
+
+![](/Spirik/GEM/wiki/images/gem-agfx-customization-canvas-01-1400.jpg)
+
+```cpp
+menu.setForegroundColor(ST77XX_WHITE);
+menu.setBackgroundColor(ST77XX_BLACK);
+// or
+menu.setForegroundColor(0xFFFF);
+menu.setBackgroundColor(0x0000);
+```
+
+***
+
+![](/Spirik/GEM/wiki/images/gem-agfx-customization-canvas-02-1400.jpg)
+
+```cpp
+menu.setForegroundColor(ST77XX_BLACK);
+menu.setBackgroundColor(ST77XX_WHITE);
+// or
+menu.setForegroundColor(0x0000);
+menu.setBackgroundColor(0xFFFF);
+```
+
+***
+
+![](/Spirik/GEM/wiki/images/gem-agfx-customization-canvas-03-1400.jpg)
+
+```cpp
+menu.setForegroundColor(ST77XX_GREEN);
+menu.setBackgroundColor(ST77XX_BLACK);
+// or
+menu.setForegroundColor(0x07E0);
+menu.setBackgroundColor(0x0000);
+```
+
+***
+
+![](/Spirik/GEM/wiki/images/gem-agfx-customization-canvas-04-1400.jpg)
+
+```cpp
+menu.setForegroundColor(ST77XX_ORANGE);
+menu.setBackgroundColor(ST77XX_BLACK);
+// or
+menu.setForegroundColor(0xFC00);
+menu.setBackgroundColor(0x0000);
+```
+
+***
+
+![](/Spirik/GEM/wiki/images/gem-agfx-customization-canvas-05-1400.jpg)
+
+```cpp
+menu.setForegroundColor(ST77XX_WHITE);
+menu.setBackgroundColor(ST77XX_BLUE);
+// or
+menu.setForegroundColor(0xFFFF);
+menu.setBackgroundColor(0x001F);
 ```

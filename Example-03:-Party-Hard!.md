@@ -29,13 +29,14 @@ In this example it will be shown how to:
 
 ## Schematic and Breadboard
 
-This example relies on the Test bench configuration ([[AltSerialGraphicLCD version|Test-bench-for-AltSerialGraphicLCD-version]] and [[U8g2 version|Test-bench-for-U8g2-version]]).
+This example relies on the Test bench configuration ([[AltSerialGraphicLCD version|Test-bench-for-AltSerialGraphicLCD-version]], [[U8g2 version|Test-bench-for-U8g2-version]] and [[Adafruit GFX version|Test-bench-for-Adafruit-GFX-version]]).
 
 ## Sketch
 
 Annotated sketch (as well as additional file containing animation sprites) is supplied with the library and can be found at:
-* "examples/AltSerialGraphicLCD/[Example-03_Party-Hard](https://github.com/Spirik/GEM/blob/master/examples/AltSerialGraphicLCD/Example-03_Party-Hard)" (AltSerialGraphicLCD version) 
-* "examples/U8g2/[Example-03_Party-Hard](https://github.com/Spirik/GEM/blob/master/examples/U8g2/Example-03_Party-Hard)" (U8g2 version).
+* "examples/AltSerialGraphicLCD/[Example-03_Party-Hard](https://github.com/Spirik/GEM/blob/master/examples/AltSerialGraphicLCD/Example-03_Party-Hard)" (AltSerialGraphicLCD version);
+* "examples/U8g2/[Example-03_Party-Hard](https://github.com/Spirik/GEM/blob/master/examples/U8g2/Example-03_Party-Hard)" (U8g2 version);
+* "examples/AdafruitGFX/[Example-03_Party-Hard](https://github.com/Spirik/GEM/blob/master/examples/AdafruitGFX/Example-03_Party-Hard)" (Adafruit GFX version).
 
 ## Run
 

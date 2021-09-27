@@ -5,9 +5,11 @@ The following is a small reference on how to do common tasks when creating a men
 * Create menu object
   * [AltSerialGraphicLCD version](#create-menu-object-altserialgraphiclcd-version)
   * [U8g2 version](#create-menu-object-u8g2-version)
+  * [Adafruit GFX version](#create-menu-object-adafruit-gfx-version)
 * Init and draw menu to the screen
   * [AltSerialGraphicLCD version](#init-and-draw-menu-to-the-screen-altserialgraphiclcd-version)
   * [U8g2 version](#init-and-draw-menu-to-the-screen-u8g2-version)
+  * [Adafruit GFX version](#init-and-draw-menu-to-the-screen-adafruit-gfx-version)
 * [Enable Cyrillic](#enable-cyrillic)
 * [Create menu page](#create-menu-page)
 * [Create `byte` menu item](#create-byte-menu-item)
@@ -69,6 +71,34 @@ GEM_u8g2 menu(u8g2);`
 
 > _Related examples_: [[Example 01: Basic|Example-01:-Basic]], [[Example 02: Blink|Example-02:-Blink]], [[Example 03: Party Hard!|Example-03:-Party-Hard!]]
 
+## Create menu object (Adafruit GFX version)
+
+Adafruit GFX library supports several different display controllers (through separately installed and included libraries). Choose a matching library for the correct initialization of the display. See available libraries and supported controllers in the [documentation](https://learn.adafruit.com/adafruit-gfx-graphics-library) for Adafruit GFX library.
+
+In case of ST7735-based display, we need to create an instance of the `Adafruit_ST7735` class named `tft`:
+
+```cpp
+// Hardware-specific library for ST7735.
+// Include library that matches your setup (see https://learn.adafruit.com/adafruit-gfx-graphics-library for details)
+#include <Adafruit_ST7735.h>
+
+// Macro constants (aliases) for the pins TFT display is connected to. Please update the pin numbers according to your setup
+#define TFT_CS    A2
+#define TFT_RST   -1 // Set to -1 and connect to Arduino RESET pin
+#define TFT_DC    A3
+
+// Create an instance of the Adafruit GFX library.
+// Use constructor that matches your setup (see https://learn.adafruit.com/adafruit-gfx-graphics-library for details).
+// This instance is used to call all the subsequent Adafruit GFX functions (internally from GEM library,
+// or manually in your sketch if it is required)
+Adafruit_ST7735 tft = Adafruit_ST7735(TFT_CS, TFT_DC, TFT_RST);
+
+// Menu object
+GEM_adafruit_gfx menu(tft, GEM_POINTER_ROW, GEM_ITEMS_COUNT_AUTO);
+```
+
+> _Related examples_: [[Example 01: Basic|Example-01:-Basic]], [[Example 02: Blink|Example-02:-Blink]], [[Example 03: Party Hard!|Example-03:-Party-Hard!]]
+
 ## Init and draw menu to the screen (AltSerialGraphicLCD version)
 
 Generally in `setup()` function of the sketch:
@@ -124,6 +154,33 @@ Optionally, to utilize built-in key press event detection features of U8g2 libra
 // U8g2 library init. Pass pin numbers the buttons are connected to.
 // The push-buttons should be wired with pullup resistors (so the LOW means that the button is pressed)
 u8g2.begin(/*Select/OK=*/ 7, /*Right/Next=*/ 4, /*Left/Prev=*/ 3, /*Up=*/ 5, /*Down=*/ 2, /*Home/Cancel=*/ 6);
+```
+
+> _Related examples_: [[Example 01: Basic|Example-01:-Basic]], [[Example 02: Blink|Example-02:-Blink]], [[Example 03: Party Hard!|Example-03:-Party-Hard!]]
+
+## Init and draw menu to the screen (Adafruit GFX version)
+
+Generally in `setup()` function of the sketch:
+
+```cpp
+// Use this initializer if using a 1.8" TFT screen:
+tft.initR(INITR_BLACKTAB);      // Init ST7735S chip, black tab
+// OR use this initializer if using a 1.8" TFT screen with offset such as WaveShare:
+// tft.initR(INITR_GREENTAB);   // Init ST7735S chip, green tab
+// See more options in Adafruit GFX library documentation
+
+// Optionally, rotate display
+// tft.setRotation(3); // See Adafruit GFX library documentation for details
+
+// Menu init
+menu.init();
+
+// Menu setup: add menu items to menu pages to menu here (see below for examples)
+menuPageMain.addMenuItem(menuItemByte);
+menu.setMenuPageCurrent(menuPageMain);
+
+// Menu draw
+menu.drawMenu();
 ```
 
 > _Related examples_: [[Example 01: Basic|Example-01:-Basic]], [[Example 02: Blink|Example-02:-Blink]], [[Example 03: Party Hard!|Example-03:-Party-Hard!]]
@@ -684,7 +741,7 @@ menuPageSettings.setParentMenuPage(menuPageMain);
 
 ## Detect key presses with `KeyDetector`
 
-[KeyDetector](https://github.com/Spirik/KeyDetector) library provides an easy way to detect single digital push-button presses. To make use of it, first install and include it into your sketch:
+[KeyDetector](https://github.com/Spirik/KeyDetector) library provides an easy way to detect single digital push-button presses (wired with pulldown resistor, so the HIGH means that the button is pressed). To make use of it, first install and include it into your sketch:
 
 ```cpp
 #include <KeyDetector.h>
@@ -749,7 +806,7 @@ void loop() {
 
 ## Detect key presses with `U8g2`
 
-If you are using U8g2 version of GEM, you can utilize [U8g2](https://github.com/olikraus/U8g2_Arduino) library built-in key press event detection (although it is still possible to use other key detection methods as well). To use it, first supply [`u8g2.begin()`](https://github.com/olikraus/u8g2/wiki/u8g2reference#begin) method with pin numbers the push-buttons are attached to:
+If you are using U8g2 version of GEM, you can utilize [U8g2](https://github.com/olikraus/U8g2_Arduino) library built-in key press event detection (although it is still possible to use other key detection methods as well). To use it, first supply [`u8g2.begin()`](https://github.com/olikraus/u8g2/wiki/u8g2reference#begin) method with pin numbers the push-buttons (wired with pullup resistor, so the LOW means that the button is pressed) are attached to:
 
 ```cpp
 u8g2.begin(/*Select/OK=*/ 7, /*Right/Next=*/ 4, /*Left/Prev=*/ 3, /*Up=*/ 5, /*Down=*/ 2, /*Home/Cancel=*/ 6);

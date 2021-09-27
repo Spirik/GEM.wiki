@@ -10,9 +10,11 @@ Additional documentation for an [example](https://github.com/Spirik/GEM/blob/mas
 
 ## About
 
-This example demonstrates creation of two page menu with one editable menu item associated with `int` variable, one with `char[17]` variable, and two buttons, pressing of which will result in flashing of label on the screen (and blinking with internal LED for AltSerialGraphicLCD version): one button will launch `delay()` based routine and create context with `context.allowExit` set to `true`, and the second one - `millis()` based routine with `context.allowExit` set to `false`, that will require manual exit from the context's loop with explicit call to `context.exit()` routine.
+This example demonstrates creation of two page menu with one editable menu item associated with `int` variable, one with `char[17]` variable, and two buttons, pressing of which will result in flashing of label on the screen (and blinking with internal LED for AltSerialGraphicLCD and Adafruit GFX versions): one button will launch `delay()` based routine and create context with `context.allowExit` set to `true`, and the second one - `millis()` based routine with `context.allowExit` set to `false`, that will require manual exit from the context's loop with explicit call to `context.exit()` routine.
 
 Callback function is attached to menu item linked to `int` variable, making sure that variable is within allowable range.
+
+Another version of this example with additional option select for menu color scheme presets selection (for Adafruit GFX version of GEM only) can be found [here](https://github.com/Spirik/GEM/blob/master/examples/AdafruitGFX/Example-04_Blink_Recolor/Example-04_Blink_Recolor.ino).
 
 ## Highlights
 
@@ -24,15 +26,24 @@ In this example it will be shown how to:
 * create [submenu](https://github.com/Spirik/GEM/wiki/How-to#create-submenu);
 * create button with [context-based action](https://github.com/Spirik/GEM/wiki/How-to#create-button-advanced-with-custom-context).
 
+In additional Adafruit GFX version of this sketch also will be shown how to:
+
+* create [`byte` option select](https://github.com/Spirik/GEM/wiki/How-to#create-byte-option-select);
+* add menu item [callback](https://github.com/Spirik/GEM/wiki/How-to#add-menu-item-callback);
+* change text (foreground) and background [colors](https://github.com/Spirik/GEM/wiki/Menu-appearance#Changing-color-Adafruit-GFX-version-only) of the menu.
+
 ## Schematic and Breadboard
 
-This example relies on the Test bench configuration ([[AltSerialGraphicLCD version|Test-bench-for-AltSerialGraphicLCD-version]] and [[U8g2 version|Test-bench-for-U8g2-version]]).
+This example relies on the Test bench configuration ([[AltSerialGraphicLCD version|Test-bench-for-AltSerialGraphicLCD-version]], [[U8g2 version|Test-bench-for-U8g2-version]] and [[Adafruit GFX version|Test-bench-for-Adafruit-GFX-version]]).
 
 ## Sketch
 
 Annotated sketch is supplied with the library and can be found at:
-* "examples/AltSerialGraphicLCD/Example-02_Blink/[Example-02_Blink.ino](https://github.com/Spirik/GEM/blob/master/examples/AltSerialGraphicLCD/Example-02_Blink/Example-02_Blink.ino)" (AltSerialGraphicLCD version) 
-* "examples/U8g2/Example-02_Blink/[Example-02_Blink.ino](https://github.com/Spirik/GEM/blob/master/examples/U8g2/Example-02_Blink/Example-02_Blink.ino)" (U8g2 version).
+* "examples/AltSerialGraphicLCD/Example-02_Blink/[Example-02_Blink.ino](https://github.com/Spirik/GEM/blob/master/examples/AltSerialGraphicLCD/Example-02_Blink/Example-02_Blink.ino)" (AltSerialGraphicLCD version);
+* "examples/U8g2/Example-02_Blink/[Example-02_Blink.ino](https://github.com/Spirik/GEM/blob/master/examples/U8g2/Example-02_Blink/Example-02_Blink.ino)" (U8g2 version);
+* "examples/AdafruitGFX/Example-02_Blink/[Example-02_Blink.ino](https://github.com/Spirik/GEM/blob/master/examples/AdafruitGFX/Example-02_Blink/Example-02_Blink.ino)" (Adafruit GFX version).
+
+Additional version of this example is available for Adafruit GFX version of GEM at "examples/AdafruitGFX/Example-04_Blink_Recolor/[Example-04_Blink_Recolor.ino](https://github.com/Spirik/GEM/blob/master/examples/AdafruitGFX/Example-04_Blink_Recolor/Example-04_Blink_Recolor.ino)".
 
 ## Run
 
