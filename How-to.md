@@ -507,7 +507,7 @@ menuPageMain.addMenuItem(menuItemDoubleNumber);
 There is no restriction on the length of character array that can be used with option select. However, make sure that character array of associated with menu item variable (of type `char[n]`) is big enough to hold select option with the longest value to avoid overflows. Define `char[n]` variable:
 
 ```cpp
-char[5] name = "Alex";
+char name[5] = "Alex";
 ```
 
 Create array of options:
