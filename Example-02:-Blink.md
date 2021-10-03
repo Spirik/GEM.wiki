@@ -10,7 +10,7 @@ Additional documentation for an [example](https://github.com/Spirik/GEM/blob/mas
 
 ## About
 
-This example demonstrates creation of two page menu with one editable menu item associated with `int` variable, one with `char[17]` variable, and two buttons, pressing of which will result in flashing of label on the screen (and blinking with internal LED for AltSerialGraphicLCD and Adafruit GFX versions): one button will launch `delay()` based routine and create context with `context.allowExit` set to `true`, and the second one - `millis()` based routine with `context.allowExit` set to `false`, that will require manual exit from the context's loop with explicit call to `context.exit()` routine.
+This example demonstrates creation of two page menu with one editable menu item associated with `int` variable, one with `char[17]` variable, and two buttons, pressing of which will result in flashing of label on the screen (and blinking with internal LED for AltSerialGraphicLCD version): one button will launch `delay()` based routine and create context with `context.allowExit` set to `true`, and the second one - `millis()` based routine with `context.allowExit` set to `false`, that will require manual exit from the context's loop with explicit call to `context.exit()` routine.
 
 Callback function is attached to menu item linked to `int` variable, making sure that variable is within allowable range.
 
