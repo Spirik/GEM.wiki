@@ -35,6 +35,7 @@ The following is a small reference on how to do common tasks when creating a men
 * [Detect key presses with `U8g2`](#detect-key-presses-with-u8g2)
 * [Control menu from your sketch](#control-menu-from-your-sketch)
 * [Disable floating-point support](#disable-floating-point-support)
+* [Additional examples](#additional-examples)
 
 ## Create menu object (AltSerialGraphicLCD version)
 
@@ -941,3 +942,16 @@ to
 ```
 
 Note that [option selects](#create-float-option-select) support `float` and `double` variables regardless of this setting.
+
+## Additional examples
+
+Collection of additional examples and tricks:
+
+* **[test_34_gem-u8g2_auto-load.ino](https://gist.github.com/Spirik/9d41973b13b6759ce0a2f8c5694f8771)**  
+  Modification of the [Blink](https://github.com/Spirik/GEM/wiki/Example-02%3A-Blink) example. Loads Blink routine as soon as sketch starts.
+
+* **[test_38_gem_dynamic-title.ino](https://gist.github.com/Spirik/42793033f5009c2826a3ca9ac62120b2)**  
+  Temporary change title of the button upon pressing it.
+
+* **[test_42_gem-agfx_loop-creation.ino](https://gist.github.com/Spirik/191fafd4095627cea7460ec47ae8a954)**  
+  Create menu items with user-defined callback argument in a loop.
