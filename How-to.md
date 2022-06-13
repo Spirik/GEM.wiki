@@ -23,10 +23,12 @@ The following is a small reference on how to do common tasks when creating a men
 * [Create `float` option select](#create-float-option-select)
 * [Create `double` option select](#create-double-option-select)
 * [Create `char[n]` option select](#create-charn-option-select)
-* [Add menu item callback](#add-menu-item-callback)
+* [Add menu item callback (basic)](#add-menu-item-callback-basic)
+* [Add menu item callback (with callback arguments)](#add-menu-item-callback-with-callback-arguments)
 * [Make menu item readonly](#make-menu-item-readonly)
 * [Hide or show menu item](#hide-or-show-menu-item)
 * [Create button (basic)](#create-button-basic)
+* [Create button (with callback arguments)](#create-button-with-callback-arguments)
 * [Create button (advanced, with custom context)](#create-button-advanced-with-custom-context)
 * [Create submenu](#create-submenu)
 * [Detect key presses with `KeyDetector`](#detect-key-presses-with-keydetector)
@@ -538,7 +540,7 @@ Add menu item to existing menu page (generally in `setup()` function of the sket
 menuPageMain.addMenuItem(menuItemName);
 ```
 
-## Add menu item callback
+## Add menu item callback (basic)
 
 You can define function that will be called when associated with menu item variable is successfully saved. You should forward-declare it before supplying it to menu item `GEMItem` constructor:
 
@@ -547,7 +549,7 @@ void validateInterval();
 GEMItem menuItemInterval("Interval:", interval, validateInterval);
 
 void loadPreset();
-GEMItem menuItemName("Name:", name, myNameSelect, loadPreset);
+GEMItem menuItemName("Mode:", mode, myModeSelect, loadPreset);
 ```
 
 Later in the sketch define this function:
@@ -562,18 +564,18 @@ void validateInterval() {
 
 void loadPreset() {
   // Do something, e.g. print selected value to Serial Monitor:
-  Serial.print("Name option set: ");
-  Serial.println(name);
+  Serial.print("Mode option set: ");
+  Serial.println(mode);
   // ...or apply predefined values to other variables
   // based on the selected option, thus creating sort of preset selector
-  switch (name) {
-    case "Alex":
+  switch (mode) {
+    case 0:
       interval = 120;
       break;
-    case "Mike":
+    case 1:
       interval = 500;
       break;
-    case "Pete":
+    case 2:
       interval = 1000;
       break;
   }
@@ -581,6 +583,51 @@ void loadPreset() {
 ```
 
 > _Related examples_: [[Example 02: Blink|Example-02:-Blink]], [[Example 03: Party Hard!|Example-03:-Party-Hard!]]
+
+## Add menu item callback (with callback arguments)
+
+Callback function (that will be called when associated with menu item variable is successfully saved) optionally can expect argument of type [`GEMCallbackData`](https://github.com/Spirik/GEM#gemcallbackdata) to be passed to it when it is executed. In this case optional user-defined value of an argument can be specified. You should forward-declare callback function before supplying it to menu item `GEMItem` constructor:
+
+```cpp
+const int defaultInterval = 100;
+void validateInterval(GEMCallbackData callbackData);
+GEMItem menuItemInterval("Interval:", interval, validateInterval, defaultInterval);  // defaultInterval is user-defined callback value
+
+void loadPreset(GEMCallbackData callbackData);
+GEMItem menuItemName("Mode:", mode, myModeSelect, loadPreset, "Mode option set: "); // String "Mode option set: " is user-defined callback value
+```
+
+Later in the sketch define this function:
+
+```cpp
+void validateInterval(GEMCallbackData callbackData) {
+  // Do something, e.g. validate value of the variable and change it accordingly
+  // based on user-defined callback argument:
+  if (interval < callbackData.valInt) {
+    interval = callbackData.valInt;
+  }
+}
+
+void loadPreset(GEMCallbackData callbackData) {
+  // Do something, e.g. print selected value to Serial Monitor
+  // after printing user-defined callback argument:
+  Serial.print(callbackData.valChar);
+  Serial.println(mode);
+  // ...or apply predefined values to other variables
+  // based on the selected option, thus creating sort of preset selector
+  switch (mode) {
+    case 0:
+      interval = 120;
+      break;
+    case 1:
+      interval = 500;
+      break;
+    case 2:
+      interval = 1000;
+      break;
+  }
+}
+```
 
 ## Make menu item readonly
 
@@ -659,6 +706,26 @@ void printData() {
 ```
 
 > _Related examples_: [[Example 01: Basic|Example-01:-Basic]]
+
+## Create button (with callback arguments)
+
+Callback function (that will be called when button is pressed) optionally can expect argument of type [`GEMCallbackData`](https://github.com/Spirik/GEM#gemcallbackdata) to be passed to it when it is executed. In this case optional user-defined value of an argument can be specified. You should forward-declare callback function before supplying it to menu item `GEMItem` constructor:
+
+```cpp
+void pressButton(GEMCallbackData callbackData);
+GEMItem menuItemButton("Light Switch", pressButton, "light_switch_1"); // String "light_switch_1" is user-defined callback value
+```
+
+Later in the sketch define this function:
+
+```cpp
+void pressButton(GEMCallbackData callbackData) {
+  Serial.print("Button ID: ");
+  Serial.print(callbackData.valChar); // Accessing user-defined callback argument
+  Serial.print(" | Button title: ");
+  Serial.println(callbackData.pMenuItem->getTitle()); // Accessing menu item title
+}
+```
 
 ## Create button (advanced, with custom context)
 
