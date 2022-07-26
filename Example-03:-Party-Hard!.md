@@ -23,7 +23,7 @@ In this example it will be shown how to:
 * create editable menu item associated with [`int` variable](https://github.com/Spirik/GEM/wiki/How-to#create-int-menu-item);
 * create editable menu item associated with [`boolean` variable](https://github.com/Spirik/GEM/wiki/How-to#create-boolean-menu-item);
 * create [`byte` option select](https://github.com/Spirik/GEM/wiki/How-to#create-byte-option-select);
-* add menu item [callback](https://github.com/Spirik/GEM/wiki/How-to#add-menu-item-callback);
+* add menu item [callback](https://github.com/Spirik/GEM/wiki/How-to#add-menu-item-callback-basic);
 * make menu item [readonly](https://github.com/Spirik/GEM/wiki/How-to#make-menu-item-readonly);
 * create button with [context-based action](https://github.com/Spirik/GEM/wiki/How-to#create-button-advanced-with-custom-context).
 
