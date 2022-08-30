@@ -927,6 +927,8 @@ menu.registerKeyPress(GEM_KEY_OK); // Toggle boolean menu item, enter edit mode
                                    // execute code associated with button
 ```
 
+Check out an [example](https://github.com/Spirik/GEM/issues/57) of controlling menu with keyboard via Serial (e.g. Arduino Serial Monitor).
+
 ## Disable floating-point support
 
 It is possible to exclude support for editable `float` and `double` variables to save some space on your chip (up to 10% of program storage space on UNO). For that, locate file [config.h](https://github.com/Spirik/GEM/blob/master/src/config.h) that comes with the library, open it and comment out corresponding inclusion, i.e. change this line:
@@ -955,3 +957,6 @@ Collection of additional examples and tricks:
 
 * **[test_42_gem-agfx_loop-creation.ino](https://gist.github.com/Spirik/191fafd4095627cea7460ec47ae8a954)**  
   Create menu items with user-defined callback argument in a loop.
+
+* **[Control GEM via Serial](https://github.com/Spirik/GEM/issues/57)**  
+  Example of controlling menu with keyboard via Serial (e.g. Arduino Serial Monitor).
