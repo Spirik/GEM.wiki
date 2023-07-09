@@ -122,6 +122,20 @@ GEM menu(glcd, GEM_POINTER_ROW, 9, 6, 10, 80);
 GEM menu(glcd, GEM_POINTER_DASH, 9, 6, 10, 80);
 ```
 
+## Changing text magnification (Adafruit GFX version only)
+
+In Adafruit GFX version of GEM it is possible to change text 'magnification' size (as it is called in Adafruit GFX [documentation](http://adafruit.github.io/Adafruit-GFX-Library/html/class_adafruit___g_f_x.html#a39eb4a8a2c9fa4ab7d58ceffd19535d5)), i.e. scale factor of the text printed on screen (and sprites of the various menu icons, although they can be scaled up to 2 times maximum):
+
+```cpp
+menu.setTextSize(2);
+// or
+menu.setTextSize(3);
+```
+
+Default scale factor (magnification size) is 1. Should be called before `init()`.
+
+> **Note:** supplied scale factor (magnification size) has no effect on values supplied to `GEM_adafruit_gfx` constructor, so choose them carefully to be the most suitable for desired text size.
+
 ## Changing color (Adafruit GFX version only)
 
 In Adafruit GFX version of GEM it is possible to change text (foreground) and background colors of the color-capable display:

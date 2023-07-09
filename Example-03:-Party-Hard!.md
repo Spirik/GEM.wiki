@@ -38,6 +38,8 @@ Annotated sketch (as well as additional file containing animation sprites) is su
 * "examples/U8g2/[Example-03_Party-Hard](https://github.com/Spirik/GEM/blob/master/examples/U8g2/Example-03_Party-Hard)" (U8g2 version);
 * "examples/AdafruitGFX/[Example-03_Party-Hard](https://github.com/Spirik/GEM/blob/master/examples/AdafruitGFX/Example-03_Party-Hard)" (Adafruit GFX version).
 
+> **Note:** Adafruit GFX version of the example has last frame of the animation commented out to free up some program storage space to fit into Arduino UNO R3. It can be uncommented manually for boards equiped with enough memory.
+
 ## Run
 
 After compiling and uploading sketch to Arduino, wait while LCD screen boots and menu is being initialized and drawn to the screen. Then start pressing the push-buttons and navigate through the menu. Pressing "Ok" button (attached to pin 7) will trigger edit mode of the "Tempo" preset selector, or the "Interval" variable, or change state of "Strobe" option, or invoke action associated with "Let's Rock!" menu button.
