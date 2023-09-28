@@ -79,4 +79,5 @@ Changing option "Chars order" on Settings menu page will result in swapping of `
 
 The following is the demonstration recorded on [[U8g2 version|Example-05:-Encoder-U8g2-version]] of this example. Although hardware is different, overall experience is the same.
 
+
 [![](/Spirik/GEM/wiki/images/ex_GEM_05_encoder_video-cover_edited_1792.jpg)](https://www.youtube.com/watch?v=SKZtBnyFZaU)
