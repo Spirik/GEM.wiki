@@ -82,4 +82,4 @@ Changing option "Chars order" on Settings menu page will result in swapping of `
 
 The following is the demonstration recorded on [[U8g2 version|Example-05:-Encoder-U8g2-version]] of this example. It slightly differs from Adafruit GFX version (in that the latter won't display GEM splash screen - Adafruit splash screen will be displayed instead).
 
-https://www.youtube.com/watch?v=SKZtBnyFZaU
+[![](/Spirik/GEM/wiki/images/ex_GEM_05_encoder_video-cover_edited_1792.jpg)](https://www.youtube.com/watch?v=SKZtBnyFZaU)
