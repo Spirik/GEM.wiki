@@ -13,3 +13,7 @@
 * [[Example 01: Basic|Example-01:-Basic]]
 * [[Example 02: Blink|Example-02:-Blink]]
 * [[Example 03: Party Hard!|Example-03:-Party-Hard!]]
+* Example 05: Encoder
+  * [[AltSerialGraphicLCD|Example-05:-Encoder-AltSerialGraphicLCD-version]]
+  * [[U8g2|Example-05:-Encoder-U8g2-version]]
+  * [[Adafruit|Example-05:-Encoder-Adafruit-GFX-version]]

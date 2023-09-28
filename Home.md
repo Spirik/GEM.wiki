@@ -4,15 +4,26 @@
 
 This wiki extends the information provided in [Readme](https://github.com/Spirik/GEM/blob/master/README.md) and provides additional documentation for [examples](https://github.com/Spirik/GEM/tree/master/examples) supplied with the library.
 
+### General
+
 * [[Initial setup|Initial-setup]]
 * [[How to|How-to]] (create menu items, buttons, add callbacks, use context, etc.)
-* Customization:
-  * [[Menu appearance|Menu-appearance]] (menu item's width, height, changing menu color, etc.)
-  * [[Splash screen|Splash-screen]] (modify, disable, load custom sprite)
-* Examples:
-  * [[Test bench for AltSerialGraphicLCD version|Test-bench-for-AltSerialGraphicLCD-version]] (project configuration used with examples for AltSerialGraphicLCD version)
-  * [[Test bench for U8g2 version|Test-bench-for-U8g2-version]] (project configuration used with examples for U8g2 version)
-  * [[Test bench for Adafruit GFX version|Test-bench-for-Adafruit-GFX-version]] (project configuration used with examples for Adafruit GFX version)
-  * [[Example 01: Basic|Example-01:-Basic]] (editable `int` and `boolean` menu items, basic button action)
-  * [[Example 02: Blink|Example-02:-Blink]] (submenu, validation callback, context-based button action)
-  * [[Example 03: Party Hard!|Example-03:-Party-Hard!]] (option select, readonly mode, validation callback, context-based button action)
+
+### Customization
+
+* [[Menu appearance|Menu-appearance]] (menu item's width, height, changing menu color, etc.)
+* [[Splash screen|Splash-screen]] (modify, disable, load custom sprite)
+
+### Examples
+
+* Test bench:
+  * [[AltSerialGraphicLCD version|Test-bench-for-AltSerialGraphicLCD-version]] (project configuration used with examples for AltSerialGraphicLCD version)
+  * [[U8g2 version|Test-bench-for-U8g2-version]] (project configuration used with examples for U8g2 version)
+  * [[Adafruit GFX version|Test-bench-for-Adafruit-GFX-version]] (project configuration used with examples for Adafruit GFX version)
+* [[Example 01: Basic|Example-01:-Basic]] (editable `int` and `boolean` menu items, basic button action)
+* [[Example 02: Blink|Example-02:-Blink]] (submenu, validation callback, context-based button action)
+* [[Example 03: Party Hard!|Example-03:-Party-Hard!]] (option select, readonly mode, validation callback, context-based button action)
+* Example 05: c (control menu with rotary encoder):
+  * [[AltSerialGraphicLCD version|Example-05:-Encoder-AltSerialGraphicLCD-version]]
+  * [[U8g2 version|Example-05:-Encoder-U8g2-version]]
+  * [[Adafruit GFX version|Example-05:-Encoder-Adafruit-GFX-version]]

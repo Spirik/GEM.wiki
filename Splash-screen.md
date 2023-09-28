@@ -161,7 +161,7 @@ menu.hideVersion();
 
 ## Custom splash (Adafruit GFX version)
 
-It is possible to display custom image instead of GEM logo. The following is the format of the bitmap as described in Adafruit GFX library documentation:
+For some controllers used with Adafruit GFX (for instance, not equipped with image buffer), it is possible to display custom image instead of GEM logo. The following is the format of the bitmap as described in Adafruit GFX library documentation:
 
 > A contiguous block of bits, where each `1` bit sets the corresponding pixel to 'color', while each `0` bit is skipped.
 

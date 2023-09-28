@@ -16,6 +16,8 @@ Callback function is attached to option select to control the other variables ba
 
 Another callback function is attached to menu item linked to `int` variable, making sure that variable is within allowable range.
 
+> Note that for Adafruit GFX version of this example it may be required to [disable](https://github.com/Spirik/GEM#configuration) some extra features in config.h (e.g. support for editable [floating-point variables](https://github.com/Spirik/GEM#floating-point-variables)) in order to fit in Arduino UNO R3 board.
+
 ## Highlights
 
 In this example it will be shown how to:

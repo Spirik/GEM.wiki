@@ -34,6 +34,7 @@ The following is a small reference on how to do common tasks when creating a men
 * [Detect key presses with `KeyDetector`](#detect-key-presses-with-keydetector)
 * [Detect key presses with `U8g2`](#detect-key-presses-with-u8g2)
 * [Control menu from your sketch](#control-menu-from-your-sketch)
+* [Control menu with rotary encoder](#control-menu-with-rotary-encoder)
 * [Disable floating-point support](#disable-floating-point-support)
 * [Additional examples](#additional-examples)
 
@@ -651,7 +652,7 @@ menuItemIntNumber.setReadonly(true); // Enable readonly mode
 menuItemName.setReadonly(false); // Disable readonly mode
 ```
 
-To get current state of the menu item use `GEMItem.getReadonly()` method:
+To get current state of the menu item use `GEMItem::getReadonly()` method:
 
 ```cpp
 boolean isReadonly = menuItemByteNumber.getReadonly();
@@ -676,7 +677,7 @@ menuItemPrintButton.hide(false); // Show
 menuItemName.show(); // Show
 ```
 
-To get current state of the menu item use `GEMItem.getHidden()` method:
+To get current state of the menu item use `GEMItem::getHidden()` method:
 
 ```cpp
 boolean isHidden = menuItemByteNumber.getHidden();
@@ -928,6 +929,12 @@ menu.registerKeyPress(GEM_KEY_OK); // Toggle boolean menu item, enter edit mode
 ```
 
 Check out an [example](https://github.com/Spirik/GEM/issues/57) of controlling menu with keyboard via Serial (e.g. Arduino Serial Monitor).
+
+## Control menu with rotary encoder
+
+Refer to Example 05: Encoder for possible implementation. Using `menu.invertKeysDuringEdit()` method to invert order in which characters loop when editing `char[17]` or number variables may be beneficial to user experience, e.g. rotating knob clock-wise is generally associated with `GEM_KEY_DOWN` action during navigation through menu items, but in edit mode it seems more natural to increment a digit rather than to decrement it when performing the same clock-wise rotation.
+
+> _Related examples_: Example 05: Encoder ([[AltSerialGraphicLCD|Example-05:-Encoder-AltSerialGraphicLCD-version]], [[U8g2|Example-05:-Encoder-U8g2-version]], [[Adafruit|Example-05:-Encoder-Adafruit-GFX-version]])
 
 ## Disable floating-point support
 

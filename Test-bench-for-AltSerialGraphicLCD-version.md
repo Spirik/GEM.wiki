@@ -22,7 +22,7 @@ Test bench for AltSerialGraphicLCD version of library consists of 128x64 Graphic
 
 ## Schematic
 
-Schematic is simple. Each switch is connected to the input pin 2 to 7 of Arduino using pulldown resistor (so the HIGH means that the button is pressed). Note, that this is different from how test bench for U8g2 version is wired. You may wish to implement additional debounce filtering to minify chances of false readings at the moment of button press (or try to increase value of the `debounceDelay` parameter of KeyDetector library, which is used in provided examples to detect button presses, during its initialization).
+Schematic is simple. Each switch is connected to the input pin 2 to 7 of Arduino using pulldown resistor (so the HIGH means that the button is pressed). Note, that this is different from how test bench for U8g2 version is wired. You may wish to implement additional debounce filtering to minify chances of false readings at the moment of button press (or try to increase value of the `debounceDelay` parameter of [KeyDetector](https://github.com/Spirik/KeyDetector) library, which is used in provided examples to detect button presses, during its initialization).
 
 SparkFun Graphic LCD Serial Backpack is attached to LCD screen and connected to the 5V power source and to digital pins 8 and 9 of Arduino for serial communication via SoftwareSerial library.
 

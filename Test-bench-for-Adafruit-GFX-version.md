@@ -12,6 +12,8 @@ The following basic configuration can be prepared in order to follow along with 
 
 Test bench for Adafruit GFX version of library consists of ST7735-based 128x160 TFT LCD screen and 6 push-buttons (momentary switches) used to navigate through the menu: four directional controls, one Cancel, and one Ok.
 
+> Note that some displays used in combination with Adafruit GFX will require slight modification of example sketches: in addition to properly selected Adafruit GFX constructor it may be required to explicitly call `display()` method of Adafruit GFX library at the end of the `loop()` to draw image buffer on screen (as in the case of [[Example 05|Example-05:-Encoder-Adafruit-GFX-version]] which doesn't use this Test bench setup).
+
 ## Parts List
 
 * Arduino UNO or compatible
@@ -21,7 +23,7 @@ Test bench for Adafruit GFX version of library consists of ST7735-based 128x160 
 
 ## Schematic
 
-Each switch is connected to the input pin 2 to 7 of Arduino using pulldown resistor (so the HIGH means that the button is pressed). Note, that this is different from how test bench for U8g2 version is wired. You may wish to implement additional debounce filtering to minify chances of false readings at the moment of button press (or try to increase value of the `debounceDelay` parameter of KeyDetector library, which is used in provided examples to detect button presses, during its initialization).
+Each switch is connected to the input pin 2 to 7 of Arduino using pulldown resistor (so the HIGH means that the button is pressed). Note, that this is different from how test bench for U8g2 version is wired. You may wish to implement additional debounce filtering to minify chances of false readings at the moment of button press (or try to increase value of the `debounceDelay` parameter of [KeyDetector](https://github.com/Spirik/KeyDetector) library, which is used in provided examples to detect button presses, during its initialization).
 
 LCD screen is wired as described below.
 
