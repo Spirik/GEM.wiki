@@ -44,7 +44,7 @@ Schematic is simple. Three signal terminals of rotary encoder (two for rotation 
 
 SparkFun Graphic LCD Serial Backpack is attached to LCD screen and connected to the 5V power source and to digital pins 8 and 9 of Arduino for serial communication via SoftwareSerial library.
 
-![](/Spirik/KeyDetector/wiki/images/ex_GEM_05_encoder_glcd_schematic_schem_edited.png)
+![](/Spirik/GEM/wiki/images/ex_GEM_05_encoder_glcd_schematic_schem_edited.png)
 
 ## Breadboard
 
@@ -54,7 +54,7 @@ Connect channel A output (also called channel 1, CLK, etc.) of encoder to Arduin
 
 Connect LCD screen to SparkFun Graphic LCD Serial Backpack through its 20 control pins. Connect TX pin of backpack to digital pin 8 of Arduino, connect RX pin of backpack to digital pin 9 of Arduino. Connect backpack to 5V power source and to ground (through its Vin and GND pins respectively).
 
-![](/Spirik/KeyDetector/wiki/images/ex_GEM_05_encoder_glcd_breadboard_bb_edited.png)
+![](/Spirik/GEM/wiki/images/ex_GEM_05_encoder_glcd_breadboard_bb_edited.png)
 
 ## Sketch
 

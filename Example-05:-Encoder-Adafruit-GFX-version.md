@@ -45,7 +45,7 @@ Schematic is simple. Three signal terminals of rotary encoder (two for rotation 
 
 Connect I2C signal lanes of the display to corresponding pins of Arduino. Connect power and ground as required by your display. In case of a particular display used in this example, it is powerd by 3.3V and is compatible with 5V logic, so it is possible to wire it directly to Arduino without the need for power/logic level shifting.
 
-![](/Spirik/KeyDetector/wiki/images/ex_GEM_05_encoder_agfx_schematic_schem_edited.png)
+![](/Spirik/GEM/wiki/images/ex_GEM_05_encoder_agfx_schematic_schem_edited.png)
 
 ## Breadboard
 
@@ -55,7 +55,7 @@ Connect channel A output (also called channel 1, CLK, etc.) of encoder to Arduin
 
 Connect SDA pin of display to SDA pin of Arduino, SCK pin of display to SCL pin of Arduino. Provide power to display.
 
-![](/Spirik/KeyDetector/wiki/images/ex_GEM_05_encoder_agfx_breadboard_bb_edited.png)
+![](/Spirik/GEM/wiki/images/ex_GEM_05_encoder_agfx_breadboard_bb_edited.png)
 
 ## Sketch
 
