@@ -76,4 +76,4 @@ Pressing "Ok" button will trigger edit mode of the "Number" variable, or change 
 
 Changing option "Chars order" on Settings menu page will result in swapping of `GEM_KEY_DOWN` and `GEM_KEY_UP` actions when looping through characters in edit mode of number (or `char[17]`) variable.
 
-![](/Spirik/GEM/wiki/images/GEM-Encoder-demo-03_1080p-30fps.mp4)
+https://github.com/Spirik/GEM/wiki/images/GEM-Encoder-demo-03_1080p-30fps.mp4
