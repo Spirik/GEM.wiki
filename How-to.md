@@ -16,7 +16,7 @@ The following is a small reference on how to do common tasks when creating a men
 * [Create `int` menu item](#create-int-menu-item)
 * [Create `float` menu item](#create-float-menu-item)
 * [Create `double` menu item](#create-double-menu-item)
-* [Create `boolean` menu item](#create-boolean-menu-item)
+* [Create `bool` menu item](#create-bool-menu-item)
 * [Create `char[17]` (a.k.a. `char[GEM_STR_LEN]`) menu item](#create-char17-aka-chargem_str_len-menu-item)
 * [Create `byte` option select](#create-byte-option-select)
 * [Create `int` option select](#create-int-option-select)
@@ -316,12 +316,12 @@ That will result in `-2.718` being displayed as a value of the menu item (and th
 
 > See [Floating-point variables](https://github.com/Spirik/GEM#floating-point-variables) section of Readme for more details on `float` and `double` variables support.
 
-## Create `boolean` menu item
+## Create `bool` menu item
 
-Define `boolean` variable:
+Define `bool` variable:
 
 ```cpp
-boolean flag = false;
+bool flag = false;
 ```
 
 Create menu item linked to `flag` variable and labeled "Bored?":
@@ -655,7 +655,7 @@ menuItemName.setReadonly(false); // Disable readonly mode
 To get current state of the menu item use `GEMItem::getReadonly()` method:
 
 ```cpp
-boolean isReadonly = menuItemByteNumber.getReadonly();
+bool isReadonly = menuItemByteNumber.getReadonly();
 ```
 
 You can use it to toggle readonly mode of the menu item by supplying its negated output directly to `GEMItem::setReadonly()` method:
@@ -680,7 +680,7 @@ menuItemName.show(); // Show
 To get current state of the menu item use `GEMItem::getHidden()` method:
 
 ```cpp
-boolean isHidden = menuItemByteNumber.getHidden();
+bool isHidden = menuItemByteNumber.getHidden();
 ```
 
 You can use it to toggle menu item visibility by supplying its negated output directly to `GEMItem::hide()` method:
@@ -922,8 +922,8 @@ menu.registerKeyPress(GEM_KEY_CANCEL); // Navigate to the previous (parent) menu
                                        // exit edit mode without saving the variable,
                                        // exit context loop if allowed within context's settings
 
-menu.registerKeyPress(GEM_KEY_OK); // Toggle boolean menu item, enter edit mode
-                                   // of the associated non-boolean variable,
+menu.registerKeyPress(GEM_KEY_OK); // Toggle bool menu item, enter edit mode
+                                   // of the associated non-bool variable,
                                    // exit edit mode with saving the variable,
                                    // execute code associated with button
 ```

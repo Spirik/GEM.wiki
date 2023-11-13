@@ -10,7 +10,7 @@ Additional documentation for an [example](https://github.com/Spirik/GEM/blob/mas
 
 ## About
 
-This example demonstrates creation of simple one page menu with one editable menu item associated with `int` variable, one with `boolean` variable, and a button, pressing of which will result in `int` variable value printed to Serial monitor if `boolean` variable is set to `true`.
+This example demonstrates creation of simple one page menu with one editable menu item associated with `int` variable, one with `bool` variable, and a button, pressing of which will result in `int` variable value printed to Serial monitor if `bool` variable is set to `true`.
 
 More detailed walkthrough of this example can be found in Readme ([AltSerialGraphicLCD version](https://github.com/Spirik/GEM#how-to-use-with-altserialgraphiclcd), [U8g2 version](https://github.com/Spirik/GEM#how-to-use-with-u8g2) and [Adafruit GFX version](https://github.com/Spirik/GEM#how-to-use-with-adafruit-gfx)).
 
@@ -21,7 +21,7 @@ Cyrillic version of this example (for U8g2 version of GEM only) can be found [he
 In this example it will be shown how to:
 
 * create editable menu item associated with [`int` variable](https://github.com/Spirik/GEM/wiki/How-to#create-int-menu-item);
-* create editable menu item associated with [`boolean` variable](https://github.com/Spirik/GEM/wiki/How-to#create-boolean-menu-item);
+* create editable menu item associated with [`bool` variable](https://github.com/Spirik/GEM/wiki/How-to#create-bool-menu-item);
 * create button with [basic action](https://github.com/Spirik/GEM/wiki/How-to#create-button-basic).
 
 ## Schematic and Breadboard

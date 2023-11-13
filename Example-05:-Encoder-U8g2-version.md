@@ -12,7 +12,7 @@ Additional documentation for an [example](https://github.com/Spirik/GEM/blob/mas
 
 ## About
 
-This example extends [[Example 01: basic|Example-01:-Basic]] to use rotary encoder with built-in push-button as an input device. Demonstrates creation of simple one page menu with one editable menu item associated with `int` variable, one with `boolean` variable, and a button, pressing of which will result in `int` variable value printed to Serial monitor if `boolean` variable is set to `true`.
+This example extends [[Example 01: basic|Example-01:-Basic]] to use rotary encoder with built-in push-button as an input device. Demonstrates creation of simple one page menu with one editable menu item associated with `int` variable, one with `bool` variable, and a button, pressing of which will result in `int` variable value printed to Serial monitor if `bool` variable is set to `true`.
 
 Second menu page with option select is added to better demonstrate operation of the menu with rotary encoder and use of `invertKeysDuringEdit()` method.
 
@@ -25,7 +25,7 @@ Unlinke the other examples, this example does not rely on the default Test bench
 In this example it will be shown how to:
 
 * create editable menu item associated with [`int` variable](https://github.com/Spirik/GEM/wiki/How-to#create-int-menu-item);
-* create editable menu item associated with [`boolean` variable](https://github.com/Spirik/GEM/wiki/How-to#create-boolean-menu-item);
+* create editable menu item associated with [`bool` variable](https://github.com/Spirik/GEM/wiki/How-to#create-bool-menu-item);
 * create button with [basic action](https://github.com/Spirik/GEM/wiki/How-to#create-button-basic);
 * add menu item [callback](https://github.com/Spirik/GEM/wiki/How-to#add-menu-item-callback-basic);
 * create [submenu](https://github.com/Spirik/GEM/wiki/How-to#create-submenu);
@@ -69,7 +69,7 @@ After compiling and uploading sketch to Arduino, wait while OLED screen boots an
 | Rotate CCW               | `GEM_KEY_UP`     | Navigate up through the menu items list, select next value of the digit/char of editable variable, or previous option in select |
 | Rotate CW while pressed  | `GEM_KEY_RIGHT`  | Navigate through the link to another (child) menu page, select next digit/char of editable variable, execute code associated with button |
 | Rotate CCW while pressed | `GEM_KEY_LEFT`   | Navigate through the Back button to the previous menu page, select previous digit/char of editable variable |
-| Short press              | `GEM_KEY_OK`     | Toggle boolean menu item, enter edit mode of the associated non-boolean variable, exit edit mode with saving the variable, execute code associated with button |
+| Short press              | `GEM_KEY_OK`     | Toggle bool menu item, enter edit mode of the associated non-bool variable, exit edit mode with saving the variable, execute code associated with button |
 | Long press               | `GEM_KEY_CANCEL` | Navigate to the previous (parent) menu page, exit edit mode without saving the variable, exit context loop if allowed within context's settings |
 
 Pressing "Ok" button will trigger edit mode of the "Number" variable, or change state of "Enable print" option, or invoke action associated with "Print" menu button (depending on which menu item is currently selected). If "Enable print" option is checked, then pressing "Print" button will result in `number` variable printed to the Serial Monitor.

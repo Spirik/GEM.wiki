@@ -10,7 +10,7 @@ Additional documentation for an [example](https://github.com/Spirik/GEM/blob/mas
 
 ## About
 
-This example demonstrates creation of one page menu with one editable menu item associated with `int` variable, one with `boolean` variable, one option select, and a button, pressing of which will result in launch of animation sequence drawn to the screen. Delay between frames is determined by value of `int` variable, setting of which to 0 will enable manual control of the frames through navigation push-buttons.
+This example demonstrates creation of one page menu with one editable menu item associated with `int` variable, one with `bool` variable, one option select, and a button, pressing of which will result in launch of animation sequence drawn to the screen. Delay between frames is determined by value of `int` variable, setting of which to 0 will enable manual control of the frames through navigation push-buttons.
 
 Callback function is attached to option select to control the other variables based on selected option (thus creating sort of preset selector).
 
@@ -23,7 +23,7 @@ Another callback function is attached to menu item linked to `int` variable, mak
 In this example it will be shown how to:
 
 * create editable menu item associated with [`int` variable](https://github.com/Spirik/GEM/wiki/How-to#create-int-menu-item);
-* create editable menu item associated with [`boolean` variable](https://github.com/Spirik/GEM/wiki/How-to#create-boolean-menu-item);
+* create editable menu item associated with [`bool` variable](https://github.com/Spirik/GEM/wiki/How-to#create-bool-menu-item);
 * create [`byte` option select](https://github.com/Spirik/GEM/wiki/How-to#create-byte-option-select);
 * add menu item [callback](https://github.com/Spirik/GEM/wiki/How-to#add-menu-item-callback-basic);
 * make menu item [readonly](https://github.com/Spirik/GEM/wiki/How-to#make-menu-item-readonly);
