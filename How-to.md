@@ -826,7 +826,7 @@ menuPageSettings
   .setParentMenuPage(menuPageMain);
 
 menu
-  .reInit();
+  .reInit()
   .drawMenu()
   .clearContext();
 ```
