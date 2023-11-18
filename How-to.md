@@ -31,6 +31,7 @@ The following is a small reference on how to do common tasks when creating a men
 * [Create button (with callback arguments)](#create-button-with-callback-arguments)
 * [Create button (advanced, with custom context)](#create-button-advanced-with-custom-context)
 * [Create submenu](#create-submenu)
+* [Chain operations](#chain-operations)
 * [Detect key presses with `KeyDetector`](#detect-key-presses-with-keydetector)
 * [Detect key presses with `U8g2`](#detect-key-presses-with-u8g2)
 * [Control menu from your sketch](#control-menu-from-your-sketch)
@@ -806,7 +807,29 @@ menuPageMain.addMenuItem(menuItemMainSettings);
 menuPageSettings.setParentMenuPage(menuPageMain);
 ```
 
+Alternatively it is possible to specify parent menu page during submenu object creation (since GEM ver. 1.4.6):
+
+```cpp
+GEMPage menuPageSettings("Settings", menuPageMain);
+```
+
 > _Related examples_: [[Example 02: Blink|Example-02:-Blink]]
+
+## Chain operations
+
+It is possible to chain calls to some of the common methods of `GEM`, `GEM_u8g2`, `GEM_adafruit_gfx`, `GEMPage`, `GEMItem` objects (since GEM ver. 1.4.6):
+
+```cpp
+menuPageSettings
+  .addMenuItem(menuItemInterval)
+  .addMenuItem(menuItemLabel)
+  .setParentMenuPage(menuPageMain);
+
+menu
+  .reInit();
+  .drawMenu()
+  .clearContext();
+```
 
 ## Detect key presses with `KeyDetector`
 
