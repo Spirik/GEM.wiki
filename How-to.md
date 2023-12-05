@@ -27,6 +27,8 @@ The following is a small reference on how to do common tasks when creating a men
 * [Add menu item callback (with callback arguments)](#add-menu-item-callback-with-callback-arguments)
 * [Make menu item readonly](#make-menu-item-readonly)
 * [Hide or show menu item](#hide-or-show-menu-item)
+* [Remove menu item](#remove-menu-item)
+* [Add menu item at a specified position](#add-menu-item-at-a-specified-position)
 * [Create button (basic)](#create-button-basic)
 * [Create button (with callback arguments)](#create-button-with-callback-arguments)
 * [Create button (advanced, with custom context)](#create-button-advanced-with-custom-context)
@@ -690,6 +692,32 @@ You can use it to toggle menu item visibility by supplying its negated output di
 menuItemByteNumber.hide(!menuItemByteNumber.getHidden());
 ```
 
+## Remove menu item
+
+It is possible to remove menu item from menu page completely. Unlike `GEMItem::hide()`, this will unlink menu item from menu page, so it can be added to another (or the same) menu page later.
+
+```cpp
+menuItemByteNumber.remove();
+```
+
+## Add menu item at a specified position
+
+By default menu item is added at the end of the list of menu items of the page (including hidden ones). It is possible to add menu item at a specified position (zero-based number from 0 to 255), which is passed a second argument to `GEMPage::addMenuItem()` method. The following will add menu item as a third menu item (out of total number of menu items of the menu page including hidden ones) of the Settings menu page:
+
+```cpp
+menuPageSettings.addMenuItem(menuItemByteNumber, 2);
+```
+
+If it is required to consider only visible menu items (out of all), it is possible to pass flag `GEM_ITEMS_VISIBLE` (equals to `false`) as a third argument:
+
+```cpp
+menuPageSettings.addMenuItem(menuItemByteNumber, 2, GEM_ITEMS_VISIBLE);
+// or
+menuPageSettings.addMenuItem(menuItemByteNumber, 2, false);
+```
+
+If position is set to 0 and menu page has parent menu page, menu item will be added at position 1 instead (i.e. as a second menu item, after built-in Back button).
+
 ## Create button (basic)
 
 To create menu button that will call certain user-defined function, you should first forward-declare this function before supplying it to menu item `GEMItem` constructor:
@@ -812,6 +840,8 @@ Alternatively it is possible to specify parent menu page during submenu object c
 ```cpp
 GEMPage menuPageSettings("Settings", menuPageMain);
 ```
+
+If `GEMPage::setParentMenuPage()` is called additional time, previously added parent menu page will be overriden with the newly passed one.
 
 > _Related examples_: [[Example 02: Blink|Example-02:-Blink]]
 
