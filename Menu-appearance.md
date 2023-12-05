@@ -52,7 +52,21 @@ GEM_adafruit_gfx menu(tft[, menuPointerType[, menuItemsPerScreen[, menuItemHeigh
   *Default*: `86`  
   Offset from the left of the screen to the value of the associated with menu item variable (effectively the space left for the title of the menu item to be printed on screen). Suitable for 128x64 screen with other variables at their default values; 86 - recommended value for 128x64 screen.
 
-> **Note:** carefully choose values of `menuItemsPerScreen`, `menuItemHeight`, `menuPageScreenTopOffset`, `menuValuesLeftOffset` in accordance to the actual size of your LCD screen. Default values of these options are suitable for 128x64 screens. But that is not the only possible option: the other combination of values you set may also be suitable - just calculate them correctly and see what works best for you.
+Calls to `GEM`, `GEM_u8g2` or `GEM_adafruit_gfx` constructors `GEM(glcd)`, `GEM_u8g2(u8g2)`, `GEM_adafruit_gfx(tft)` without specifying additional custom parameters are equivalent to the following calls:
+
+```cpp
+GEM menu(glcd, /* menuPointerType= */ GEM_POINTER_ROW, /* menuItemsPerScreen= */ 5, /* menuItemHeight= */ 10, /* menuPageScreenTopOffset= */ 10, /* menuValuesLeftOffset= */ 86);
+```
+
+```cpp
+GEM_u8g2 menu(u8g2, /* menuPointerType= */ GEM_POINTER_ROW, /* menuItemsPerScreen= */ 5, /* menuItemHeight= */ 10, /* menuPageScreenTopOffset= */ 10, /* menuValuesLeftOffset= */ 86);
+```
+
+```cpp
+GEM_adafruit_gfx menu(tft, /* menuPointerType= */ GEM_POINTER_ROW, /* menuItemsPerScreen= */ 5, /* menuItemHeight= */ 10, /* menuPageScreenTopOffset= */ 10, /* menuValuesLeftOffset= */ 86);
+```
+
+> **Note:** carefully choose values of `menuItemsPerScreen`, `menuItemHeight`, `menuPageScreenTopOffset`, `menuValuesLeftOffset` in accordance to the actual size of your display. Default values of these options are suitable for 128x64 screens. But that is not the only possible option: the other combination of values you set may also be suitable - just calculate them correctly and see what works best for you.
 
 > **Note:** long title of the menu page `GEMPage` won't overflow to the new line in U8g2 version and will be truncated at the edge of the screen.
 
@@ -64,12 +78,18 @@ GEM_adafruit_gfx menu(tft[, menuPointerType[, menuItemsPerScreen[, menuItemHeigh
 GEM menu(glcd);
 ```
 
+Equivalent to:
+
+```cpp
+GEM menu(glcd, /* menuPointerType= */ GEM_POINTER_ROW, /* menuItemsPerScreen= */ 5, /* menuItemHeight= */ 10, /* menuPageScreenTopOffset= */ 10, /* menuValuesLeftOffset= */ 86);
+```
+
 ***
 
 ![](/Spirik/GEM/wiki/images/gem-customization-canvas-02-1400.jpg)
 
 ```cpp
-GEM menu(glcd, GEM_POINTER_ROW, 5, 10, 10, 80);
+GEM menu(glcd, /* menuPointerType= */ GEM_POINTER_ROW, /* menuItemsPerScreen= */ 5, /* menuItemHeight= */ 10, /* menuPageScreenTopOffset= */ 10, /* menuValuesLeftOffset= */ 80);
 ```
 
 ***
@@ -77,7 +97,7 @@ GEM menu(glcd, GEM_POINTER_ROW, 5, 10, 10, 80);
 ![](/Spirik/GEM/wiki/images/gem-customization-canvas-03-1400.jpg)
 
 ```cpp
-GEM menu(glcd, GEM_POINTER_DASH, 5, 10, 10, 80);
+GEM menu(glcd, /* menuPointerType= */ GEM_POINTER_DASH, /* menuItemsPerScreen= */ 5, /* menuItemHeight= */ 10, /* menuPageScreenTopOffset= */ 10, /* menuValuesLeftOffset= */ 80);
 ```
 
 ***
@@ -85,7 +105,7 @@ GEM menu(glcd, GEM_POINTER_DASH, 5, 10, 10, 80);
 ![](/Spirik/GEM/wiki/images/gem-customization-canvas-04-1400.jpg)
 
 ```cpp
-GEM menu(glcd, GEM_POINTER_ROW, 4, 10, 16, 80);
+GEM menu(glcd, /* menuPointerType= */ GEM_POINTER_ROW, /* menuItemsPerScreen= */ 4, /* menuItemHeight= */ 10, /* menuPageScreenTopOffset= */ 16, /* menuValuesLeftOffset= */ 80);
 ```
 
 > **Note:** screenshot of the AltSerialGraphicLCD version is shown, long title of the menu page won't overflow to the new line in U8g2 version and will be truncated at the edge of the screen.
@@ -95,7 +115,7 @@ GEM menu(glcd, GEM_POINTER_ROW, 4, 10, 16, 80);
 ![](/Spirik/GEM/wiki/images/gem-customization-canvas-05-1400.jpg)
 
 ```cpp
-GEM menu(glcd, GEM_POINTER_ROW, 4, 14, 8, 80);
+GEM menu(glcd, /* menuPointerType= */ GEM_POINTER_ROW, /* menuItemsPerScreen= */ 4, /* menuItemHeight= */ 14, /* menuPageScreenTopOffset= */ 8, /* menuValuesLeftOffset= */ 80);
 ```
 
 ***
@@ -103,7 +123,7 @@ GEM menu(glcd, GEM_POINTER_ROW, 4, 14, 8, 80);
 ![](/Spirik/GEM/wiki/images/gem-customization-canvas-06-1400.jpg)
 
 ```cpp
-GEM menu(glcd, GEM_POINTER_ROW, 7, 8, 8, 80);
+GEM menu(glcd, /* menuPointerType= */ GEM_POINTER_ROW, /* menuItemsPerScreen= */ 7, /* menuItemHeight= */ 8, /* menuPageScreenTopOffset= */ 8, /* menuValuesLeftOffset= */ 80);
 ```
 
 ***
@@ -111,7 +131,7 @@ GEM menu(glcd, GEM_POINTER_ROW, 7, 8, 8, 80);
 ![](/Spirik/GEM/wiki/images/gem-customization-canvas-07-1400.jpg)
 
 ```cpp
-GEM menu(glcd, GEM_POINTER_ROW, 9, 6, 10, 80);
+GEM menu(glcd, /* menuPointerType= */ GEM_POINTER_ROW, /* menuItemsPerScreen= */ 9, /* menuItemHeight= */ 6, /* menuPageScreenTopOffset= */ 10, /* menuValuesLeftOffset= */ 80);
 ```
 
 ***
@@ -119,7 +139,7 @@ GEM menu(glcd, GEM_POINTER_ROW, 9, 6, 10, 80);
 ![](/Spirik/GEM/wiki/images/gem-customization-canvas-08-1400.jpg)
 
 ```cpp
-GEM menu(glcd, GEM_POINTER_DASH, 9, 6, 10, 80);
+GEM menu(glcd, /* menuPointerType= */ GEM_POINTER_DASH, /* menuItemsPerScreen= */ 9, /* menuItemHeight= */ 6, /* menuPageScreenTopOffset= */ 10, /* menuValuesLeftOffset= */ 80);
 ```
 
 ## Changing text magnification (Adafruit GFX version only)
