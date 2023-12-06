@@ -75,7 +75,7 @@ First, choose proper [constructor](https://github.com/olikraus/u8g2/wiki/u8g2set
 U8G2_KS0108_128X64_1 u8g2(U8G2_R0, 8, 9, 10, 11, 12, 13, 18, 19, /*enable=*/ A0, /*dc=*/ A1, /*cs0=*/ A3, /*cs1=*/ A2, /*cs2=*/ U8X8_PIN_NONE, /* reset=*/ U8X8_PIN_NONE);   // Set R/W to low!
 
 // Menu object
-GEM_u8g2 menu(u8g2);`
+GEM_u8g2 menu(u8g2);
 // Which is equivalent to the following call (you can adjust parameters to better fit your screen if necessary):
 // GEM_u8g2 menu(u8g2, /* menuPointerType= */ GEM_POINTER_ROW, /* menuItemsPerScreen= */ GEM_ITEMS_COUNT_AUTO, /* menuItemHeight= */ 10, /* menuPageScreenTopOffset= */ 10, /* menuValuesLeftOffset= */ 86);
 ```
