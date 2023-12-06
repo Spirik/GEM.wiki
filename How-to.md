@@ -56,6 +56,8 @@ GLCD glcd(serialLCD);
 
 // Menu object 
 GEM menu(glcd);
+// Which is equivalent to the following call (you can adjust parameters to better fit your screen if necessary):
+// GEM menu(glcd, /* menuPointerType= */ GEM_POINTER_ROW, /* menuItemsPerScreen= */ 5, /* menuItemHeight= */ 10, /* menuPageScreenTopOffset= */ 10, /* menuValuesLeftOffset= */ 86);
 ```
 
 > _Related examples_: [[Example 01: Basic|Example-01:-Basic]], [[Example 02: Blink|Example-02:-Blink]], [[Example 03: Party Hard!|Example-03:-Party-Hard!]]
@@ -74,6 +76,8 @@ U8G2_KS0108_128X64_1 u8g2(U8G2_R0, 8, 9, 10, 11, 12, 13, 18, 19, /*enable=*/ A0,
 
 // Menu object
 GEM_u8g2 menu(u8g2);`
+// Which is equivalent to the following call (you can adjust parameters to better fit your screen if necessary):
+// GEM_u8g2 menu(u8g2, /* menuPointerType= */ GEM_POINTER_ROW, /* menuItemsPerScreen= */ GEM_ITEMS_COUNT_AUTO, /* menuItemHeight= */ 10, /* menuPageScreenTopOffset= */ 10, /* menuValuesLeftOffset= */ 86);
 ```
 
 > _Related examples_: [[Example 01: Basic|Example-01:-Basic]], [[Example 02: Blink|Example-02:-Blink]], [[Example 03: Party Hard!|Example-03:-Party-Hard!]]
@@ -102,6 +106,8 @@ Adafruit_ST7735 tft = Adafruit_ST7735(TFT_CS, TFT_DC, TFT_RST);
 
 // Menu object
 GEM_adafruit_gfx menu(tft, GEM_POINTER_ROW, GEM_ITEMS_COUNT_AUTO);
+// Which is equivalent to the following call (you can adjust parameters to better fit your screen if necessary):
+// GEM_adafruit_gfx menu(tft, /* menuPointerType= */ GEM_POINTER_ROW, /* menuItemsPerScreen= */ GEM_ITEMS_COUNT_AUTO, /* menuItemHeight= */ 10, /* menuPageScreenTopOffset= */ 10, /* menuValuesLeftOffset= */ 86);
 ```
 
 > _Related examples_: [[Example 01: Basic|Example-01:-Basic]], [[Example 02: Blink|Example-02:-Blink]], [[Example 03: Party Hard!|Example-03:-Party-Hard!]]
