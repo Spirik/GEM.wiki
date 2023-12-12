@@ -847,7 +847,7 @@ Alternatively it is possible to specify parent menu page during submenu object c
 GEMPage menuPageSettings("Settings", menuPageMain);
 ```
 
-If `GEMPage::setParentMenuPage()` is called additional time, previously added parent menu page will be overriden with the newly passed one.
+If `GEMPage::setParentMenuPage()` is called additional time, previously added parent menu page will be overridden with the newly passed one.
 
 > _Related examples_: [[Example 02: Blink|Example-02:-Blink]]
 
