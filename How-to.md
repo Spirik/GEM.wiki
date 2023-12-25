@@ -348,7 +348,7 @@ Add menu item to existing menu page (generally in `setup()` function of the sket
 menuPageMain.addMenuItem(menuItemFlag);
 ```
 
-> _Related examples_: [[Example 01: Basic|Example-01:-Basic]], [[Example 03: Party Hard!|Example-03:-Party-Hard!]]
+> _Related examples_: [[Example 01: Basic|Example-01:-Basic]], [[Example 03: Party Hard!|Example-03:-Party-Hard!]], [[Example 06: Todo List|Example-06:-Todo-List]]
 
 ## Create `char[17]` (a.k.a. `char[GEM_STR_LEN]`) menu item
 
@@ -1023,7 +1023,7 @@ Check out an [example](https://github.com/Spirik/GEM/issues/57) of controlling m
 
 Refer to Example 05: Encoder for possible implementation. Using `menu.invertKeysDuringEdit()` method to invert order in which characters loop when editing `char[17]` or number variables may be beneficial to user experience, e.g. rotating knob clock-wise is generally associated with `GEM_KEY_DOWN` action during navigation through menu items, but in edit mode it seems more natural to increment a digit rather than to decrement it when performing the same clock-wise rotation.
 
-> _Related examples_: [[Example 05: Encoder]|Example-05:-Encoder], [[Example 06: Todo List|Example-06:-Todo-List]]
+> _Related examples_: [[Example 05: Encoder|Example-05:-Encoder]], [[Example 06: Todo List|Example-06:-Todo-List]]
 
 ## Disable floating-point support
 
