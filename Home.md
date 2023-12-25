@@ -16,14 +16,16 @@ This wiki extends the information provided in [Readme](https://github.com/Spirik
 
 ## Examples
 
-* Test bench:
+* Test bench with push-buttons:
   * [[AltSerialGraphicLCD version|Test-bench-for-AltSerialGraphicLCD-version]] (project configuration used with examples for AltSerialGraphicLCD version)
   * [[U8g2 version|Test-bench-for-U8g2-version]] (project configuration used with examples for U8g2 version)
   * [[Adafruit GFX version|Test-bench-for-Adafruit-GFX-version]] (project configuration used with examples for Adafruit GFX version)
 * [[Example 01: Basic|Example-01:-Basic]] (editable `int` and `bool` menu items, basic button action)
 * [[Example 02: Blink|Example-02:-Blink]] (submenu, validation callback, context-based button action)
 * [[Example 03: Party Hard!|Example-03:-Party-Hard!]] (option select, readonly mode, validation callback, context-based button action)
-* Example 05: Encoder (control menu with rotary encoder):
-  * [[AltSerialGraphicLCD version|Example-05:-Encoder-AltSerialGraphicLCD-version]]
-  * [[U8g2 version|Example-05:-Encoder-U8g2-version]]
-  * [[Adafruit GFX version|Example-05:-Encoder-Adafruit-GFX-version]]
+* Test bench with rotary encoder:
+  * [[AltSerialGraphicLCD version|Test-bench-with-rotary-encoder-for-AltSerialGraphicLCD-version]] (project configuration used with examples for AltSerialGraphicLCD version)
+  * [[U8g2 version|Test-bench-with-rotary-encoder-for-U8g2-version]] (project configuration used with examples for U8g2 version)
+  * [[Adafruit GFX version|Test-bench-with-rotary-encoder-for-Adafruit-GFX-version]] (project configuration used with examples for Adafruit GFX version)
+* [[Example 05: Encoder|Example-05:-Encoder]] (control menu with rotary encoder)
+* [[Example 06: Todo List|Example-06:-Todo-List]] (dynamic menu items management, individual appearance of menu pages, items traversing, custom splash)

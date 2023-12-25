@@ -1,5 +1,7 @@
 ![](/Spirik/GEM/wiki/images/test-bench_GEM_hero_edited_1400.jpg)
 
+Support for AltSerialGraphicLCD library should be enabled first, see [Configuration](https://github.com/Spirik/GEM#configuration) section of Readme for details.
+
 The following basic configuration can be prepared in order to follow along with the examples provided with the library.
 
 * [About](#about)

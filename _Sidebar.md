@@ -6,14 +6,16 @@
 * [[Menu appearance|Menu-appearance]]
 * [[Splash screen|Splash-screen]]
 ## Examples
-* Test bench:
+* Test bench (push-buttons):
   * [[AltSerialGraphicLCD|Test-bench-for-AltSerialGraphicLCD-version]]
   * [[U8g2|Test-bench-for-U8g2-version]]
   * [[Adafruit GFX|Test-bench-for-Adafruit-GFX-version]]
 * [[Example 01: Basic|Example-01:-Basic]]
 * [[Example 02: Blink|Example-02:-Blink]]
 * [[Example 03: Party Hard!|Example-03:-Party-Hard!]]
-* Example 05: Encoder
-  * [[AltSerialGraphicLCD|Example-05:-Encoder-AltSerialGraphicLCD-version]]
-  * [[U8g2|Example-05:-Encoder-U8g2-version]]
-  * [[Adafruit|Example-05:-Encoder-Adafruit-GFX-version]]
+* Test bench (rotary encoder):
+  * [[AltSerialGraphicLCD|Test-bench-with-rotary-encoder-for-AltSerialGraphicLCD-version]]
+  * [[U8g2|Test-bench-with-rotary-encoder-for-U8g2-version]]
+  * [[Adafruit GFX|Test-bench-with-rotary-encoder-for-Adafruit-GFX-version]]
+* [[Example 05: Encoder|Example-05:-Encoder]]
+* [[Example 06: Todo List|Example-06:-Todo-List]]

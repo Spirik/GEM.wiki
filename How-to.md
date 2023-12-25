@@ -29,6 +29,7 @@ The following is a small reference on how to do common tasks when creating a men
 * [Hide or show menu item](#hide-or-show-menu-item)
 * [Remove menu item](#remove-menu-item)
 * [Add menu item at a specified position](#add-menu-item-at-a-specified-position)
+* [Traverse menu items](#traverse-menu-items)
 * [Create button (basic)](#create-button-basic)
 * [Create button (with callback arguments)](#create-button-with-callback-arguments)
 * [Create button (advanced, with custom context)](#create-button-advanced-with-custom-context)
@@ -42,6 +43,8 @@ The following is a small reference on how to do common tasks when creating a men
 * [Additional examples](#additional-examples)
 
 ## Create menu object (AltSerialGraphicLCD version)
+
+Support for AltSerialGraphicLCD library should be enabled first, see [Configuration](https://github.com/Spirik/GEM#configuration) section of Readme for details.
 
 With default settings, where `glcd` is an object of class `GLCD` that uses SoftwareSerial to communicate with LCD equipped with SparkFun Graphic LCD Serial Backpack:
 
@@ -367,7 +370,7 @@ Add menu item to existing menu page (generally in `setup()` function of the sket
 menuPageMain.addMenuItem(menuItemName);
 ```
 
-> _Related examples_: [[Example 02: Blink|Example-02:-Blink]]
+> _Related examples_: [[Example 02: Blink|Example-02:-Blink]], [[Example 06: Todo List|Example-06:-Todo-List]]
 
 ## Create `byte` option select
 
@@ -405,7 +408,7 @@ Add menu item to existing menu page (generally in `setup()` function of the sket
 menuPageMain.addMenuItem(menuItemByteNumber);
 ```
 
-> _Related examples_: [[Example 03: Party Hard!|Example-03:-Party-Hard!]]
+> _Related examples_: [[Example 03: Party Hard!|Example-03:-Party-Hard!]], [[Example 05: Encoder|Example-05:-Encoder]], [[Example 06: Todo List|Example-06:-Todo-List]]
 
 ## Create `int` option select
 
@@ -593,7 +596,7 @@ void loadPreset() {
 }
 ```
 
-> _Related examples_: [[Example 02: Blink|Example-02:-Blink]], [[Example 03: Party Hard!|Example-03:-Party-Hard!]]
+> _Related examples_: [[Example 02: Blink|Example-02:-Blink]], [[Example 03: Party Hard!|Example-03:-Party-Hard!]], [[Example 05: Encoder|Example-05:-Encoder]], [[Example 06: Todo List|Example-06:-Todo-List]]
 
 ## Add menu item callback (with callback arguments)
 
@@ -698,6 +701,8 @@ You can use it to toggle menu item visibility by supplying its negated output di
 menuItemByteNumber.hide(!menuItemByteNumber.getHidden());
 ```
 
+> _Related examples_: [[Example 06: Todo List|Example-06:-Todo-List]]
+
 ## Remove menu item
 
 It is possible to remove menu item from menu page completely. Unlike `GEMItem::hide()`, this will unlink menu item from menu page, so it can be added to another (or the same) menu page later.
@@ -705,6 +710,8 @@ It is possible to remove menu item from menu page completely. Unlike `GEMItem::h
 ```cpp
 menuItemByteNumber.remove();
 ```
+
+> _Related examples_: [[Example 06: Todo List|Example-06:-Todo-List]]
 
 ## Add menu item at a specified position
 
@@ -724,6 +731,29 @@ menuPageSettings.addMenuItem(menuItemByteNumber, 2, false);
 
 If position is set to 0 and menu page has parent menu page, menu item will be added at position 1 instead (i.e. as a second menu item, after built-in Back button).
 
+> _Related examples_: [[Example 06: Todo List|Example-06:-Todo-List]]
+
+## Traverse menu items
+
+If it is required, it is possible to iterate through the list of menu items on the menu page using `GEMPage::getMenuItem()` (to get menu item at a specified position on the menu page) and `GEMItem::getMenuItemNext()` (to get pointer to the following menu item) methods.
+
+```cpp
+GEMItem* menuItemTmp = menuPageList.getMenuItem(1); // Get second menu item in a menu page to start traversing (counting hidden ones)
+// GEMItem* menuItemTmp = menuPageList.getMenuItem(1, GEM_ITEMS_VISIBLE); // Get second menu item in a menu page to start traversing (counting only visible ones)
+
+// Iterate until end of menu items list is reached
+while (menuItemTmp != nullptr) {
+  menuItemTmp = menuItemTmp->getMenuItemNext(); // Get pointer to next menu item, including hidden ones
+  // menuItemTmp = menuItemTmp->getMenuItemNext(GEM_ITEMS_VISIBLE); // Get pointer to next menu item, including only visible ones
+  // Do something, e.g. check menu item title...
+  const char* title = menuItemTmp->getTitle();
+  // ...or callback data, associated with menu item
+  GEMCallbackData callbackData = menuItemTmp->getCallbackData();
+}
+```
+
+> _Related examples_: [[Example 06: Todo List|Example-06:-Todo-List]]
+
 ## Create button (basic)
 
 To create menu button that will call certain user-defined function, you should first forward-declare this function before supplying it to menu item `GEMItem` constructor:
@@ -742,7 +772,7 @@ void printData() {
 }
 ```
 
-> _Related examples_: [[Example 01: Basic|Example-01:-Basic]]
+> _Related examples_: [[Example 01: Basic|Example-01:-Basic]], [[Example 06: Todo List|Example-06:-Todo-List]]
 
 ## Create button (with callback arguments)
 
@@ -849,7 +879,7 @@ GEMPage menuPageSettings("Settings", menuPageMain);
 
 If `GEMPage::setParentMenuPage()` is called additional time, previously added parent menu page will be overridden with the newly passed one.
 
-> _Related examples_: [[Example 02: Blink|Example-02:-Blink]]
+> _Related examples_: [[Example 02: Blink|Example-02:-Blink]], [[Example 05: Encoder|Example-05:-Encoder]], [[Example 06: Todo List|Example-06:-Todo-List]]
 
 ## Chain operations
 
@@ -993,11 +1023,11 @@ Check out an [example](https://github.com/Spirik/GEM/issues/57) of controlling m
 
 Refer to Example 05: Encoder for possible implementation. Using `menu.invertKeysDuringEdit()` method to invert order in which characters loop when editing `char[17]` or number variables may be beneficial to user experience, e.g. rotating knob clock-wise is generally associated with `GEM_KEY_DOWN` action during navigation through menu items, but in edit mode it seems more natural to increment a digit rather than to decrement it when performing the same clock-wise rotation.
 
-> _Related examples_: Example 05: Encoder ([[AltSerialGraphicLCD|Example-05:-Encoder-AltSerialGraphicLCD-version]], [[U8g2|Example-05:-Encoder-U8g2-version]], [[Adafruit|Example-05:-Encoder-Adafruit-GFX-version]])
+> _Related examples_: [[Example 05: Encoder]|Example-05:-Encoder], [[Example 06: Todo List|Example-06:-Todo-List]]
 
 ## Disable floating-point support
 
-It is possible to exclude support for editable `float` and `double` variables to save some space on your chip (up to 10% of program storage space on UNO). For that, locate file [config.h](https://github.com/Spirik/GEM/blob/master/src/config.h) that comes with the library, open it and comment out corresponding inclusion, i.e. change this line:
+It is possible to exclude support for editable `float` and `double` variables to save some space on your chip (up to 10% of program storage space on Arduino UNO R3). For that, locate file [config.h](https://github.com/Spirik/GEM/blob/master/src/config.h) that comes with the library, open it and comment out corresponding inclusion, i.e. change this line:
 
 ```cpp
 #include "config/support-float-edit.h"

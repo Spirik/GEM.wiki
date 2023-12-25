@@ -1,37 +1,21 @@
 ![](/Spirik/GEM/wiki/images/ex_GEM_05_encoder_agfx_hero_edited_1400.jpg)
 
-Additional documentation for an [example](https://github.com/Spirik/GEM/blob/master/examples) supplied with the GEM library that demonstrates usage of rotary encoder as an input source to navigate and interact with the menu.
+The following basic configuration can be prepared in order to follow along with the examples provided with the library.
 
 * [About](#about)
-* [Highlights](#highlights)
 * [Parts List](#parts-list)
 * [Schematic](#schematic)
 * [Breadboard](#breadboard)
 * [Sketch](#sketch)
-* [Run](#run)
+* [Use](#use)
 
 ## About
 
-This example extends [[Example 01: basic|Example-01:-Basic]] to use rotary encoder with built-in push-button as an input device. Demonstrates creation of simple one page menu with one editable menu item associated with `int` variable, one with `bool` variable, and a button, pressing of which will result in `int` variable value printed to Serial monitor if `bool` variable is set to `true`.
+Test bench for Adafruit GFX version of library consists of 128x64 OLED display and rotary encoder with built-in button used to navigate through the menu.
 
-Second menu page with option select is added to better demonstrate operation of the menu with rotary encoder and use of `invertKeysDuringEdit()` method.
+> Note that some displays used in combination with Adafruit GFX will require slight modification of example sketches: in addition to properly selected Adafruit GFX constructor it may be required to explicitly call `display()` method of Adafruit GFX library at the end of the `loop()` to draw image buffer on screen (as in this case).
 
-[KeyDetector](https://github.com/Spirik/KeyDetector) library (version 1.2.0 or later) is used to detect rotary encoder operation.
-
-Unlinke the other examples, this example does not rely on the default Test bench configuration, please refer to the following sections for schematic and breadboard.
-
-> Note that this example may not work on Arduino UNO R3 and it might be required to use more powerful board with more memory (e.g. Arduino Zero as in this particular case). Compiling for some boards (e.g. SAMD based ones, like Arduino Zero) may require to [disable](https://github.com/Spirik/GEM#configuration) support for AltSerialGraphicLCD version of GEM in config.h.
-
-## Highlights
-
-In this example it will be shown how to:
-
-* create editable menu item associated with [`int` variable](https://github.com/Spirik/GEM/wiki/How-to#create-int-menu-item);
-* create editable menu item associated with [`bool` variable](https://github.com/Spirik/GEM/wiki/How-to#create-bool-menu-item);
-* create button with [basic action](https://github.com/Spirik/GEM/wiki/How-to#create-button-basic);
-* add menu item [callback](https://github.com/Spirik/GEM/wiki/How-to#add-menu-item-callback-basic);
-* create [submenu](https://github.com/Spirik/GEM/wiki/How-to#create-submenu);
-* use custom input device to [control menu](https://github.com/Spirik/GEM/wiki/How-to#control-menu-from-your-sketch) from sketch.
+> Note that some examples may not work on Arduino UNO R3 and it might be required to use more powerful board with more memory (e.g. Arduino Zero as in this particular case). Compiling for some boards (e.g. SAMD based ones, like Arduino Zero) may require to [disable](https://github.com/Spirik/GEM#configuration) support for AltSerialGraphicLCD version of GEM in config.h (it is disabled by default since GEM ver. 1.5).
 
 ## Parts List
 
@@ -57,13 +41,9 @@ Connect SDA pin of display to SDA pin of Arduino, SCK pin of display to SCL pin 
 
 ![](/Spirik/GEM/wiki/images/ex_GEM_05_encoder_agfx_breadboard_bb_edited.png)
 
-## Sketch
+## Use
 
-Annotated sketch is supplied with the library and can be found at "examples/AdafruitGFX/Example-05_Encoder/[Example-05_Encoder.ino](https://github.com/Spirik/GEM/blob/master/examples/AdafruitGFX/Example-05_Encoder/Example-05_Encoder.ino)".
-
-> Note that in order for this example to work it is required to explicitly call `display()` method of Adafruit GFX library at the end of the `loop()` to draw image buffer on screen, as in the case with buffer-equipped displays used in combination with Adafruit GFX library.
-
-## Run
+This test bench is compatible with the rotary encoder based [Adafruit GFX examples](https://github.com/Spirik/GEM/tree/master/examples/AdafruitGFX) supplied with the GEM library (if not stated otherwise).
 
 After compiling and uploading sketch to Arduino, wait while OLED screen boots and menu is being initialized and drawn to the screen. Then start rotating knob of the encoder and pressing its button to navigate and interact with the menu. The following control scheme is implemented.
 
@@ -76,10 +56,4 @@ After compiling and uploading sketch to Arduino, wait while OLED screen boots an
 | Short press              | `GEM_KEY_OK`     | Toggle bool menu item, enter edit mode of the associated non-bool variable, exit edit mode with saving the variable, execute code associated with button |
 | Long press               | `GEM_KEY_CANCEL` | Navigate to the previous (parent) menu page, exit edit mode without saving the variable, exit context loop if allowed within context's settings |
 
-Pressing "Ok" button will trigger edit mode of the "Number" variable, or change state of "Enable print" option, or invoke action associated with "Print" menu button (depending on which menu item is currently selected). If "Enable print" option is checked, then pressing "Print" button will result in `number` variable printed to the Serial Monitor.
-
-Changing option "Chars order" on Settings menu page will result in swapping of `GEM_KEY_DOWN` and `GEM_KEY_UP` actions when looping through characters in edit mode of number (or `char[17]`) variable.
-
-The following is the demonstration recorded on [[U8g2 version|Example-05:-Encoder-U8g2-version]] of this example. It slightly differs from Adafruit GFX version (in that the latter won't display GEM splash screen - Adafruit splash screen will be displayed instead).
-
-[![](/Spirik/GEM/wiki/images/ex_GEM_05_encoder_video-cover_edited_1792.jpg)](https://www.youtube.com/watch?v=SKZtBnyFZaU)
+See description of the specific example for details.
