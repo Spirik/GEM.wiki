@@ -54,4 +54,6 @@ Enabling "Strobe" mode will result in 2nd and 4th frames of the animation being 
 
 To exit animation loop press "Cancel" button (attached to pin 6).
 
+Simulation of this example (using U8g2 version of GEM) is available on [Wokwi](https://wokwi.com/projects/385209149437008897). It is possible to interact with the simulation using mouse or keyboard: keys `w`, `a`, `s`, `d`, `e`, `q` are bound to the corresponding buttons on the breadboard (make sure to focus simulation window by clicking on it first).
+
 ![](/Spirik/GEM/wiki/images/gem-ex-03-party-hard-run-1400.gif)

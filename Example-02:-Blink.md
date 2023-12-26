@@ -55,4 +55,6 @@ To exit Blink loop press "Cancel" button (attached to pin 6).
 
 `delay()` based Blink ("Blink v1" button) makes it harder to exit the loop due to the blocking nature of the [`delay()`](https://www.arduino.cc/reference/en/language/functions/time/delay/) function - carefully match timing of exit key presses with the blink cycles. [`millis()`](https://www.arduino.cc/en/Tutorial/BlinkWithoutDelay) based blink ("Blink v2" button) has no such restriction - program flow is not paused and key press allows to exit Blink routine immediately.
 
+Simulation of this example (using U8g2 version of GEM) is available on [Wokwi](https://wokwi.com/projects/385209865537892353). It is possible to interact with the simulation using mouse or keyboard: keys `w`, `a`, `s`, `d`, `e`, `q` are bound to the corresponding buttons on the breadboard (make sure to focus simulation window by clicking on it first).
+
 ![](/Spirik/GEM/wiki/images/gem-ex-02-blink-run-1400.gif)
