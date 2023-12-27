@@ -59,3 +59,5 @@ On "Manage" page amount of free RAM is displayed (for supported boards) and two 
 On "Settings" page it is possible to select appearance of menu pointer ("Row" or "Dash") and change "Chars order" option, which will result in swapping of `GEM_KEY_DOWN` and `GEM_KEY_UP` actions when looping through characters in edit mode of `char[GEM_STR_LEN]` "Title" variable.
 
 Simulation of this example (using U8g2 version of GEM) is available on [Wokwi](https://wokwi.com/projects/385198727246499841). It is possible to interact with the simulation using mouse or keyboard with arrow keys (left and right preffered) and a spacebar (make sure to focus the encoder by clicking on it first).
+
+![](/Spirik/GEM/wiki/images/gem-wokwi-ex-06-todo-list-run.gif)
