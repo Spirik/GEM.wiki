@@ -6,6 +6,7 @@ Additional documentation for an [example](https://github.com/Spirik/GEM/blob/mas
 * [Highlights](#highlights)
 * [Schematic and Breadboard](#schematic-and-breadboard)
 * [Sketch](#sketch)
+* [Simulator](#simulator)
 * [Run](#run)
 
 ## About
@@ -45,6 +46,10 @@ Annotated sketch is supplied with the library and can be found at:
 
 Additional version of this example is available for Adafruit GFX version of GEM at "examples/AdafruitGFX/Example-04_Blink_Recolor/[Example-04_Blink_Recolor.ino](https://github.com/Spirik/GEM/blob/master/examples/AdafruitGFX/Example-04_Blink_Recolor/Example-04_Blink_Recolor.ino)".
 
+## Simulator
+
+Simulation of this example (using U8g2 version of GEM) is available on [Wokwi](https://wokwi.com/projects/385209865537892353). It is possible to interact with the simulation using mouse or keyboard: keys `w`, `a`, `s`, `d`, `e`, `q` are bound to the corresponding buttons on the breadboard (make sure to focus simulation window by clicking on it first).
+
 ## Run
 
 After compiling and uploading sketch to Arduino, wait while LCD screen boots and menu is being initialized and drawn to the screen. Then start pressing the push-buttons and navigate through the menu. Pressing "Ok" button (attached to pin 7) will trigger edit mode of the "Interval" or "Label" variable, or invoke action associated with "Blink v1" and "Blink v2" menu buttons.
@@ -54,7 +59,5 @@ Setting "Interval" variable to the value less then 50 will result in it set to t
 To exit Blink loop press "Cancel" button (attached to pin 6).
 
 `delay()` based Blink ("Blink v1" button) makes it harder to exit the loop due to the blocking nature of the [`delay()`](https://www.arduino.cc/reference/en/language/functions/time/delay/) function - carefully match timing of exit key presses with the blink cycles. [`millis()`](https://www.arduino.cc/en/Tutorial/BlinkWithoutDelay) based blink ("Blink v2" button) has no such restriction - program flow is not paused and key press allows to exit Blink routine immediately.
-
-Simulation of this example (using U8g2 version of GEM) is available on [Wokwi](https://wokwi.com/projects/385209865537892353). It is possible to interact with the simulation using mouse or keyboard: keys `w`, `a`, `s`, `d`, `e`, `q` are bound to the corresponding buttons on the breadboard (make sure to focus simulation window by clicking on it first).
 
 ![](/Spirik/GEM/wiki/images/gem-ex-02-blink-run-1400.gif)

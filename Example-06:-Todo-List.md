@@ -6,6 +6,7 @@ Additional documentation for an [example](https://github.com/Spirik/GEM/blob/mas
 * [Highlights](#highlights)
 * [Schematic and Breadboard](#schematic-and-breadboard)
 * [Sketch](#sketch)
+* [Simulator](#simulator)
 * [Run](#run)
 
 ## About
@@ -46,6 +47,10 @@ Annotated sketch is supplied with the library and can be found at:
 * "examples/U8g2/Example-06_Todo-List/[Example-06_Todo-List.ino](https://github.com/Spirik/GEM/blob/master/examples/U8g2/Example-06_Todo-List/Example-06_Todo-List.ino)" (U8g2 version);
 * "examples/AdafruitGFX/Example-06_Todo-List/[Example-06_Todo-List.ino](https://github.com/Spirik/GEM/blob/master/examples/AdafruitGFX/Example-06_Todo-List/Example-06_Todo-List.ino)" (Adafruit GFX version).
 
+## Simulator
+
+Simulation of this example (using U8g2 version of GEM) is available on [Wokwi](https://wokwi.com/projects/385198727246499841). It is possible to interact with the simulation using mouse or keyboard with arrow keys (left and right recommended) and a spacebar (make sure to focus the encoder by clicking on it first).
+
 ## Run
 
 After compiling and uploading sketch to Arduino, wait while display boots and menu is being initialized and drawn to the screen. Then start rotating knob of the encoder and pressing its button to navigate and interact with the menu.
@@ -57,7 +62,5 @@ At the top level, parent menu page "Main Menu" consists of links to three submen
 On "Manage" page amount of free RAM is displayed (for supported boards) and two buttons are present. "Clear completed" button removes completed Todo items from the list. "Clear all" button removes all items regardles of their status.
 
 On "Settings" page it is possible to select appearance of menu pointer ("Row" or "Dash") and change "Chars order" option, which will result in swapping of `GEM_KEY_DOWN` and `GEM_KEY_UP` actions when looping through characters in edit mode of `char[GEM_STR_LEN]` "Title" variable.
-
-Simulation of this example (using U8g2 version of GEM) is available on [Wokwi](https://wokwi.com/projects/385198727246499841). It is possible to interact with the simulation using mouse or keyboard with arrow keys (left and right preffered) and a spacebar (make sure to focus the encoder by clicking on it first).
 
 ![](/Spirik/GEM/wiki/images/gem-wokwi-ex-06-todo-list-run.gif)

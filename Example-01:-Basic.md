@@ -6,6 +6,7 @@ Additional documentation for an [example](https://github.com/Spirik/GEM/blob/mas
 * [Highlights](#highlights)
 * [Schematic and Breadboard](#schematic-and-breadboard)
 * [Sketch](#sketch)
+* [Simulator](#simulator)
 * [Run](#run)
 
 ## About
@@ -37,10 +38,12 @@ Annotated sketch is supplied with the library and can be found at:
 
 Additional Cyrillic version of this example is available for U8g2 version of GEM at "examples/U8g2/Example-04_Basic_Cyr/[Example-04_Basic_Cyr.ino](https://github.com/Spirik/GEM/blob/master/examples/U8g2/Example-04_Basic_Cyr/Example-04_Basic_Cyr.ino)". 
 
+## Simulator
+
+Simulation of this example (using U8g2 version of GEM) is available on [Wokwi](https://wokwi.com/projects/385210105119685633). It is possible to interact with the simulation using mouse or keyboard: keys `w`, `a`, `s`, `d`, `e`, `q` are bound to the corresponding buttons on the breadboard (make sure to focus simulation window by clicking on it first).
+
 ## Run
 
 After compiling and uploading sketch to Arduino, wait while LCD screen boots and menu is being initialized and drawn to the screen. Then start pressing the push-buttons and navigate through the menu. Pressing "Ok" button (attached to pin 7) will trigger edit mode of the "Number" variable, or change state of "Enable print" option, or invoke action associated with "Print" menu button (depending on which menu item is currently selected). If "Enable print" option is checked, then pressing "Print" button will result in `number` variable printed to the Serial Monitor.
-
-Simulation of this example (using U8g2 version of GEM) is available on [Wokwi](https://wokwi.com/projects/385210105119685633). It is possible to interact with the simulation using mouse or keyboard: keys `w`, `a`, `s`, `d`, `e`, `q` are bound to the corresponding buttons on the breadboard (make sure to focus simulation window by clicking on it first).
 
 ![](/Spirik/GEM/wiki/images/gem-ex-01-basic-run-1400.gif)

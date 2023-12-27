@@ -6,6 +6,7 @@ Additional documentation for an [example](https://github.com/Spirik/GEM/blob/mas
 * [Highlights](#highlights)
 * [Schematic and Breadboard](#schematic-and-breadboard)
 * [Sketch](#sketch)
+* [Simulator](#simulator)
 * [Run](#run)
 
 ## About
@@ -38,6 +39,10 @@ Annotated sketch is supplied with the library and can be found at:
 * "examples/U8g2/Example-05_Encoder/[Example-05_Encoder.ino](https://github.com/Spirik/GEM/blob/master/examples/U8g2/Example-05_Encoder/Example-05_Encoder.ino)" (U8g2 version);
 * "examples/AdafruitGFX/Example-05_Encoder/[Example-05_Encoder.ino](https://github.com/Spirik/GEM/blob/master/examples/AdafruitGFX/Example-05_Encoder/Example-05_Encoder.ino)" (Adafruit GFX version).
 
+## Simulator
+
+Simulation of this example (using U8g2 version of GEM) is available on [Wokwi](https://wokwi.com/projects/385197253571415041). It is possible to interact with the simulation using mouse or keyboard with arrow keys (left and right recommended) and a spacebar (make sure to focus the encoder by clicking on it first).
+
 ## Run
 
 After compiling and uploading sketch to Arduino, wait while OLED screen boots and menu is being initialized and drawn to the screen. Then start rotating knob of the encoder and pressing its button to navigate and interact with the menu.
@@ -45,7 +50,5 @@ After compiling and uploading sketch to Arduino, wait while OLED screen boots an
 Pressing "Ok" button will trigger edit mode of the "Number" variable, or change state of "Enable print" option, or invoke action associated with "Print" menu button (depending on which menu item is currently selected). If "Enable print" option is checked, then pressing "Print" button will result in `number` variable printed to the Serial Monitor.
 
 Changing option "Chars order" on Settings menu page will result in swapping of `GEM_KEY_DOWN` and `GEM_KEY_UP` actions when looping through characters in edit mode of number (or `char[17]`) variable.
-
-Simulation of this example (using U8g2 version of GEM) is available on [Wokwi](https://wokwi.com/projects/385197253571415041). It is possible to interact with the simulation using mouse or keyboard with arrow keys (left and right preffered) and a spacebar (make sure to focus the encoder by clicking on it first).
 
 [![](/Spirik/GEM/wiki/images/ex_GEM_05_encoder_video-cover_edited_1792.jpg)](https://www.youtube.com/watch?v=SKZtBnyFZaU)

@@ -6,6 +6,7 @@ Additional documentation for an [example](https://github.com/Spirik/GEM/blob/mas
 * [Highlights](#highlights)
 * [Schematic and Breadboard](#schematic-and-breadboard)
 * [Sketch](#sketch)
+* [Simulator](#simulator)
 * [Run](#run)
 
 ## About
@@ -40,6 +41,10 @@ Annotated sketch (as well as additional file containing animation sprites) is su
 * "examples/U8g2/[Example-03_Party-Hard](https://github.com/Spirik/GEM/blob/master/examples/U8g2/Example-03_Party-Hard)" (U8g2 version);
 * "examples/AdafruitGFX/[Example-03_Party-Hard](https://github.com/Spirik/GEM/blob/master/examples/AdafruitGFX/Example-03_Party-Hard)" (Adafruit GFX version).
 
+## Simulator
+
+Simulation of this example (using U8g2 version of GEM) is available on [Wokwi](https://wokwi.com/projects/385209149437008897). It is possible to interact with the simulation using mouse or keyboard: keys `w`, `a`, `s`, `d`, `e`, `q` are bound to the corresponding buttons on the breadboard (make sure to focus simulation window by clicking on it first).
+
 ## Run
 
 After compiling and uploading sketch to Arduino, wait while LCD screen boots and menu is being initialized and drawn to the screen. Then start pressing the push-buttons and navigate through the menu. Pressing "Ok" button (attached to pin 7) will trigger edit mode of the "Tempo" preset selector, or the "Interval" variable, or change state of "Strobe" option, or invoke action associated with "Let's Rock!" menu button.
@@ -53,7 +58,5 @@ Pressing "Let's Rock!" button will launch animation loop, consisting of 5 sprite
 Enabling "Strobe" mode will result in 2nd and 4th frames of the animation being drawn in inversed mode.
 
 To exit animation loop press "Cancel" button (attached to pin 6).
-
-Simulation of this example (using U8g2 version of GEM) is available on [Wokwi](https://wokwi.com/projects/385209149437008897). It is possible to interact with the simulation using mouse or keyboard: keys `w`, `a`, `s`, `d`, `e`, `q` are bound to the corresponding buttons on the breadboard (make sure to focus simulation window by clicking on it first).
 
 ![](/Spirik/GEM/wiki/images/gem-ex-03-party-hard-run-1400.gif)
