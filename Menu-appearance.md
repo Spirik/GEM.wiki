@@ -231,7 +231,7 @@ It is possible to change fonts used to print menu page titles and menu item labe
 
 ### Adafruit GFX version
 
-Use `GEM_adafruit_gfx::setFontBig(font, width, height, baselineOffset)` and `GEM_adafruit_gfx::setFontSmall(font, width, height, baselineOffset)` methods to change fonts. Accepts pointer `font` to the font that Adafruit GFX supports. See Adafruit GFX [documentation](https://learn.adafruit.com/adafruit-gfx-graphics-library/using-fonts) for details on font format and possible conversion options. Options `width` and `height` describe size of a single character, `baselineOffset` sets offset from the top of the character to baseline (helps to better adjust vertical alignment). Call this method without arguments to revert to default font supplied with GEM.
+Use `GEM_adafruit_gfx::setFontBig(font, width, height, baselineOffset)` and `GEM_adafruit_gfx::setFontSmall(font, width, height, baselineOffset)` methods to change fonts. They accept pointer `font` to the font that Adafruit GFX supports. See Adafruit GFX [documentation](https://learn.adafruit.com/adafruit-gfx-graphics-library/using-fonts) for details on font format and possible conversion options. Options `width` and `height` describe size of a single character, `baselineOffset` sets offset from the top of the character to baseline (helps to better adjust vertical alignment). Call this method without arguments to revert to default font supplied with GEM.
 
 ```cpp
 // Include custom fonts (e.g. ones that come with Adafruit GFX library)
@@ -252,9 +252,9 @@ void setup() {
 
 ### U8g2 version
 
-Use `GEM_u8g2::setFontBig(font, width, height)` and `GEM_u8g2::setFontSmall(font, width, height)` methods to change fonts. Accepts pointer `font` to the font that U8g2 supports. See U8g2 [documentation](https://github.com/olikraus/u8g2/wiki/fntlistall) for list of available fonts. Options `width` and `height` describe size of a single character. Adjusting `height` may help to achieve better vertical alignment. Call this method without arguments to revert to default font settings.
+Use `GEM_u8g2::setFontBig(font, width, height)` and `GEM_u8g2::setFontSmall(font, width, height)` methods to change fonts. They accept pointer `font` to the font that U8g2 supports. See U8g2 [documentation](https://github.com/olikraus/u8g2/wiki/fntlistall) for list of available fonts. Options `width` and `height` describe size of a single character. Adjusting `height` may help to achieve better vertical alignment. Call this method without arguments to revert to default font settings.
 
-Additionally, support for UTF8 fonts can be enabled by calling `GEM_u8g2::enableUTF8()` and then setting UTF8 fonts that U8g2 library support. UTF8 fonts can be used in menu title, menu item labels (`GEMItem`, including buttons and menu page links), and select options (`SelectOptionInt`, `SelectOptionByte`, `SelectOptionChar` data structures). Editable strings with UTF8 characters are **not supported** (edit mode of such strings may lead to unpredictable results due to incompatibility with multi-byte UTF8 characters). By default support for UTF8 is off.
+Additionally, support for UTF8 fonts can be enabled by calling `GEM_u8g2::enableUTF8()` and then setting UTF8 fonts that U8g2 library supports. UTF8 fonts can be used in menu title, menu item labels (`GEMItem`, including buttons and menu page links), and select options (`SelectOptionInt`, `SelectOptionByte`, `SelectOptionChar` data structures). Editable strings with UTF8 characters are **not supported** (edit mode of such strings may lead to unpredictable results due to incompatibility with multi-byte UTF8 characters). By default support for UTF8 is off.
 
 ```cpp
 void setup() {
