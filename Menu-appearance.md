@@ -223,6 +223,51 @@ void setupMenu() {
 
 Passing `GEMAppearance` object to `GEMPage::setAppearance()` method as a pointer allows to change appearance of the _individual menu page_ dynamically by changing values stored in object (and making sure that `menu.drawMenu();` is called afterwards) without need for additional call to `GEMPage::setAppearance()`. In contrast, to change _general appearance_ of the menu (and not individual page) `menu.setAppearance(appearanceGeneral);` method should be called with new or updated `GEMAppearance` object supplied as an argument (and `menu.drawMenu();` should be called afterwards as well).
 
+## Changing fonts
+
+It is possible to change fonts used to print menu page titles and menu item labels and values in U8g2 and Adafruit GFX versions of GEM. There are two different sizes, fonts for which can be changed independently. "Big" font is used to print menu items if height of menu item (`menuItemHeight` property of `GEMAppearance` object) is enough to fit it, "small" font will be used instead otherwise. "Small" font is also used to print menu page title. Use `::setFontBig()` and `::setFontSmall()` methods of Adafruit GFX and U8g2 versions of GEM accordingly. See description of this methods in [Readme](https://github.com/Spirik/GEM#methods) for more details.
+
+> Note that using mono-spaced font is recommended for correct calculations internally (especially for editable menu items).
+
+### Adafruit GFX version
+
+Use `GEM_adafruit_gfx::setFontBig(font, width, height, baselineOffset)` and `GEM_adafruit_gfx::setFontSmall(font, width, height, baselineOffset)` methods to change fonts. Accepts pointer `font` to the font that Adafruit GFX supports. See Adafruit GFX [documentation](https://learn.adafruit.com/adafruit-gfx-graphics-library/using-fonts) for details on font format and possible conversion options. Options `width` and `height` describe size of a single character, `baselineOffset` sets offset from the top of the character to baseline (helps to better adjust vertical alignment). Call this method without arguments to revert to default font supplied with GEM.
+
+```cpp
+// Include custom fonts (e.g. ones that come with Adafruit GFX library)
+#include <Fonts/Org_01.h>
+#include <Fonts/Picopixel.h>
+
+...
+
+void setup() {
+  ...
+  // Set custom fonts and specify width, height and baselineOffset of characters
+  menu
+    .setFontBig(&Org_01, 5, 6, 5)
+    .setFontSmall(&Picopixel, 4, 6, 5);
+  ...
+}
+```
+
+### U8g2 version
+
+Use `GEM_u8g2::setFontBig(font, width, height)` and `GEM_u8g2::setFontSmall(font, width, height)` methods to change fonts. Accepts pointer `font` to the font that U8g2 supports. See U8g2 [documentation](https://github.com/olikraus/u8g2/wiki/fntlistall) for list of available fonts. Options `width` and `height` describe size of a single character. Adjusting `height` may help to achieve better vertical alignment. Call this method without arguments to revert to default font settings.
+
+Additionally, support for UTF8 fonts can be enabled by calling `GEM_u8g2::enableUTF8()` and then setting UTF8 fonts that U8g2 library support. UTF8 fonts can be used in menu title, menu item labels (`GEMItem`, including buttons and menu page links), and select options (`SelectOptionInt`, `SelectOptionByte`, `SelectOptionChar` data structures). Editable strings with UTF8 characters are **not supported** (edit mode of such strings may lead to unpredictable results due to incompatibility with multi-byte UTF8 characters). By default support for UTF8 is off.
+
+```cpp
+void setup() {
+  ...
+  // Set custom fonts (that come with U8g2 library) and specify width and height of characters
+  menu
+    .enableUTF8() // Enable UTF8 to support Chinese
+    .setFontBig(u8g2_font_unifont_t_chinese2, 8, 10)
+    .setFontSmall(u8g2_font_micro_tr, 4, 6);
+  ...
+}
+```
+
 ## Changing text magnification (Adafruit GFX version only)
 
 In Adafruit GFX version of GEM it is possible to change text 'magnification' size (as it is called in Adafruit GFX [documentation](http://adafruit.github.io/Adafruit-GFX-Library/html/class_adafruit___g_f_x.html#a39eb4a8a2c9fa4ab7d58ceffd19535d5)), i.e. scale factor of the text printed on screen (and sprites of the various menu icons, although they can be scaled up to 2 times maximum):
