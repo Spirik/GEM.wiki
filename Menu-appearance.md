@@ -229,7 +229,7 @@ Passing `GEMAppearance` object to `GEMPage::setAppearance()` method as a pointer
 
 It is possible to change fonts used to print menu page titles and menu item labels and values in U8g2 and Adafruit GFX versions of GEM. There are two different sizes, fonts for which can be changed independently. "Big" font is used to print menu items if height of menu item (`menuItemHeight` property of `GEMAppearance` object) is enough to fit it, "small" font will be used instead otherwise. "Small" font is also used to print menu page title. Use `::setFontBig()` and `::setFontSmall()` methods of Adafruit GFX and U8g2 versions of GEM accordingly. See description of this methods in [Readme](https://github.com/Spirik/GEM#methods) for more details.
 
-> Note that using mono-spaced font is recommended for correct calculations internally (especially for editable menu items).
+> **Note:** using mono-spaced font is recommended for correct calculations internally (especially for editable menu items).
 
 ### Adafruit GFX version
 
@@ -301,7 +301,7 @@ Both methods accept color in a 16-bit RGB representation. Adafruit GFX aliases, 
 
 Color change will take effect next time menu is drawn. Default values: foreground color 0xFFFF (white), background color 0x0000 (black).
 
-> Note that it is possible that some displays may have "inverted" color representation (when R, G, B components come in different order, e.g. B, G, R). If that is the case, try initializing display with different "tab" argument passed to `tft.initR()` function, e.g. `tft.initR(INITR_BLACKTAB)`, or `tft.initR(INITR_GREENTAB)`, etc. Or just reformat your 16-bit number accordingly.
+> **Note:** it is possible that some displays may have "inverted" color representation (when R, G, B components come in different order, e.g. B, G, R). If that is the case, try initializing display with different "tab" argument passed to `tft.initR()` function, e.g. `tft.initR(INITR_BLACKTAB)`, or `tft.initR(INITR_GREENTAB)`, etc. Or just reformat your 16-bit number accordingly.
 
 ### Examples
 
