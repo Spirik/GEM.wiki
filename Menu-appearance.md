@@ -225,13 +225,13 @@ Passing `GEMAppearance` object to `GEMPage::setAppearance()` method as a pointer
 
 ## Changing fonts
 
+![](/Spirik/GEM/wiki/images/wiki_GEM_custom-fonts_combined_edited_1400.jpg)
+
 It is possible to change fonts used to print menu page titles and menu item labels and values in U8g2 and Adafruit GFX versions of GEM. There are two different sizes, fonts for which can be changed independently. "Big" font is used to print menu items if height of menu item (`menuItemHeight` property of `GEMAppearance` object) is enough to fit it, "small" font will be used instead otherwise. "Small" font is also used to print menu page title. Use `::setFontBig()` and `::setFontSmall()` methods of Adafruit GFX and U8g2 versions of GEM accordingly. See description of this methods in [Readme](https://github.com/Spirik/GEM#methods) for more details.
 
 > Note that using mono-spaced font is recommended for correct calculations internally (especially for editable menu items).
 
 ### Adafruit GFX version
-
-![](/Spirik/GEM/wiki/images/wiki_GEM_custom-fonts_agfx-v1_edited_1400.jpg)
 
 Use `GEM_adafruit_gfx::setFontBig(font, width, height, baselineOffset)` and `GEM_adafruit_gfx::setFontSmall(font, width, height, baselineOffset)` methods to change fonts. They accept pointer `font` to the font that Adafruit GFX supports. See Adafruit GFX [documentation](https://learn.adafruit.com/adafruit-gfx-graphics-library/using-fonts) for details on font format and possible conversion options. Options `width` and `height` describe size of a single character, `baselineOffset` sets offset from the top of the character to baseline (helps to better adjust vertical alignment). Call this method without arguments to revert to default font supplied with GEM.
 
@@ -253,8 +253,6 @@ void setup() {
 ```
 
 ### U8g2 version
-
-![](/Spirik/GEM/wiki/images/wiki_GEM_custom-fonts_u8g2_edited_1400.jpg)
 
 Use `GEM_u8g2::setFontBig(font, width, height)` and `GEM_u8g2::setFontSmall(font, width, height)` methods to change fonts. They accept pointer `font` to the font that U8g2 supports. See U8g2 [documentation](https://github.com/olikraus/u8g2/wiki/fntlistall) for list of available fonts. Options `width` and `height` describe size of a single character. Adjusting `height` may help to achieve better vertical alignment. Call this method without arguments to revert to default font settings.
 
