@@ -1181,5 +1181,5 @@ Collection of additional examples and tricks:
 * **[Example-01_Basic_Feather.ino](https://gist.github.com/Spirik/5e3ce403a49f42c1c066989b0342b657)**  
   Modification of the [Basic](https://github.com/Spirik/GEM/wiki/Example-01%3A-Basic) example to work with [Adafruit Feather M0](https://learn.adafruit.com/adafruit-feather-m0-basic-proto) board equipped with [128x64 OLED FeatherWing](https://learn.adafruit.com/adafruit-128x64-oled-featherwing). Three of the available buttons are mapped to `GEM_KEY_OK` (BUTTON_A), `GEM_KEY_CANCEL` (BUTTON_B) and `GEM_KEY_DOWN` (BUTTON_C). Should be enough for basic navigation (although without an ability to properly edit variables).
 
-  * **[test_62_gem-drawMenuCallback_u8g2_sh1106_encoder.ino](https://gist.github.com/Spirik/4e5c51dad9c801b2b5cc7682cb154f60)**  
-  Add user-defined callback to draw battery icon in top right corner of the screen after menu is drawn.
+* **[test_62_gem-drawMenuCallback_u8g2_sh1106_encoder.ino](https://gist.github.com/Spirik/4e5c51dad9c801b2b5cc7682cb154f60)**  
+Add user-defined callback to draw battery icon in top right corner of the screen after menu is drawn.
