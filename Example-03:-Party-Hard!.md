@@ -1,6 +1,6 @@
 ![](/Spirik/GEM/wiki/images/ex_GEM_03_party-hard_hero_edited_1400.jpg)
 
-Additional documentation for an [example](https://github.com/Spirik/GEM/blob/master/examples) supplied with the GEM library that demonstrates creation of option select with callback (for preset selection), editable menu items with validation callbacks, setting readonly mode, creation of [context](https://github.com/Spirik/GEM#appcontext) with `context.allowExit` set to `false` in order to use push-buttons to control scene within context's loop.
+Additional documentation for an [example](https://github.com/Spirik/GEM/blob/master/examples) supplied with the GEM library that demonstrates creation of option select with callback (for preset selection), editable menu items with validation callbacks, setting readonly mode, creation of [context](https://github.com/Spirik/GEM#gemcontext) with `context.allowExit` set to `false` in order to use push-buttons to control scene within context's loop.
 
 * [About](#about)
 * [Highlights](#highlights)

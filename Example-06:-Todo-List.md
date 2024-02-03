@@ -15,7 +15,7 @@ This example demonstrates creation of GEM-based Todo list. Using controls, provi
 
 [KeyDetector](https://github.com/Spirik/KeyDetector) library (version 1.2.0 or later) is used to detect rotary encoder operation.
 
-> Note that for Adafruit GFX version of this example it may be required to [disable](https://github.com/Spirik/GEM#configuration) some extra features in config.h (e.g. support for editable [floating-point variables](https://github.com/Spirik/GEM#floating-point-variables)) in order to fit in Arduino UNO R3 board.
+> Note that for Adafruit GFX version of this example it may be required to [disable](https://github.com/Spirik/GEM#configuration) some extra features in config.h (e.g. support for editable [floating-point variables](https://github.com/Spirik/GEM#floating-point-variables)) in order to fit in Arduino UNO R3 board or even use board with more available memory.
 
 ## Highlights
 

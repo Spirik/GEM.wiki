@@ -35,11 +35,14 @@ The following is a small reference on how to do common tasks when creating a men
 * [Create button (advanced, with custom context)](#create-button-advanced-with-custom-context)
 * [Create submenu](#create-submenu)
 * [Chain operations](#chain-operations)
+* [Add `drawMenu()` callback](#add-drawmenu-callback)
 * [Detect key presses with `KeyDetector`](#detect-key-presses-with-keydetector)
 * [Detect key presses with `U8g2`](#detect-key-presses-with-u8g2)
 * [Control menu from your sketch](#control-menu-from-your-sketch)
 * [Control menu with rotary encoder](#control-menu-with-rotary-encoder)
 * [Disable floating-point support](#disable-floating-point-support)
+* [Inherit classes](#inherit-classes)
+* [Override methods in Advanced Mode](#override-methods-in-advanced-mode)
 * [Additional examples](#additional-examples)
 
 ## Create menu object (AltSerialGraphicLCD version)
@@ -796,7 +799,7 @@ void pressButton(GEMCallbackData callbackData) {
 
 ## Create button (advanced, with custom context)
 
-To create menu button that will create new context (which can have its own enter (setup) and exit callbacks as well as loop function), you should first forward-declare initial function before supplying it to menu item `GEMItem` constructor:
+To create menu button that will create new [context](https://github.com/Spirik/GEM#gemcontext) (which can have its own enter (setup) and exit callbacks as well as loop function), you should first forward-declare initial function before supplying it to menu item `GEMItem` constructor:
 
 ```cpp
 void buttonAction();
@@ -896,6 +899,60 @@ menu
   .drawMenu()
   .clearContext();
 ```
+
+## Add `drawMenu()` callback
+
+It is possible to specify function that will be called at the end of each `drawMenu()` call of `GEM`, `GEM_u8g2` or `GEM_adafruit_gfx` (including explicit calls in your sketch and implicit calls in GEM source code). This callback can be used to draw something on top of the menu, for example battery status icon in title row of the menu page (or any other graphics or text for that matter).
+
+First, define sprites that you would like to draw. Use draw routines and sprite format of your selected graphics library (AltSerialGraphicLCD, U8g2 or Adafruit GFX). U8g2 used in the example below.
+
+```cpp
+// Battery icons (in XBM format for U8g2)
+#define batteryWidth  10
+#define batteryHeight 6
+static const unsigned char battery0Bits [] U8X8_PROGMEM = {
+  0xFF, 0x01, 0x01, 0x01, 0x01, 0x03, 0x01, 0x03, 0x01, 0x01, 0xFF, 0x01
+};
+static const unsigned char battery1Bits [] U8X8_PROGMEM = {
+  0xFF, 0x01, 0x01, 0x01, 0x05, 0x03, 0x05, 0x03, 0x01, 0x01, 0xFF, 0x01
+};
+static const unsigned char battery2Bits [] U8X8_PROGMEM = {
+  0xFF, 0x01, 0x01, 0x01, 0x15, 0x03, 0x15, 0x03, 0x01, 0x01, 0xFF, 0x01
+};
+static const unsigned char battery3Bits [] U8X8_PROGMEM = {
+  0xFF, 0x01, 0x01, 0x01, 0x55, 0x03, 0x55, 0x03, 0x01, 0x01, 0xFF, 0x01
+};
+
+// Array of battery icons
+const unsigned char* batteryIcon[4] = {
+	battery0Bits,
+	battery1Bits,
+	battery2Bits,
+	battery3Bits
+};
+
+// Currently displayed icon (should be determined dynamically based on real battery status)
+byte batteryLevel = 3;
+```
+
+Later in the sketch during menu setup set callback by calling `setDrawMenuCallback()` method of your menu object:
+
+```cpp
+menu.setDrawMenuCallback(drawStatus);
+```
+
+And define its function:
+
+```cpp
+void drawStatus() {
+  // Draw battery icon in top right corner of the screen
+  u8g2.drawXBMP((u8g2.getDisplayWidth() - batteryWidth) - 1, 0, batteryWidth, batteryHeight, batteryIcon[batteryLevel]);
+}
+```
+
+This example can be enhanced by calling `drawStatus()` not only as a callback of `drawMenu()` method, but also by timer (so that battery icon updated more frequently) if necessary.
+
+Note that for different versions of GEM this callback may be called different number of times: e.g. U8g2 version of GEM calls `drawMenu()` method more often than other versions do, especially when buffer modes `_1` or `_2` of U8g2 is enabled. Alternatively, Adafruit GFX and AltSerialGraphicLCD versions of GEM make use of partial updates of the screen, hence call to `drawMenu()` is less common. Keep that in mind when specifying callback function, and consider using U8g2 version of GEM with full buffer `_F` mode.
 
 ## Detect key presses with `KeyDetector`
 
@@ -1039,7 +1096,69 @@ to
 // #include "config/support-float-edit.h"
 ```
 
+Alternatively it is possible to disable floating-point support by defining `GEM_DISABLE_FLOAT_EDIT` flag. See [Floating-point variables](https://github.com/Spirik/GEM#floating-point-variables) section of Readme for more details.
+
 Note that [option selects](#create-float-option-select) support `float` and `double` variables regardless of this setting.
+
+## Inherit classes
+
+It is possible to make derived classes by inheriting classes supplied with GEM. That way it is possible to extend functionality of GEM by adding your own custom methods for accessing (getting and setting) otherwise protected fields without the need to modify source code.
+
+```cpp
+class GEMPageProxy : public GEMPage {
+  public:
+    using GEMPage::GEMPage;
+
+    // Set currently selected (focused) menu item of the page by index (zero-based)
+    void setCurrentItemNum(byte index) {
+      currentItemNum = index;
+    }
+    
+    // Get items count excluding hidden ones
+    byte getItemsCount() {
+      return itemsCount;
+    }
+    
+    // Get items count incuding hidden ones
+    byte getItemsCountTotal() {
+      return itemsCountTotal;
+    }
+};
+
+GEMPageProxy menuPageMain("Main Menu");
+
+...
+
+void foo() {
+  // Get count of menu items on current page
+  byte count = ((GEMPageProxy*)menu.getCurrentMenuPage())->getItemsCount();
+  Serial.print("Items on current page: ");
+  Serial.println(count);
+  
+  // Navigate to menu item with index 1
+  ((GEMPageProxy*)menu.getCurrentMenuPage())->setCurrentItemNum(1);
+}
+
+```
+
+Note that Advanced Mode is not required for simple inheritance described above.
+
+## Override methods in Advanced Mode
+
+First, make sure that [Advanced Mode](https://github.com/Spirik/GEM#advanced-mode) is enabled (by edition of [config.h](https://github.com/Spirik/GEM/blob/master/src/config.h) or by defining `GEM_ENABLE_ADVANCED_MODE` flag). Then it will be possible to override some of library methods, potentially further expanding (or altering in other ways) GEM functionality without the need to modify source code.
+
+```cpp
+class GEMProxy : public GEM_u8g2 {
+  public:
+    using GEM_u8g2::GEM_u8g2;
+
+    GEM_u8g2& drawMenu() override {
+      // Override drawMenu() code here
+    }
+};
+
+GEMProxy menu(u8g2, GEM_POINTER_ROW, GEM_ITEMS_COUNT_AUTO);
+```
 
 ## Additional examples
 
