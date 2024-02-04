@@ -202,6 +202,20 @@ menu.setMenuPageCurrent(menuPageMain);
 menu.drawMenu();
 ```
 
+Note that some displays used in combination with Adafruit GFX (`Adafruit_SSD1306`, `Adafruit_SH110X`, etc.) will require to explicitly call `display()` method of Adafruit GFX library at the end of the `loop()` (and after each explicit call to `menu.drawMenu()`) to draw image buffer on screen:
+
+```cpp
+// Menu draw
+menu.drawMenu();
+tft.display();
+```
+
+Alternatively it is possible to specify [callback](#add-drawmenu-callback) that will be called at the end of each `drawMenu()` method (since GEM ver. 1.5.2):
+
+```cpp
+menu.setDrawMenuCallback(tft.display);
+```
+
 > _Related examples_: [[Example 01: Basic|Example-01:-Basic]], [[Example 02: Blink|Example-02:-Blink]], [[Example 03: Party Hard!|Example-03:-Party-Hard!]]
 
 ## Enable Cyrillic
