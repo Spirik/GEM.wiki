@@ -213,7 +213,11 @@ tft.display();
 Alternatively it is possible to specify [callback](#add-drawmenu-callback) that will be called at the end of each `drawMenu()` method (since GEM ver. 1.5.2):
 
 ```cpp
-menu.setDrawMenuCallback(tft.display);
+void drawMenuCallback() {
+  display.display();
+}
+...
+menu.setDrawMenuCallback(drawMenuCallback);
 ```
 
 > _Related examples_: [[Example 01: Basic|Example-01:-Basic]], [[Example 02: Blink|Example-02:-Blink]], [[Example 03: Party Hard!|Example-03:-Party-Hard!]]
