@@ -48,7 +48,7 @@ Additional version of this example is available for Adafruit GFX version of GEM 
 
 ## Simulator
 
-Simulation of this example (using U8g2 version of GEM) is available on [Wokwi](https://wokwi.com/projects/385209865537892353). It is possible to interact with the simulation using mouse or keyboard: keys `w`, `a`, `s`, `d`, `e`, `q` are bound to the corresponding buttons on the breadboard (make sure to focus simulation window by clicking on it first).
+Simulation of this example (using U8g2 version of GEM) is available on [Wokwi](https://wokwi.com/projects/385209865537892353). It is possible to interact with the simulation using mouse or keyboard: keys <kbd>w</kbd>, <kbd>a</kbd>, <kbd>s</kbd>, <kbd>d</kbd>, <kbd>e</kbd>, <kbd>q</kbd> are bound to the corresponding buttons on the breadboard (make sure to focus simulation window by clicking on it first).
 
 ## Run
 
