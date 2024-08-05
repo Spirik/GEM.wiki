@@ -292,7 +292,6 @@ In Adafruit GFX version of GEM (since GEM ver. 1.5.4) it is possible to change s
 menu.setTextSize(2);
 menu.setSpriteSize(1);
 // or
-menu.setTextSize(1);
 menu.setSpriteSize(2);
 ```
 
