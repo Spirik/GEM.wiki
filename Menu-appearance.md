@@ -284,6 +284,20 @@ Default scale factor (magnification size) is 1. Should be called before `init()`
 
 > **Note:** supplied scale factor (magnification size) has no effect on values supplied to `GEM_adafruit_gfx` constructor, so choose them carefully to be the most suitable for desired text size.
 
+## Changing sprite magnification (Adafruit GFX version only)
+
+In Adafruit GFX version of GEM (since GEM ver. 1.5.4) it is possible to change sprite 'magnification' size (i.e. scale factor of the sprites drawn on the screen) independently of text 'magnification' (see previous section). Sprites can be scaled up to 2 times maximum:
+
+```cpp
+menu.setTextSize(2);
+menu.setSpriteSize(1);
+// or
+menu.setTextSize(1);
+menu.setSpriteSize(2);
+```
+
+Default scale factor (magnification size) equals to the one set with `setTextSize()` method. Should be called after `setTextSize()` but before `init()`.
+
 ## Changing color (Adafruit GFX version only)
 
 In Adafruit GFX version of GEM it is possible to change text (foreground) and background colors of the color-capable display:
