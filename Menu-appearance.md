@@ -295,6 +295,8 @@ menu.setSpriteSize(1);
 menu.setSpriteSize(2);
 ```
 
+This allows to use magnified sprites alongside larger fonts, without the need to scale fonts.
+
 Default scale factor (magnification size) equals to the one set with `setTextSize()` method. Should be called after `setTextSize()` but before `init()`.
 
 ## Changing color (Adafruit GFX version only)
