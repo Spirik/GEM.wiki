@@ -220,6 +220,14 @@ void drawMenuCallback() {
 menu.setDrawMenuCallback(drawMenuCallback);
 ```
 
+Important to note, when using Adafruit GFX version of GEM with an OLED display it may be required to set foreground and background colors explicitly (even for monochrome displays) to the values suitable for your display, before calling `menu.init()`.
+
+```cpp
+// Explicitly set correct colors for monochrome OLED screen
+menu.setForegroundColor(SH110X_WHITE);
+menu.setBackgroundColor(SH110X_BLACK);
+```
+
 > _Related examples_: [[Example 01: Basic|Example-01:-Basic]], [[Example 02: Blink|Example-02:-Blink]], [[Example 03: Party Hard!|Example-03:-Party-Hard!]]
 
 ## Enable Cyrillic
