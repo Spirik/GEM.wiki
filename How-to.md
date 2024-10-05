@@ -23,6 +23,10 @@ The following is a small reference on how to do common tasks when creating a men
 * [Create `float` option select](#create-float-option-select)
 * [Create `double` option select](#create-double-option-select)
 * [Create `char[n]` option select](#create-charn-option-select)
+* [Create `byte` value spinner](#create-byte-value-spinner)
+* [Create `int` value spinner](#create-int-value-spinner)
+* [Create `float` value spinner](#create-float-value-spinner)
+* [Create `double` value spinner](#create-double-value-spinner)
 * [Add menu item callback (basic)](#add-menu-item-callback-basic)
 * [Add menu item callback (with callback arguments)](#add-menu-item-callback-with-callback-arguments)
 * [Make menu item readonly](#make-menu-item-readonly)
@@ -41,6 +45,7 @@ The following is a small reference on how to do common tasks when creating a men
 * [Control menu from your sketch](#control-menu-from-your-sketch)
 * [Control menu with rotary encoder](#control-menu-with-rotary-encoder)
 * [Disable floating-point support](#disable-floating-point-support)
+* [Disable spinner support](#disable-spinner-support)
 * [Inherit classes](#inherit-classes)
 * [Override methods in Advanced Mode](#override-methods-in-advanced-mode)
 * [Additional examples](#additional-examples)
@@ -582,6 +587,170 @@ Add menu item to existing menu page (generally in `setup()` function of the sket
 ```cpp
 menuPageMain.addMenuItem(menuItemName);
 ```
+
+## Create `byte` value spinner
+
+Define `byte` variable:
+
+```cpp
+byte byteNumber = 50;
+```
+
+Define settings (boundaries) of the spinner:
+
+```cpp
+GEMSpinnerBoundariesByte mySpinnerBoundaries = { .step = 10, .min = 0, .max = 150 };
+// or
+GEMSpinnerBoundariesByte mySpinnerBoundaries = { 10, 0, 150 };
+```
+
+Supply settings to `GEMSpinner` constructor:
+
+```cpp
+GEMSpinner myByteSpinner(mySpinnerBoundaries);
+```
+
+Create menu item linked to `byteNumber` variable and to `myByteSpinner`, and labeled "Number":
+
+```cpp
+GEMItem menuItemByteNumber("Number:", byteNumber, myByteSpinner);
+```
+
+Add menu item to existing menu page (generally in `setup()` function of the sketch, before `menu.drawMenu()` is called):
+
+```cpp
+menuPageMain.addMenuItem(menuItemByteNumber);
+```
+
+> _Related examples_: [test_73_gem-u8g2_sh1106_encoder_spinner-example.ino](https://gist.github.com/Spirik/7d028fe10894da584262cb91729f7072) (GEM - Spinners! on [Wokwi](https://wokwi.com/projects/410889496248755201))
+
+## Create `int` value spinner
+
+Define `int` variable:
+
+```cpp
+int intNumber = 0;
+```
+
+Define settings (boundaries) of the spinner:
+
+```cpp
+GEMSpinnerBoundariesInt mySpinnerBoundaries = { .step = 10, .min = -150, .max = 150 };
+// or
+GEMSpinnerBoundariesInt mySpinnerBoundaries = { 10, -150, 150 };
+```
+
+Supply settings to `GEMSpinner` constructor:
+
+```cpp
+GEMSpinner myIntSpinner(mySpinnerBoundaries);
+```
+
+Create menu item linked to `intNumber` variable and to `myIntSpinner`, and labeled "Number":
+
+```cpp
+GEMItem menuItemIntNumber("Number:", intNumber, myIntSpinner);
+```
+
+Add menu item to existing menu page (generally in `setup()` function of the sketch, before `menu.drawMenu()` is called):
+
+```cpp
+menuPageMain.addMenuItem(menuItemIntNumber);
+```
+
+> _Related examples_: [test_73_gem-u8g2_sh1106_encoder_spinner-example.ino](https://gist.github.com/Spirik/7d028fe10894da584262cb91729f7072) (GEM - Spinners! on [Wokwi](https://wokwi.com/projects/410889496248755201))
+
+## Create `float` value spinner
+
+Define `float` variable:
+
+```cpp
+float floatNumber = 0;
+```
+
+Define settings (boundaries) of the spinner:
+
+```cpp
+GEMSpinnerBoundariesFloat mySpinnerBoundaries = { .step = 0.5, .min = -10, .max = 10 };
+// or
+GEMSpinnerBoundariesFloat mySpinnerBoundaries = { 0.5, -10, 10 };
+```
+
+Supply settings to `GEMSpinner` constructor:
+
+```cpp
+GEMSpinner myFloatSpinner(mySpinnerBoundaries);
+```
+
+Create menu item linked to `floatNumber` variable and to `myFloatSpinner`, and labeled "Number":
+
+```cpp
+GEMItem menuItemFloatNumber("Number:", floatNumber, myFloatSpinner);
+```
+
+Add menu item to existing menu page (generally in `setup()` function of the sketch, before `menu.drawMenu()` is called):
+
+```cpp
+menuPageMain.addMenuItem(menuItemFloatNumber);
+```
+
+By default, `float` variable is displayed with 6 digits after decimal point (and rounded accordingly if necessary), i.e. `1.500000`. To change that, call `GEMItem::setPrecision()` method:
+
+```cpp
+menuItemFloatNumber.setPrecision(1);
+```
+
+That will result in `1.5` being displayed as a value of the menu item (and that value will be saved to a linked variable).
+
+> See [Floating-point variables](https://github.com/Spirik/GEM#floating-point-variables) section of Readme for more details on `float` and `double` variables support.
+
+> _Related examples_: [test_73_gem-u8g2_sh1106_encoder_spinner-example.ino](https://gist.github.com/Spirik/7d028fe10894da584262cb91729f7072) (GEM - Spinners! on [Wokwi](https://wokwi.com/projects/410889496248755201))
+
+## Create `double` value spinner
+
+Define `double` variable:
+
+```cpp
+double doubleNumber = 0;
+```
+
+Define settings (boundaries) of the spinner:
+
+```cpp
+GEMSpinnerBoundariesDouble mySpinnerBoundaries = { .step = 0.05, .min = -2, .max = 2 };
+// or
+GEMSpinnerBoundariesDouble mySpinnerBoundaries = { 0.05, -2, 2 };
+```
+
+Supply settings to `GEMSpinner` constructor:
+
+```cpp
+GEMSpinner myDoubleSpinner(mySpinnerBoundaries);
+```
+
+Create menu item linked to `doubleNumber` variable and to `myDoubleSpinner`, and labeled "Number":
+
+```cpp
+GEMItem menuItemDoubleNumber("Number:", doubleNumber, myDoubleSpinner);
+```
+
+Add menu item to existing menu page (generally in `setup()` function of the sketch, before `menu.drawMenu()` is called):
+
+```cpp
+menuPageMain.addMenuItem(menuItemDoubleNumber);
+```
+
+By default, `double` variable is displayed with 6 digits after decimal point (and rounded accordingly if necessary), i.e. `-1.050000`. To change that, call `GEMItem::setPrecision()` method:
+
+```cpp
+menuItemDoubleNumber.setPrecision(2);
+```
+
+That will result in `-1.05` being displayed as a value of the menu item (and that value will be saved to a linked variable).
+
+> See [Floating-point variables](https://github.com/Spirik/GEM#floating-point-variables) section of Readme for more details on `float` and `double` variables support.
+
+> _Related examples_: [test_73_gem-u8g2_sh1106_encoder_spinner-example.ino](https://gist.github.com/Spirik/7d028fe10894da584262cb91729f7072) (GEM - Spinners! on [Wokwi](https://wokwi.com/projects/410889496248755201))
 
 ## Add menu item callback (basic)
 
@@ -1128,6 +1297,22 @@ Alternatively it is possible to disable floating-point support by defining `GEM_
 
 Note that [option selects](#create-float-option-select) support `float` and `double` variables regardless of this setting.
 
+## Disable spinner support
+
+It is possible to exclude support for spinner menu items to save some space on your chip. For that, locate file [config.h](https://github.com/Spirik/GEM/blob/master/src/config.h) that comes with the library, open it and comment out corresponding inclusion, i.e. change this line:
+
+```cpp
+#include "config/support-spinner.h"
+```
+
+to
+
+```cpp
+// #include "config/support-spinner.h"
+```
+
+Alternatively it is possible to disable spinner support by defining `GEM_DISABLE_SPINNER` flag. See [GEMSpinner](https://github.com/Spirik/GEM#gemspinner) section of Readme for more details.
+
 ## Inherit classes
 
 It is possible to make derived classes by inheriting classes supplied with GEM. That way it is possible to extend functionality of GEM by adding your own custom methods for accessing (getting and setting) otherwise protected fields without the need to modify source code.
@@ -1209,3 +1394,6 @@ Collection of additional examples and tricks:
 
 * **[test_62_gem-drawMenuCallback_u8g2_sh1106_encoder.ino](https://gist.github.com/Spirik/4e5c51dad9c801b2b5cc7682cb154f60)**  
 Add user-defined callback to draw battery icon in top right corner of the screen after menu is drawn. Version available on [Wokwi](https://wokwi.com/projects/388726827759695873).
+
+* **[test_73_gem-u8g2_sh1106_encoder_spinner-example.ino](https://gist.github.com/Spirik/7d028fe10894da584262cb91729f7072)**  
+Example of using GEMSpinner menu items (with callback). Using rotary encoder as an input source. "GEM - Spinners!" version of this example available on [Wokwi](https://wokwi.com/projects/410889496248755201).
