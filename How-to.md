@@ -841,6 +841,8 @@ void loadPreset(GEMCallbackData callbackData) {
 }
 ```
 
+> _Related examples_: [test_73_gem-u8g2_sh1106_encoder_spinner-example.ino](https://gist.github.com/Spirik/7d028fe10894da584262cb91729f7072) (GEM - Spinners! on [Wokwi](https://wokwi.com/projects/410889496248755201))
+
 ## Make menu item readonly
 
 Readonly menu items are marked with symbol `^` and won't allow user to interact with the associated variable (as well as activate readonly menu links or buttons). Of course, it still can be changed programmatically.
