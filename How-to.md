@@ -954,7 +954,7 @@ while (menuItemTmp != nullptr) {
 }
 ```
 
-Methods such as `GEMPage::getCurrentMenuItemIndex()` and `GEMPage::setCurrentMenuItemIndex()` allow to get index of currently selected menu item on a menu page and to move focus to the desired menu item accordingly. It is possible to perform traversing operations in a user-defined callbacks (e.g. upon saving variable or clocking a button). It may be required to call `menu.drawMenu()` to see changes on the screen in some cases.
+Methods such as `GEMPage::getCurrentMenuItemIndex()` and `GEMPage::setCurrentMenuItemIndex()` allow to get index of currently selected menu item on a menu page and to move focus to the desired menu item accordingly. It is possible to perform traversing operations in a user-defined callbacks (e.g. upon saving variable or clicking a button). It may be required to call `menu.drawMenu()` to see changes on the screen in some cases.
 
 ```cpp
 void selectNextMenuItem(bool pressOK = false) {
