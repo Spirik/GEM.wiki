@@ -794,7 +794,9 @@ void loadPreset() {
 }
 ```
 
-> _Related examples_: [[Example 02: Blink|Example-02:-Blink]], [[Example 03: Party Hard!|Example-03:-Party-Hard!]], [[Example 05: Encoder|Example-05:-Encoder]], [[Example 06: Todo List|Example-06:-Todo-List]]
+It is possible to programmatically navigate through menu items in callback function by calling traversing methods such as `GEMPage::setCurrentMenuItemIndex()` and simulating key presses with `menu.registerKeyPress()` (e.g. to automatically move cursor to the next menu item after editing the current one). However, keep in mind that it can be tricky in some cases (especially in terms of correctly redrawing menu with `menu.drawMenu()`) due to inner workings of GEM and differences between graphics libraries and even different displays (e.g. equipped with buffer or not). For instance, it may be necessary to explicitly call `menu.drawMenu()` after changing current menu item index with `GEMPage::setCurrentMenuItemIndex()` for Adafruit GFX version but before calling `menu.registerKeyPress(GEM_KEY_OK)`.
+
+> _Related examples_: [[Example 02: Blink|Example-02:-Blink]], [[Example 03: Party Hard!|Example-03:-Party-Hard!]], [[Example 05: Encoder|Example-05:-Encoder]], [[Example 06: Todo List|Example-06:-Todo-List]], [test_79_gem-u8g2_sh1106_callback-wizard.ino](https://gist.github.com/Spirik/aa840bf011852db25266c5519e694687) (GEM - Callback Wizard on [Wokwi](https://wokwi.com/projects/419142050690399233)), [test_80_gem-agfx_sh1106_callback-wizard.ino](https://gist.github.com/Spirik/05081aa4de7f0a47c9f511f13c50829c)
 
 ## Add menu item callback (with callback arguments)
 
@@ -1277,7 +1279,7 @@ Check out an [example](https://github.com/Spirik/GEM/issues/57) of controlling m
 
 ## Control menu with rotary encoder
 
-Refer to Example 05: Encoder for possible implementation. Using `menu.invertKeysDuringEdit()` method to invert order in which characters loop when editing `char[17]` or number variables may be beneficial to user experience, e.g. rotating knob clock-wise is generally associated with `GEM_KEY_DOWN` action during navigation through menu items, but in edit mode it seems more natural to increment a digit rather than to decrement it when performing the same clock-wise rotation.
+Refer to Example 05: Encoder for possible implementation. Using `menu.invertKeysDuringEdit()` method to invert order in which characters loop when editing `char[17]` or number variables (or incremental spinners) may be beneficial to user experience, e.g. rotating knob clock-wise is generally associated with `GEM_KEY_DOWN` action during navigation through menu items, but in edit mode it seems more natural to increment a digit rather than to decrement it when performing the same clock-wise rotation.
 
 > _Related examples_: [[Example 05: Encoder|Example-05:-Encoder]], [[Example 06: Todo List|Example-06:-Todo-List]]
 
@@ -1399,3 +1401,9 @@ Add user-defined callback to draw battery icon in top right corner of the screen
 
 * **[test_73_gem-u8g2_sh1106_encoder_spinner-example.ino](https://gist.github.com/Spirik/7d028fe10894da584262cb91729f7072)**  
 Example of using GEMSpinner menu items (with callback). Using rotary encoder as an input source. "GEM - Spinners!" version of this example available on [Wokwi](https://wokwi.com/projects/410889496248755201).
+
+* **[test_79_gem-u8g2_sh1106_callback-wizard.ino](https://gist.github.com/Spirik/aa840bf011852db25266c5519e694687)**  
+Traversing through menu items in user-defined callback to create wizard-like experience (when focus jumps to the next menu item when previous is saved). Using rotary encoder as an input source. "GEM - Callback Wizard" version of this example (using U8g2 version of GEM) available on [Wokwi](https://wokwi.com/projects/419142050690399233).
+
+* **[test_80_gem-agfx_sh1106_callback-wizard.ino](https://gist.github.com/Spirik/05081aa4de7f0a47c9f511f13c50829c)**  
+Adafruit GFX version of the privious example.
