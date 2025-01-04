@@ -954,7 +954,26 @@ while (menuItemTmp != nullptr) {
 }
 ```
 
-> _Related examples_: [[Example 06: Todo List|Example-06:-Todo-List]]
+Methods such as `GEMPage::getCurrentMenuItemIndex()` and `GEMPage::setCurrentMenuItemIndex()` allow to get index of currently selected menu item on a menu page and to move focus to the desired menu item accordingly. It is possible to perform traversing operations in a user-defined callbacks (e.g. upon saving variable or clocking a button). It may be required to call `menu.drawMenu()` to see changes on the screen in some cases.
+
+```cpp
+void selectNextMenuItem(bool pressOK = false) {
+  // Get current menu item index
+  GEMPage* currentMenuPage = menu.getCurrentMenuPage();
+  byte menuItemIndex = currentMenuPage->getCurrentMenuItemIndex();
+  // Set pointer to the next menu item
+  currentMenuPage->setCurrentMenuItemIndex(menuItemIndex + 1);
+  // menu.drawMenu(); // Uncomment for Adafruit GFX version for correct redraw (no display.display() call needed here even for buffer-equipped displays)
+  if (pressOK) {
+    // Simulate GEM_KEY_OK press on the next menu item
+    menu.registerKeyPress(GEM_KEY_OK);
+  }
+}
+```
+
+See section [Add menu item callback (basic)](#add-menu-item-callback-basic) for additional information.
+
+> _Related examples_: [[Example 06: Todo List|Example-06:-Todo-List]], [test_79_gem-u8g2_sh1106_callback-wizard.ino](https://gist.github.com/Spirik/aa840bf011852db25266c5519e694687) (GEM - Callback Wizard on [Wokwi](https://wokwi.com/projects/419142050690399233)), [test_80_gem-agfx_sh1106_callback-wizard.ino](https://gist.github.com/Spirik/05081aa4de7f0a47c9f511f13c50829c)
 
 ## Create button (basic)
 
@@ -1359,6 +1378,8 @@ void foo() {
 ```
 
 Note that Advanced Mode is not required for simple inheritance described above.
+
+(Since GEM ver. 1.6.1 method `GEMPage::setCurrentMenuItemIndex()` is made public, so the code above presented here more for illustration purposes of possible class inheritance than practical use).
 
 ## Override methods in Advanced Mode
 
