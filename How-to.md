@@ -1420,6 +1420,9 @@ Collection of additional examples and tricks:
 * **[test_62_gem-drawMenuCallback_u8g2_sh1106_encoder.ino](https://gist.github.com/Spirik/4e5c51dad9c801b2b5cc7682cb154f60)**  
 Add user-defined callback to draw battery icon in top right corner of the screen after menu is drawn. Version available on [Wokwi](https://wokwi.com/projects/388726827759695873).
 
+* **[test_65_gem_u8g2_sh1106_encoder_proxy-menu-page.ino](https://gist.github.com/Spirik/c30f9551485d7c34b3ec07ccc01c344c)**  
+Create submenu page that holds proxy variables, which update real variables upon save. Menu can have multiple menu items linked to the same proxy page. Submenu page title updated dynamically based on menu item clicked. "GEM - Proxy Page" version of this example available on [Wokwi](https://wokwi.com/projects/419165406918070273).
+
 * **[test_73_gem-u8g2_sh1106_encoder_spinner-example.ino](https://gist.github.com/Spirik/7d028fe10894da584262cb91729f7072)**  
 Example of using GEMSpinner menu items (with callback). Using rotary encoder as an input source. "GEM - Spinners!" version of this example available on [Wokwi](https://wokwi.com/projects/410889496248755201).
 
