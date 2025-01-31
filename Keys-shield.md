@@ -1,0 +1,1 @@
+Keys shield carries 6 push-buttons (momentary switches) with a self locking switch to toggle between pull-up and pull-down resistor connection modes.
