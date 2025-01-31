@@ -24,7 +24,7 @@ Press `SW0` only when board is powered off to avoid potential short circuit caus
 
 Silkscreen markings on the board indicate which GEM key identifier is sent when button is pressed when using with examples provided with the library.
 
-## Test benches
+## Examples
 
 Can be used to replicate the following test benches:
 
