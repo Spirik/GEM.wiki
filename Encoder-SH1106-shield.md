@@ -14,7 +14,7 @@ Encoder shield carries rotary encoder with built-in button and configurable pins
 | SW1, SW2       | DPDT 6-pin slide switch MS-22D16        | [Ali](https://www.aliexpress.com/item/3256802823354039.html), [Amazon](https://www.amazon.com/Jameco-Valuepro-MS22D16-Switch-Double/dp/B01N6XMKEM) |
 | RST   | Push-button (momentary switch), 6x6mm   | [Ali](https://www.aliexpress.com/item/32964302857.html), [Amazon](https://www.amazon.com/6X6X4-3-Tactile-Momentary-Arrival-Quality/dp/B0DQGV8C49) |
 | J1             | Male pin headers, 1x3                   | Headers to set voltage for display |
-| -              | Jumper cap                              | Jumper to short headers J1, [Ali](https://www.aliexpress.com/item/3256805978535781.html) |
+| -              | Jumper cap                              | Cap to short headers J1, [Ali](https://www.aliexpress.com/item/3256805978535781.html) |
 | J2             | Female or male pin headers, 1x4         | Headers to connect to display |
 | PWR            | Female or male pin headers, 2x3         | Spare headers with +5V and GND rails, optional |
 | -              | Arduino stackable headers               | To stack on top of other shields |
