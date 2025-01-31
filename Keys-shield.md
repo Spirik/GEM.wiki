@@ -26,7 +26,7 @@ Silkscreen markings on the board indicate which GEM key identifier is sent when 
 
 ## Examples
 
-Can be used to replicate the following test benches:
+Keys shield can be used to replicate the following test benches:
 
 * [[AltSerialGraphicLCD|Test-bench-for-AltSerialGraphicLCD-version]]
 * [[U8g2|Test-bench-for-U8g2-version]]
