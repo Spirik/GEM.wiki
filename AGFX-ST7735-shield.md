@@ -1,0 +1,1 @@
+AGFX/ST7735 shield carries pins to connect ST7735 based (or compatible) display and pins for selection of required voltage and backlight connection.
