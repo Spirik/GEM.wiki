@@ -12,15 +12,15 @@ Keys shield carries 6 push-buttons (momentary switches) with a self locking swit
 |----------------|-----------------------------------------|------------------------|
 | R1-R6          | 10K resistor, SMD 1206                  |                        |
 | SW1-SW6, RST   | Push-button (momentary switch), 6x6mm   | [Ali](https://www.aliexpress.com/item/32964302857.html), [Amazon](https://www.amazon.com/6X6X4-3-Tactile-Momentary-Arrival-Quality/dp/B0DQGV8C49) |
-| SW0            |  DPDT 6-pin self locking switch, 8x8mm  | [Ali](https://www.aliexpress.com/item/1795585531.html), [Amazon](https://www.amazon.com/Locking-Switch-Miniature-Self-Locking-Rectangle/dp/B07VNF9FDJ) |
-| PWR            |  Female or male pin headers, 2x3        | Spare headers with +5V and GND rails, optional |
-| -              |  Arduino stackable headers              | To stack on top of other shields |
+| SW0            | DPDT 6-pin self locking switch, 8x8mm   | [Ali](https://www.aliexpress.com/item/1795585531.html), [Amazon](https://www.amazon.com/Locking-Switch-Miniature-Self-Locking-Rectangle/dp/B07VNF9FDJ) |
+| PWR            | Female or male pin headers, 2x3         | Spare headers with +5V and GND rails, optional |
+| -              | Arduino stackable headers               | To stack on top of other shields |
 
 ## Operation
 
 Push-buttons can be used either in pull-up mode (so the LOW means that the button is pressed - e.g. when using U8g2 library for key presses detection in provided examples) or pull-down mode (so the HIGH means that the button is pressed - e.g. when using KeyDtector library for key presses detection in provided examples) based on the position of `SW0` switch (not pressed - pull-up, pressed - pull-down).
 
-Press `SW0` only when board is powered off to avoid potential short circuit caused by button bounce!
+Toggle switch `SW0` only when board is powered off to avoid potential short circuit caused by inner contacts bounce!
 
 Silkscreen markings on the board indicate which GEM key identifier is sent when button is pressed when using with examples provided with the library.
 
