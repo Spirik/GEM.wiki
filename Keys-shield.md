@@ -19,7 +19,11 @@ Keys shield carries 6 push-buttons (momentary switches) with a self locking swit
 
 Push-buttons can be used either in pull-up mode (so the LOW means that the button is pressed - e.g. when using U8g2 library for key presses detection in provided examples) or pull-down mode (so the HIGH means that the button is pressed - e.g. when using KeyDtector library for key presses detection in provided examples) based on the position of `SW0` switch (not pressed - pull-up, pressed - pull-down).
 
+Press `SW0` only when board is powered off to avoid potential short circuit caused by button bounce!
+
 Silkscreen markings on the board indicate which GEM key identifier is sent when button is pressed when using with examples provided with the library.
+
+## Test benches
 
 Can be used to replicate the following test benches:
 
