@@ -1,4 +1,4 @@
-![](/Spirik/GEM/wiki/images/shields/shield-gem-encoder/PCB-GEM-Encoder-Shield_photo.png)
+![](/Spirik/GEM/wiki/images/shields/shield-gem-encoder/PCB-GEM-Encoder-Shield_photo.jpg)
 
 Encoder shield carries rotary encoder with built-in button and configurable pins to connect SH1106 based (or compatible) display with I2C interface.
 
