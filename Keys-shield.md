@@ -14,6 +14,7 @@ Keys shield carries 6 push-buttons (momentary switches) with a self locking swit
 | SW1-SW6, RST   | Push-button (momentary switch), 6x6mm   | [Ali](https://www.aliexpress.com/item/32964302857.html), [Amazon](https://www.amazon.com/6X6X4-3-Tactile-Momentary-Arrival-Quality/dp/B0DQGV8C49) |
 | SW0            |  DPDT 6-pin self locking switch, 8x8mm  | [Ali](https://www.aliexpress.com/item/1795585531.html), [Amazon](https://www.amazon.com/Locking-Switch-Miniature-Self-Locking-Rectangle/dp/B07VNF9FDJ) |
 | PWR            |  Female or male pin headers, 2x3        | Spare headers with +5V and GND rails, optional |
+| -              |  Arduino stackable headers              | To stack on top of other shields |
 
 ## Operation
 
