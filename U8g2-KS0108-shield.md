@@ -1,0 +1,1 @@
+U8g2/KS0108 shield carries pins to connect KS0108 based (or compatible) display and potentiometer for contrast adjustment.
