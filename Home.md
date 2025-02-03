@@ -29,3 +29,11 @@ This wiki extends the information provided in [Readme](https://github.com/Spirik
   * [[Adafruit GFX version|Test-bench-with-rotary-encoder-for-Adafruit-GFX-version]] (project configuration used with examples for Adafruit GFX version)
 * [[Example 05: Encoder|Example-05:-Encoder]] (control menu with rotary encoder)
 * [[Example 06: Todo List|Example-06:-Todo-List]] (dynamic menu items management, individual appearance of menu pages, items traversing, custom splash)
+
+## Optional shields
+
+* [[Shields|Shields]]
+  * [[Keys shield|Keys-shield]]
+  * [[Encoder/SH1106 shield|Encoder-SH1106-shield]]
+  * [[U8g2/KS0108 shield|U8g2-KS0108-shield]]
+  * [[AGFX/ST7735 shield|AGFX-ST7735-shield]]
