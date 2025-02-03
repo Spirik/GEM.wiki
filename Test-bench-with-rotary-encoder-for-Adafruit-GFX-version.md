@@ -13,6 +13,8 @@ The following basic configuration can be prepared in order to follow along with 
 
 Test bench for Adafruit GFX version of library consists of 128x64 OLED display and rotary encoder with built-in button used to navigate through the menu.
 
+Test bench can be replicated using custom [[shields|Shields]].
+
 > Note that some displays used in combination with Adafruit GFX will require slight modification of example sketches: in addition to properly selected Adafruit GFX constructor it may be required to explicitly call `display()` method of Adafruit GFX library at the end of the `loop()` to draw image buffer on screen (as in this case).
 
 > Note that some examples may not work on Arduino UNO R3 and it might be required to use more powerful board with more memory (e.g. Arduino Zero as in this particular case). Compiling for some boards (e.g. SAMD based ones, like Arduino Zero) may require to [disable](https://github.com/Spirik/GEM#configuration) support for AltSerialGraphicLCD version of GEM in config.h (it is disabled by default since GEM ver. 1.5).

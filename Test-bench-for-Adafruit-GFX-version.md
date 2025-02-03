@@ -12,6 +12,8 @@ The following basic configuration can be prepared in order to follow along with 
 
 Test bench for Adafruit GFX version of library consists of ST7735-based 128x160 TFT LCD screen and 6 push-buttons (momentary switches) used to navigate through the menu: four directional controls, one Cancel, and one Ok.
 
+Test bench can be replicated using custom [[shields|Shields]].
+
 > Note that some displays used in combination with Adafruit GFX will require slight modification of example sketches: in addition to properly selected Adafruit GFX constructor it may be required to explicitly call `display()` method of Adafruit GFX library at the end of the `loop()` to draw image buffer on screen (as in the case of [[Test bench with rotary encoder|Test-bench-with-rotary-encoder-for-Adafruit-GFX-version]]).
 
 ## Parts List

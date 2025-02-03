@@ -14,6 +14,8 @@ The following basic configuration can be prepared in order to follow along with 
 
 Test bench for AltSerialGraphicLCD version of library consists of 128x64 Graphic LCD screen with properly [[configured|Initial-setup]] SparkFun Graphic LCD Serial Backpack and rotary encoder with built-in button used to navigate through the menu.
 
+Test bench can be replicated using custom [[shields|Shields]].
+
 ## Parts List
 
 * Arduino UNO or compatible
