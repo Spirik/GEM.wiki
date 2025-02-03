@@ -19,3 +19,9 @@
   * [[Adafruit GFX|Test-bench-with-rotary-encoder-for-Adafruit-GFX-version]]
 * [[Example 05: Encoder|Example-05:-Encoder]]
 * [[Example 06: Todo List|Example-06:-Todo-List]]
+## Optional shields
+* [[Shields|Shields]]
+  * [[Keys shield|Keys-shield]]
+  * [[Encoder/SH1106 shield|Encoder-SH1106-shield]]
+  * [[U8g2/KS0108 shield|U8g2-KS0108-shield]]
+  * [[AGFX/ST7735 shield|AGFX-ST7735-shield]]
