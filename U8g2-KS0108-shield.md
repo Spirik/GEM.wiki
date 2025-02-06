@@ -1,6 +1,6 @@
 ![](/Spirik/GEM/wiki/images/shields/shield-gem-u8g2-ks0108/PCB-GEM-U8g2-KS0108-Shield_photo.jpg)
 
-U8g2/KS0108 shield carries pins to connect KS0108 based (or compatible) display and potentiometer for contrast adjustment.
+U8g2/KS0108 shield carries pins to connect KS0108 based (or compatible) display and a potentiometer for contrast adjustment.
 
 ## Board
 

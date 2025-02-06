@@ -1,6 +1,6 @@
 ![](/Spirik/GEM/wiki/images/shields/shield-gem-keydetector/PCB-KeyDetector-Shield_photo.jpg)
 
-Keys shield carries 6 push-buttons (momentary switches) with a self locking switch to toggle between pull-up and pull-down resistor connection modes.
+Keys shield carries 6 push-buttons (momentary switches) and a self locking switch to toggle between pull-up and pull-down resistor connection modes.
 
 ## Board
 
