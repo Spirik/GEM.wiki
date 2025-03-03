@@ -12,6 +12,7 @@ The following is a small reference on how to do common tasks when creating a men
   * [Adafruit GFX version](#init-and-draw-menu-to-the-screen-adafruit-gfx-version)
 * [Enable Cyrillic](#enable-cyrillic)
 * [Create menu page](#create-menu-page)
+* [Create label menu item](#create-label-menu-item)
 * [Create `byte` menu item](#create-byte-menu-item)
 * [Create `int` menu item](#create-int-menu-item)
 * [Create `float` menu item](#create-float-menu-item)
@@ -259,6 +260,20 @@ menu.setMenuPageCurrent(menuPageMain);
 ```
 
 > _Related examples_: [[Example 01: Basic|Example-01:-Basic]], [[Example 02: Blink|Example-02:-Blink]], [[Example 03: Party Hard!|Example-03:-Party-Hard!]]
+
+## Create label menu item
+
+Create non-interactive menu item that displays basic text information:
+
+```cpp
+GEMItem menuItemLabel("Follow white rabbit");
+```
+
+Add menu item to existing menu page (generally in `setup()` function of the sketch, before `menu.drawMenu()` is called):
+
+```cpp
+menuPageMain.addMenuItem(menuItemLabel);
+```
 
 ## Create `byte` menu item
 
