@@ -1446,3 +1446,6 @@ Traversing through menu items in user-defined callback to create wizard-like exp
 
 * **[test_80_gem-agfx_sh1106_callback-wizard.ino](https://gist.github.com/Spirik/05081aa4de7f0a47c9f511f13c50829c)**  
 Adafruit GFX version of the privious example.
+
+* **[test_84_gem-u8g2_sh1106_eeprom-example.ino](https://gist.github.com/Spirik/31e3d32076658470290e5317e2eed859)**  
+Modification of the [Basic](https://github.com/Spirik/GEM/wiki/Example-01%3A-Basic) example with EEPROM used to store variables. "GEM - Using EEPROM" version of this example (using U8g2 version of GEM) is available on [Wokwi](https://wokwi.com/projects/425151134380135425). Please, be aware that EEPROM has limited amount of write cycles, so consider another storage options for the applications that require intesive writes.
