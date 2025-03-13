@@ -445,6 +445,16 @@ GEMSelect myByteSelect(sizeof(optionsArray)/sizeof(SelectOptionByte), optionsArr
 GEMSelect myByteSelect(3, (SelectOptionByte[]){{"Opt 1", 10}, {"Opt 2", 42}, {"Opt 3", 115}});
 ```
 
+It is possible to make options loop. Supply `GEM_LOOP` (or `true`) as the last argument to constructor:
+
+```cpp
+GEMSelect myByteSelect(3, optionsArray, GEM_LOOP);
+// or
+GEMSelect myByteSelect(sizeof(optionsArray)/sizeof(SelectOptionByte), optionsArray, GEM_LOOP);
+// or (no need to explicitly define optionsArray[] in this case)
+GEMSelect myByteSelect(3, (SelectOptionByte[]){{"Opt 1", 10}, {"Opt 2", 42}, {"Opt 3", 115}}, GEM_LOOP);
+```
+
 Create menu item linked to `byteNumber` variable and to `myByteSelect`, and labeled "Number":
 
 ```cpp
@@ -483,6 +493,16 @@ GEMSelect myIntSelect(sizeof(optionsArray)/sizeof(SelectOptionInt), optionsArray
 GEMSelect myIntSelect(3, (SelectOptionInt[]){{"Opt 1", -512}, {"Opt 2", 0}, {"Opt 3", 512}});
 ```
 
+It is possible to make options loop. Supply `GEM_LOOP` (or `true`) as the last argument to constructor:
+
+```cpp
+GEMSelect myIntSelect(3, optionsArray, GEM_LOOP);
+// or
+GEMSelect myIntSelect(sizeof(optionsArray)/sizeof(SelectOptionInt), optionsArray, GEM_LOOP);
+// or (no need to explicitly define optionsArray[] in this case)
+GEMSelect myIntSelect(3, (SelectOptionInt[]){{"Opt 1", -512}, {"Opt 2", 0}, {"Opt 3", 512}}, GEM_LOOP);
+```
+
 Create menu item linked to `intNumber` variable and to `myIntSelect`, and labeled "Number":
 
 ```cpp
@@ -517,6 +537,16 @@ GEMSelect myFloatSelect(3, optionsArray);
 GEMSelect myFloatSelect(sizeof(optionsArray)/sizeof(SelectOptionFloat), optionsArray);
 // or (no need to explicitly define optionsArray[] in this case)
 GEMSelect myFloatSelect(3, (SelectOptionFloat[]){{"Opt 1", -3.14}, {"Opt 2", 0}, {"Opt 3", 3.14}});
+```
+
+It is possible to make options loop. Supply `GEM_LOOP` (or `true`) as the last argument to constructor:
+
+```cpp
+GEMSelect myFloatSelect(3, optionsArray, GEM_LOOP);
+// or
+GEMSelect myFloatSelect(sizeof(optionsArray)/sizeof(SelectOptionFloat), optionsArray, GEM_LOOP);
+// or (no need to explicitly define optionsArray[] in this case)
+GEMSelect myFloatSelect(3, (SelectOptionFloat[]){{"Opt 1", -3.14}, {"Opt 2", 0}, {"Opt 3", 3.14}}, GEM_LOOP);
 ```
 
 Create menu item linked to `floatNumber` variable and to `myFloatSelect`, and labeled "Number":
@@ -555,6 +585,16 @@ GEMSelect myDoubleSelect(sizeof(optionsArray)/sizeof(SelectOptionDouble), option
 GEMSelect myDoubleSelect(3, (SelectOptionDouble[]){{"Opt 1", -2.7183}, {"Opt 2", 0}, {"Opt 3", 2.7183}});
 ```
 
+It is possible to make options loop. Supply `GEM_LOOP` (or `true`) as the last argument to constructor:
+
+```cpp
+GEMSelect myDoubleSelect(3, optionsArray, GEM_LOOP);
+// or
+GEMSelect myDoubleSelect(sizeof(optionsArray)/sizeof(SelectOptionDouble), optionsArray, GEM_LOOP);
+// or (no need to explicitly define optionsArray[] in this case)
+GEMSelect myDoubleSelect(3, (SelectOptionDouble[]){{"Opt 1", -2.7183}, {"Opt 2", 0}, {"Opt 3", 2.7183}}, GEM_LOOP);
+```
+
 Create menu item linked to `doubleNumber` variable and to `myDoubleSelect`, and labeled "Number":
 
 ```cpp
@@ -591,6 +631,16 @@ GEMSelect myNameSelect(sizeof(optionsArray)/sizeof(SelectOptionChar), optionsArr
 GEMSelect myNameSelect(3, (SelectOptionChar[]){{"Alexander", "Alex"}, {"Michael", "Mike"}, {"Peter", "Pete"}});
 ```
 
+It is possible to make options loop. Supply `GEM_LOOP` (or `true`) as the last argument to constructor:
+
+```cpp
+GEMSelect myNameSelect(3, optionsArray, GEM_LOOP);
+// or
+GEMSelect myNameSelect(sizeof(optionsArray)/sizeof(SelectOptionChar), optionsArray, GEM_LOOP);
+// or (no need to explicitly define optionsArray[] in this case)
+GEMSelect myNameSelect(3, (SelectOptionChar[]){{"Alexander", "Alex"}, {"Michael", "Mike"}, {"Peter", "Pete"}}, GEM_LOOP);
+```
+
 Create menu item linked to `name` variable and to `myNameSelect`, and labeled "Name":
 
 ```cpp
@@ -623,6 +673,12 @@ Supply settings to `GEMSpinner` constructor:
 
 ```cpp
 GEMSpinner myByteSpinner(mySpinnerBoundaries);
+```
+
+It is possible to make options loop. Supply `GEM_LOOP` (or `true`) as the last argument to constructor:
+
+```cpp
+GEMSpinner myByteSpinner(mySpinnerBoundaries, GEM_LOOP);
 ```
 
 Create menu item linked to `byteNumber` variable and to `myByteSpinner`, and labeled "Number":
@@ -661,6 +717,12 @@ Supply settings to `GEMSpinner` constructor:
 GEMSpinner myIntSpinner(mySpinnerBoundaries);
 ```
 
+It is possible to make options loop. Supply `GEM_LOOP` (or `true`) as the last argument to constructor:
+
+```cpp
+GEMSpinner myIntSpinner(mySpinnerBoundaries, GEM_LOOP);
+```
+
 Create menu item linked to `intNumber` variable and to `myIntSpinner`, and labeled "Number":
 
 ```cpp
@@ -695,6 +757,12 @@ Supply settings to `GEMSpinner` constructor:
 
 ```cpp
 GEMSpinner myFloatSpinner(mySpinnerBoundaries);
+```
+
+It is possible to make options loop. Supply `GEM_LOOP` (or `true`) as the last argument to constructor:
+
+```cpp
+GEMSpinner myFloatSpinner(mySpinnerBoundaries, GEM_LOOP);
 ```
 
 Create menu item linked to `floatNumber` variable and to `myFloatSpinner`, and labeled "Number":
@@ -741,6 +809,12 @@ Supply settings to `GEMSpinner` constructor:
 
 ```cpp
 GEMSpinner myDoubleSpinner(mySpinnerBoundaries);
+```
+
+It is possible to make options loop. Supply `GEM_LOOP` (or `true`) as the last argument to constructor:
+
+```cpp
+GEMSpinner myDoubleSpinner(mySpinnerBoundaries, GEM_LOOP);
 ```
 
 Create menu item linked to `doubleNumber` variable and to `myDoubleSpinner`, and labeled "Number":
