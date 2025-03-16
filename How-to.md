@@ -49,6 +49,7 @@ The following is a small reference on how to do common tasks when creating a men
 * [Disable spinner support](#disable-spinner-support)
 * [Inherit classes](#inherit-classes)
 * [Override methods in Advanced Mode](#override-methods-in-advanced-mode)
+* [Use with STM32 environment](#use-with-stm32-environment)
 * [Additional examples](#additional-examples)
 
 ## Create menu object (AltSerialGraphicLCD version)
@@ -1486,6 +1487,10 @@ class GEMProxy : public GEM_u8g2 {
 
 GEMProxy menu(u8g2, GEM_POINTER_ROW, GEM_ITEMS_COUNT_AUTO);
 ```
+
+## Use with STM32 environment
+
+Pull request by __@mrc96__ is [available](https://github.com/Spirik/GEM/pull/126) to see how it is possible to modify U8g2 version of GEM to use outside of the Arduino framework. Note that it may not be fully backward compatible.
 
 ## Additional examples
 
