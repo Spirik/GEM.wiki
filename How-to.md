@@ -1528,3 +1528,9 @@ Adafruit GFX version of the privious example.
 
 * **[test_84_gem-u8g2_sh1106_eeprom-example.ino](https://gist.github.com/Spirik/31e3d32076658470290e5317e2eed859)**  
 Modification of the [Encoder](https://github.com/Spirik/GEM/wiki/Example-05%3A-Encoder) example with EEPROM used to store variables. "GEM - Using EEPROM" version of this example (using U8g2 version of GEM) is available on [Wokwi](https://wokwi.com/projects/425151134380135425). Please, be aware that EEPROM has limited amount of write cycles, so consider another storage options for the applications that require intesive writes.
+
+* **[test_86_gem-u8g2_sh1106_onValueChange-callback.ino](https://gist.github.com/Spirik/9abc3e0347fbf45cc659b388458f2324)**  
+Getting intermediate values of the variable while in edit mode (imitation of hypothetical onValueChange() callback). Using rotary encoder as an input source. "GEM - onValueChange action" version of this example (using U8g2 version of GEM) available on [Wokwi](https://wokwi.com/projects/425681713719325697).
+
+* **[test_85_gem-agfx_sh1106_onValueChange-callback.ino](https://gist.github.com/Spirik/c6a6f318a5cbf311bb212d3e558798aa)**  
+Adafruit GFX version of the privious example.
