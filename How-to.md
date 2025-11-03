@@ -30,7 +30,7 @@ The following is a small reference on how to do common tasks when creating a men
 * [Create `double` value spinner](#create-double-value-spinner)
 * [Add menu item callback (basic)](#add-menu-item-callback-basic)
 * [Add menu item callback (with callback arguments)](#add-menu-item-callback-with-callback-arguments)
-* [Add menu item peview callback](#add-menu-item-preview-callback)
+* [Add menu item preview callback](#add-menu-item-preview-callback)
 * [Make menu item readonly](#make-menu-item-readonly)
 * [Hide or show menu item](#hide-or-show-menu-item)
 * [Remove menu item](#remove-menu-item)
@@ -936,7 +936,7 @@ void loadPreset(GEMCallbackData callbackData) {
 
 > _Related examples_: [test_73_gem-u8g2_sh1106_encoder_spinner-example.ino](https://gist.github.com/Spirik/7d028fe10894da584262cb91729f7072) (GEM - Spinners! on [Wokwi](https://wokwi.com/projects/410889496248755201))
 
-## Add menu item peview callback
+## Add menu item preview callback
 
 You can define function that will be called in edit mode when intermediate values of associated variable is changed. It can be used to preview effects of updating the variable before saving it. Though it is not recommended to dinamycally update structure or appearance of the menu in that way, this can be useful for sending updates to externally connected devices in order to preview changing color of LEDs, brightness of the display, volume, etc.
 
