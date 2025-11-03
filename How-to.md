@@ -30,6 +30,7 @@ The following is a small reference on how to do common tasks when creating a men
 * [Create `double` value spinner](#create-double-value-spinner)
 * [Add menu item callback (basic)](#add-menu-item-callback-basic)
 * [Add menu item callback (with callback arguments)](#add-menu-item-callback-with-callback-arguments)
+* [Add menu item peview callback](#add-menu-item-preview-callback)
 * [Make menu item readonly](#make-menu-item-readonly)
 * [Hide or show menu item](#hide-or-show-menu-item)
 * [Remove menu item](#remove-menu-item)
@@ -934,6 +935,69 @@ void loadPreset(GEMCallbackData callbackData) {
 ```
 
 > _Related examples_: [test_73_gem-u8g2_sh1106_encoder_spinner-example.ino](https://gist.github.com/Spirik/7d028fe10894da584262cb91729f7072) (GEM - Spinners! on [Wokwi](https://wokwi.com/projects/410889496248755201))
+
+## Add menu item peview callback
+
+You can define function that will be called in edit mode when intermediate values of associated variable is changed. It can be used to preview effects of updating the variable before saving it. Though it is not recommended to dinamycally update structure or appearance of the menu in that way, this can be useful for sending updates to externally connected devices in order to preview changing color of LEDs, brightness of the display, volume, etc.
+
+Detailed description of data structure `GEMPreviewCallbackData` that is passed to preview callback as an argument can be found in corresponding [section](https://github.com/Spirik/GEM#gempreviewcallbackdata) of Readme.
+
+If edition of variable is cancelled (i.e. user exits edit mode without saving), then preview callback will be called once again with `previewString` property set to `nullptr` and `previewSelectNum` set to `-1` (actual preview value is undefined in that case).
+
+As an example, let's create range spinner with both preview and save callbacks.
+
+First, create `byte` variable and range spinner object and menu item. We also declare _save callback_ (function that will be called when variable is saved as opposed to _preview callback_ which is called during edit and cancellation of edit).
+
+```cpp
+// byte spinner
+byte byteNumber = 50;
+GEMSpinnerBoundariesByte spinnerByteBoundaries = { .step = 10, .min = 0, .max = 150 };
+GEMSpinner spinnerByte(spinnerByteBoundaries, GEM_LOOP);
+
+// Spinner menu item
+void saveCallback(GEMCallbackData callbackData); // Forward declaration of optional save callback
+const char* varId = "my_byte_var"; // User-defined string that will be passed as a part of callback argument
+GEMItem menuItemByteNumber("Byte:", byteNumber, spinnerByte, saveCallback, varId);
+```
+
+Then attach preview callback to menu item (generally in `setup()` function of the sketch, before `menu.drawMenu()` is called). Callback itself can be defined later in the sketch.
+
+```cpp
+menuItemByteNumber.setPreviewCallback(previewSpinner);
+```
+
+Later in the sketch define callbacks:
+
+```cpp
+// Save callback
+void saveCallback(GEMCallbackData callbackData) {
+  Serial.print("Selected value: ");
+  Serial.print(byteNumber);
+  Serial.print(" | User-defined callback data: "); // Get user-defined variable as a part of previewData.callbackData property
+  Serial.println(callbackData.valChar);
+}
+
+// Preview callback
+void previewSpinner(GEMPreviewCallbackData previewData) {
+  const int selectedIndex = previewData.previewSelectNum;
+  if (selectedIndex != -1) {
+    Serial.print(selectedIndex);
+    Serial.print(" | ");
+    Serial.print(previewData.previewValByte);
+    Serial.print(" | Type: ");
+    Serial.print(previewData.type);
+    Serial.print(" | User-defined callback data: ");
+    Serial.println(previewData.callbackData.valChar); // Get user-defined variable as a part of previewData.callbackData property
+  } else {
+    Serial.print("Cancel. Original value remains: ");
+    Serial.println(byteNumber);
+  }
+}
+```
+
+In a similar way preview callback can be specified for selects and editable variables (except for boolean variables).
+
+> _Related examples_: [test_91_gem-u8g2_sh1106_previewCallback_leds.ino](https://gist.github.com/Spirik/f1475d1a86c4bd6ba6a495c4fcacd8bc)
 
 ## Make menu item readonly
 
