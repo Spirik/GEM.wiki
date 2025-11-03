@@ -997,7 +997,7 @@ void previewSpinner(GEMPreviewCallbackData previewData) {
 
 In a similar way preview callback can be specified for selects and editable variables (except for boolean variables).
 
-> _Related examples_: [test_91_gem-u8g2_sh1106_previewCallback_leds.ino](https://gist.github.com/Spirik/f1475d1a86c4bd6ba6a495c4fcacd8bc)
+> _Related examples_: [test_91_gem-u8g2_sh1106_previewCallback_leds.ino](https://gist.github.com/Spirik/f1475d1a86c4bd6ba6a495c4fcacd8bc) (GEM - Preview Callbacks with LEDs! on [Wokwi](https://wokwi.com/projects/446631371931402241))
 
 ## Make menu item readonly
 
