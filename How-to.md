@@ -1601,3 +1601,6 @@ Adafruit GFX version of the privious example.
 
 * **[test_91_gem-u8g2_sh1106_previewCallback_leds.ino](https://gist.github.com/Spirik/f1475d1a86c4bd6ba6a495c4fcacd8bc)**  
 Using preview callbacks (available since GEM ver. 1.7.0) to light up some LEDs. "GEM - Preview Callbacks with LEDs!" version of this example (using U8g2 version of GEM) available on [Wokwi](https://wokwi.com/projects/446631371931402241).
+
+* **[test_92_gem-agfx_sh1106_previewCallback_leds.ino](https://gist.github.com/Spirik/45605870b28c5b0bcacdf9b82f8cc536)**  
+Adafruit GFX version of the privious example.
