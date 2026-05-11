@@ -187,7 +187,7 @@ void setupMenu() {
 }
 ```
 
-Alternatively:
+However this way of initialization may lead to a compilation error in some environments (notably AVR and SAMD architectures in Arduino IDE). So the following alternative way of initialization can be used instead:
 
 ```cpp
 // Create empty GEMAppearance object (its values can be populated later in sketch).
