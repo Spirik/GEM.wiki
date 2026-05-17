@@ -1,3 +1,5 @@
+![](/Spirik/GEM/wiki/images/custom-icons_GEM_hero_edited_1400.jpg)
+
 It is possible to replace set of default UI icons with a custom one (since GEM ver. 1.8). The most straightforward way to do this is to locate files containing default sprites in source code of GEM library, copy to your project and replace specific (or all) sprites with custom ones (and rename variables to avoid conflict with default set).
 
 Default sprites are stored in [sprites/sprites-glcd-default.h](https://github.com/Spirik/GEM/blob/master/src/sprites/sprites-glcd-default.h), [sprites/sprites-u8g2-default.h](https://github.com/Spirik/GEM/blob/master/src/sprites/sprites-u8g2-default.h) and [sprites/sprites-adafruit-gfx-default.h](https://github.com/Spirik/GEM/blob/master/src/sprites/sprites-adafruit-gfx-default.h) source files that ship with the library.
