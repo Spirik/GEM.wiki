@@ -50,7 +50,7 @@ The following is the format of the sprite as described in AltSerialGraphicLCD li
 
 ![](/Spirik/GEM/wiki/images/sprite-structure.png)
 
-To define a custom sprite, first define two macro aliases for width and height of the image, create `GEMSprite` object and populate its `width` and `height` properties with corresponding values. Populate `image` property with an array of bytes stored in [flash (program) memory](https://www.arduino.cc/reference/en/language/variables/utilities/progmem/) using `PROGMEM` directive in a format described above.
+To define a custom sprite, first define two macro aliases for width and height of the image, create `GEMSprite` object and populate its `width` and `height` properties with corresponding values. Populate `image` property with an array of bytes stored in [flash (program) memory](https://docs.arduino.cc/language-reference/en/variables/utilities/PROGMEM/) using `PROGMEM` directive in a format described above.
 
 Example of an icon in a bitmap format supported by AltSerialGraphicLCD library:
 
@@ -69,7 +69,7 @@ const GEMSprite arrowRight = {arrowRight_width, arrowRight_height, arrowRight_bi
 
 The image should be presented in [XBM](https://en.wikipedia.org/wiki/X_BitMap) format.
 
-To define a custom sprite with XBM image, first define two macro aliases for width and height of the image, create `GEMSprite` object and populate its `width` and `height` properties with corresponding values. Populate `image` property with an array of bytes stored in [flash (program) memory](https://www.arduino.cc/reference/en/language/variables/utilities/progmem/) (using an `U8X8_PROGMEM` alias from U8g2 library) in an XBM format.
+To define a custom sprite with XBM image, first define two macro aliases for width and height of the image, create `GEMSprite` object and populate its `width` and `height` properties with corresponding values. Populate `image` property with an array of bytes stored in [flash (program) memory](https://docs.arduino.cc/language-reference/en/variables/utilities/PROGMEM/) (using an `U8X8_PROGMEM` alias from U8g2 library) in an XBM format.
 
 See [xbm-viewer-converter](https://windows87.github.io/xbm-viewer-converter/) webtool for online bitmap conversion.
 
@@ -91,7 +91,7 @@ The following is the format of the bitmap as described in Adafruit GFX library d
 
 > A contiguous block of bits, where each `1` bit sets the corresponding pixel to 'color', while each `0` bit is skipped.
 
-To define a custom bitmap, first define two macro aliases for width and height of the image, create `GEMSprite` object and populate its `width` and `height` properties with corresponding values. Populate `image` property with an array of bytes stored in [flash (program) memory](https://www.arduino.cc/reference/en/language/variables/utilities/progmem/) using `PROGMEM` directive in a format described above.
+To define a custom bitmap, first define two macro aliases for width and height of the image, create `GEMSprite` object and populate its `width` and `height` properties with corresponding values. Populate `image` property with an array of bytes stored in [flash (program) memory](https://docs.arduino.cc/language-reference/en/variables/utilities/PROGMEM/) using `PROGMEM` directive in a format described above.
 
 See [Bitmaps](https://learn.adafruit.com/adafruit-gfx-graphics-library/graphics-primitives#bitmaps-2002806) section of Adafruit GFX documentation for more details and [image2cpp](http://javl.github.io/image2cpp/) webtool for online bitmap conversion.
 
