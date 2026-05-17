@@ -12,7 +12,8 @@ This wiki extends the information provided in [Readme](https://github.com/Spirik
 ## Customization
 
 * [[Menu appearance|Menu-appearance]] (menu item's width, height, changing menu color, etc.)
-* [[Splash screen|Splash-screen]] (modify, disable, load custom sprite)
+* [[Custom icons|Custom-icons]] (customize set of icons used to draw UI elements of the menu)
+* [[Splash screen|Splash-screen]] (modify, disable, load custom splash screen logo)
 
 ## Examples
 

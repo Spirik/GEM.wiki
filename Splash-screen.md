@@ -92,26 +92,32 @@ menu.setSplashDelay(0);
 
 ## Custom splash (AltSerialGraphicLCD version)
 
-It is possible to display custom sprite instead of GEM logo. The following is the format of the sprite as described in AltSerialGraphicLCD library documentation:
+It is possible to display custom sprite instead of GEM logo. Refer to [[GEMSprite|Custom-icons#gemsprite]] section of Custom icons page for detailed description of supported format.
 
-> The sprite commences with two bytes which are the width and height of the image in pixels. The pixel data is organised as rows of 8 vertical pixels per byte where the least significant bit (LSB) is the top-left pixel and the most significant bit (MSB) tends towards the bottom-left pixel. A complete row of 8 vertical pixels across the image width comprises the first row, this is then followed by the next row of 8 vertical pixels and so on. Where the image height is not an exact multiple of 8 bits then any unused bits are typically set to zero (although this does not matter).
-
-![](/Spirik/GEM/wiki/images/sprite-structure.png)
-
-To define a custom sprite, create an array of bytes stored in [flash (program) memory](https://www.arduino.cc/reference/en/language/variables/utilities/progmem/):
+Define custom `GEMSprite` object:
 
 ```cpp
-static const uint8_t customSprite [] PROGMEM = {
-  15, 15,
+#define logo_width  15
+#define logo_height 15
+static const uint8_t logo_bits [] PROGMEM = {
+  logo_width, logo_height,
   0,0,0,128,192,96,48,24,140,196,228,252,252,248,0,0,
   0,31,57,56,60,62,59,59,51,55,39,63,31,0,0,0
 };
+
+const GEMSprite logo = {logo_width, logo_height, logo_bits};
 ```
 
 Then run the following command before `menu.init()`:
 
 ```cpp
-menu.setSplash(customSprite);
+menu.setSplash(logo);
+```
+
+Alternatively, without using `GEMSprite`:
+
+```cpp
+menu.setSplash(logo_bits); // logo_bits in AltSerialGraphicLCD version already contains width and height of the sprite
 ```
 
 This will result in custom sprite drawn in the center of the screen during initialization. Version number in the case of using custom sprite will be prepended with library name:
@@ -125,26 +131,36 @@ menu.hideVersion();
 ```
 
 ![](/Spirik/GEM/wiki/images/gem-splash-07-1400.jpg)
+
+> _Related examples_: [[Example 06: Todo List|Example-06:-Todo-List]]
 
 ## Custom splash (U8g2 version)
 
-It is possible to display custom image instead of GEM logo. The image should be presented in [XBM](https://en.wikipedia.org/wiki/X_BitMap) format.
+It is possible to display custom sprite instead of GEM logo. Refer to [[GEMSprite|Custom-icons#gemsprite]] section of Custom icons page for detailed description of supported format.
 
-To define a custom XBM image, create an array of bytes stored in [flash (program) memory](https://www.arduino.cc/reference/en/language/variables/utilities/progmem/) (using an `U8X8_PROGMEM` alias from U8g2 library) and define two macro aliases for width and height of the image:
+Define custom `GEMSprite` object:
 
 ```cpp
-#define splash_width  12
-#define splash_height 12
-static const unsigned char splash_bits [] U8X8_PROGMEM = {
+#define logo_width  12
+#define logo_height 12
+static const unsigned char logo_bits [] U8X8_PROGMEM = {
   0xc0,0xf7,0x60,0xfe,0x30,0xfe,0x18,0xff,0x8c,0xff,0xc6,0xff,
   0xe3,0xff,0xf1,0xff,0x19,0xff,0x7f,0xfc,0xff,0xfd,0xfe,0xf7
 };
+
+const GEMSprite logo = {logo_width, logo_height, logo_bits};
 ```
 
 Then run the following command before `menu.init()`:
 
 ```cpp
-menu.setSplash(splash_width, splash_height, splash_bits);
+menu.setSplash(logo);
+```
+
+Alternatively, without using `GEMSprite`:
+
+```cpp
+menu.setSplash(logo_width, logo_height, logo_bits);
 ```
 
 This will result in custom sprite drawn in the center of the screen during initialization. Version number in the case of using custom sprite will be prepended with library name:
@@ -159,29 +175,35 @@ menu.hideVersion();
 
 ![](/Spirik/GEM/wiki/images/gem-splash-07-1400.jpg)
 
+> _Related examples_: [[Example 06: Todo List|Example-06:-Todo-List]], [test_98_gem-u8g2_sh1106_custom-sprites.ino](https://gist.github.com/Spirik/1bab5ef9eeb1ffad3e1594e44936464c) + [sprites-u8g2-custom.h](https://gist.github.com/Spirik/64b416ace162f81e2c399fcf780a8d95) ([Wokwi](https://wokwi.com/projects/464259857527523329))
+
 ## Custom splash (Adafruit GFX version)
 
-For some controllers used with Adafruit GFX (for instance, not equipped with image buffer), it is possible to display custom image instead of GEM logo. The following is the format of the bitmap as described in Adafruit GFX library documentation:
+For some controllers used with Adafruit GFX (for instance, not equipped with image buffer), it is possible to display custom image instead of GEM logo. Refer to [[GEMSprite|Custom-icons#gemsprite]] section of Custom icons page for detailed description of supported format.
 
-> A contiguous block of bits, where each `1` bit sets the corresponding pixel to 'color', while each `0` bit is skipped.
-
-Bitmap must be presented as a byte array and located in program memory using the PROGMEM directive, width and height of the bitmap must be supplied as a first and second argument to the function respectively. Should be called before `GEM_adafruit_gfx::init()`. See [Bitmaps](https://learn.adafruit.com/adafruit-gfx-graphics-library/graphics-primitives#bitmaps-2002806-39) section of Adafruit GFX documentation for more details and [image2cpp](http://javl.github.io/image2cpp/) webtool for online bitmap conversion.
-
-To define a custom bitmap image, create an array of bytes stored in [flash (program) memory](https://www.arduino.cc/reference/en/language/variables/utilities/progmem/) and define two macro aliases for width and height of the image:
+Define custom `GEMSprite` object:
 
 ```cpp
-#define splash_width  12
-#define splash_height 12
-static const unsigned char splash_bits [] PROGMEM = {
+#define logo_width  12
+#define logo_height 12
+static const uint8_t logo_bits [] PROGMEM = {
   0x03, 0xe0, 0x06, 0x70, 0x0c, 0x70, 0x18, 0xf0, 0x31, 0xf0, 0x63, 0xf0, 0xc7, 0xf0, 0x8f, 0xf0, 
 	0x98, 0xf0, 0xfe, 0x30, 0xff, 0xb0, 0x7f, 0xe0
 };
+
+const GEMSprite logo = {logo_width, logo_height, logo_bits};
 ```
 
 Then run the following command before `menu.init()`:
 
 ```cpp
-menu.setSplash(splash_width, splash_height, splash_bits);
+menu.setSplash(logo);
+```
+
+Alternatively, without using `GEMSprite`:
+
+```cpp
+menu.setSplash(logo_width, logo_height, logo_bits);
 ```
 
 This will result in custom sprite drawn in the center of the screen during initialization. Version number in the case of using custom sprite will be prepended with library name:
@@ -195,3 +217,5 @@ menu.hideVersion();
 ```
 
 ![](/Spirik/GEM/wiki/images/gem-agfx-splash-07-1400.jpg)
+
+> _Related examples_: [[Example 06: Todo List|Example-06:-Todo-List]]

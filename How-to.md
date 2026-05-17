@@ -42,6 +42,7 @@ The following is a small reference on how to do common tasks when creating a men
 * [Create submenu](#create-submenu)
 * [Chain operations](#chain-operations)
 * [Add `drawMenu()` callback](#add-drawmenu-callback)
+* [Add `drawSprite()` callback](#add-drawsprite-callback)
 * [Detect key presses with `KeyDetector`](#detect-key-presses-with-keydetector)
 * [Detect key presses with `U8g2`](#detect-key-presses-with-u8g2)
 * [Control menu from your sketch](#control-menu-from-your-sketch)
@@ -1324,9 +1325,95 @@ void drawStatus() {
 
 This example can be enhanced by calling `drawStatus()` not only as a callback of `drawMenu()` method, but also by timer (so that battery icon updated more frequently) if necessary.
 
-Note that for different versions of GEM this callback may be called different number of times: e.g. U8g2 version of GEM calls `drawMenu()` method more often than other versions do, especially when buffer modes `_1` or `_2` of U8g2 is enabled. Alternatively, Adafruit GFX and AltSerialGraphicLCD versions of GEM make use of partial updates of the screen, hence call to `drawMenu()` is less common. Keep that in mind when specifying callback function, and consider using U8g2 version of GEM with full buffer `_F` mode.
+Note that for different versions of GEM this callback may be called different number of times: e.g. U8g2 version of GEM calls `drawMenu()` method more often than other versions do, especially when buffer modes `_1` or `_2` of U8g2 is enabled. Additionaly, Adafruit GFX and AltSerialGraphicLCD versions of GEM make use of partial updates of the screen, hence call to `drawMenu()` is less common. Keep that in mind when specifying callback function, and consider using U8g2 version of GEM with full buffer `_F` mode.
 
 > _Related examples_: [test_62_gem-drawMenuCallback_u8g2_sh1106_encoder.ino](https://gist.github.com/Spirik/4e5c51dad9c801b2b5cc7682cb154f60) ([Wokwi](https://wokwi.com/projects/388726827759695873))
+
+## Add `drawSprite()` callback
+
+It is possible to specify function that will be called at the _start_ of `drawSprite()` call of `GEM`, `GEM_u8g2` or `GEM_adafruit_gfx`. Potentially can be used to skip drawing of a certain icon (if `false` is returned from the callback function) and/or draw a custom icon for a specific menu item in place of a default one (however note, that size and offsets reserved on the screen for the icon will remain the same as for original icon).
+
+Callback function should expect the following arguments to be passed to it when it is executed:  
+* `x`, `y` - coordinates the sprite is expected to be drawn at;  
+* `spritedId` - alias of the icon being drawn (refer to [[Custom icons|Custom-icons]] page of wiki for the list of available aliases);  
+* Fourth argument can be the following depending on graphics library being used:
+  * `mode` - **AltSerialGraphicLCD version**: drawing mode passed internally to the AltSerialGraphicLCD `drawSprite()` method: when set to `GLCD_MODE_NORMAL` the sprite is drawn on the screenn as-is, when set to `GLCD_MODE_REVERSE` the sprite is inverted first;  
+  * `color` - **Adafruit GFX version**: color of the sprite being drawn (refer to Adafruit documentation for detailed description of a format);  
+  * omitted - **U8g2 version** (the `menuItem` argument follows instead);
+* `menuItem` - pointer to `GEMItem` object for which sprite is being drawn.
+
+To customize icon of a specific menu item, first define sprites that you would like to draw. Use draw routines and sprite format of your selected graphics library (AltSerialGraphicLCD, U8g2 or Adafruit GFX). U8g2 used in the example below.
+
+```cpp
+#define arrowBtn_play_width 6
+#define arrowBtn_play_height 8
+static const unsigned char arrowBtn_play_bits [] U8X8_PROGMEM = {
+  0x00, 0x00, 0x02, 0x06, 0x0E, 0x06, 0x02, 0x00
+};
+
+GEMSprite arrowBtn_play = {arrowBtn_play_width, arrowBtn_play_height, arrowBtn_play_bits};
+
+#define arrowBtn_pause_width 6
+#define arrowBtn_pause_height 8
+static const unsigned char arrowBtn_pause_bits [] U8X8_PROGMEM = {
+  0x00, 0x00, 0x1B, 0x1B, 0x1B, 0x1B, 0x1B, 0x00
+};
+
+GEMSprite arrowBtn_pause = {arrowBtn_pause_width, arrowBtn_pause_height, arrowBtn_pause_bits};
+```
+
+We will swap default button icon with these sprites (based on some additional conditional flag). We can identify button we want to customize by getting its title value with `getTitle()` method. Or alternatively it is possible to specify a unique ID for that button and populate `GEMCallbackData` with it.
+
+```cpp
+// Custom flag that determines which icon to draw
+bool isPlaying = false;
+
+// Define a custom ID that will help to identify specific button
+// (normally it would be an int or a byte but we are using string here for demonstration purposes)
+#define PLAY_BUTTON_ID "play_button"
+
+...
+
+// Create menu button that will trigger togglePlay() function.
+// We should forward-declare it in order to pass to GEMItem constructor
+void togglePlay(); // Forward declaration
+// Set a custom ID associated with a button to help to identify it later in callbacks
+GEMItem menuItemButton("Play", togglePlay, PLAY_BUTTON_ID);
+```
+
+Later in the sketch during menu setup set callback by calling `setDrawSpriteCallback()` method of your menu object:
+
+```cpp
+menu.setDrawSpriteCallback(drawCustomIcon);
+```
+
+And define its function:
+
+```cpp
+bool drawCustomIcon(u8g2_uint_t x, u8g2_uint_t y, byte spriteId, GEMItem* menuItem) {
+  // Validity check: we only want to override an icon of a specific button...
+  if (spriteId == GEM_ICON_ARROW_BTN && menuItem != nullptr) {
+    const char* buttonId = menuItem->getCallbackData().valChar;
+    // ...and that button has a an ID attached to it as a part of GEMCallbackData object
+    if (buttonId == PLAY_BUTTON_ID) {
+      // Draw different versions of icon based on isPlaying flag
+      if (isPlaying) {
+        u8g2.drawXBMP(x-1, y, arrowBtn_pause.width, arrowBtn_pause.height, arrowBtn_pause.image);
+      } else {
+        u8g2.drawXBMP(x-1, y, arrowBtn_play.width, arrowBtn_play.height, arrowBtn_play.image);
+      }
+      // Return false to skip drawing default icon
+      return false;
+    }
+  }
+  // Return true to draw default icon
+  return true;
+}
+```
+
+Note that for different versions of GEM this callback may be called different number of times: e.g. U8g2 version of GEM calls `drawSprite()` method more often than other versions do, especially when buffer modes `_1` or `_2` of U8g2 is enabled. Keep that in mind when specifying callback function, and consider using U8g2 version of GEM with full buffer `_F` mode.
+
+> _Related examples_: [test_98_gem-u8g2_sh1106_custom-sprites.ino](https://gist.github.com/Spirik/1bab5ef9eeb1ffad3e1594e44936464c) + [sprites-u8g2-custom.h](https://gist.github.com/Spirik/64b416ace162f81e2c399fcf780a8d95) ([Wokwi](https://wokwi.com/projects/464259857527523329))
 
 ## Detect key presses with `KeyDetector`
 
@@ -1604,3 +1691,6 @@ Using preview callbacks (available since GEM ver. 1.7.0) to light up some LEDs. 
 
 * **[test_92_gem-agfx_sh1106_previewCallback_leds.ino](https://gist.github.com/Spirik/45605870b28c5b0bcacdf9b82f8cc536)**  
 Adafruit GFX version of the privious example.
+
+* **[test_98_gem-u8g2_sh1106_custom-sprites.ino](https://gist.github.com/Spirik/1bab5ef9eeb1ffad3e1594e44936464c) + [sprites-u8g2-custom.h](https://gist.github.com/Spirik/64b416ace162f81e2c399fcf780a8d95)**  
+Using set of custom icons and user-defined callback to override icon of a specific button (available since GEM ver. 1.8.0). "GEM - Custom Icons" version of this example (using U8g2 version of GEM) available on [Wokwi](https://wokwi.com/projects/464259857527523329).

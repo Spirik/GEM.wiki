@@ -4,6 +4,7 @@
 * [[How to|How-to]]
 ## Customization
 * [[Menu appearance|Menu-appearance]]
+* [[Custom icons|Custom-icons]]
 * [[Splash screen|Splash-screen]]
 ## Examples
 * Test bench (push-buttons):
