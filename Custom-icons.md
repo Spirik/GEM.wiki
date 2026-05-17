@@ -10,7 +10,7 @@ Array of custom sprites always should have exactly 7 icons (or 6 in case of AltS
 * 3: `GEM_ICON_CHECKBOX_UNCHECKED`
 * 4: `GEM_ICON_CHECKBOX_CHECKED`
 * 5: `GEM_ICON_SELECT_ARROWS`
-* 6: `GEM_ICON_SPINNER_ARROWS` (except for AltSerialGraphicLCD version of GEM: it always uses the same icon for spinners as selects)
+* 6: `GEM_ICON_SPINNER_ARROWS` (except for AltSerialGraphicLCD version of GEM: it always uses the same icon for spinners as for selects)
 
 See Constants section of the [GEM class](https://github.com/Spirik/GEM#gem-gem_u8g2-gem_adafruit_gfx) documentation for more details.
 
@@ -42,7 +42,7 @@ GEMSprite customSprite = {width, height, image}
 
 Format of data `image` points to is determined by graphics library used to draw menu.
 
-### AltSerialGraphicLCD library (`GEM`)
+## AltSerialGraphicLCD library (`GEM`)
 
 The following is the format of the sprite as described in AltSerialGraphicLCD library documentation:
 
@@ -65,7 +65,7 @@ static const uint8_t arrowRight_bits [] PROGMEM = {
 const GEMSprite arrowRight = {arrowRight_width, arrowRight_height, arrowRight_bits};
 ```
 
-### U8g2 library (`GEM_u8g2`)
+## U8g2 library (`GEM_u8g2`)
 
 The image should be presented in [XBM](https://en.wikipedia.org/wiki/X_BitMap) format.
 
@@ -85,7 +85,7 @@ static const unsigned char arrowRight_bits [] U8X8_PROGMEM = {
 const GEMSprite arrowRight = {arrowRight_width, arrowRight_height, arrowRight_bits};
 ```
 
-### Adafruit GFX library (`GEM_adafruit_gfx`)
+## Adafruit GFX library (`GEM_adafruit_gfx`)
 
 The following is the format of the bitmap as described in Adafruit GFX library documentation:
 
