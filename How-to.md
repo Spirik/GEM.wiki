@@ -1694,3 +1694,6 @@ Adafruit GFX version of the privious example.
 
 * **[test_98_gem-u8g2_sh1106_custom-sprites.ino](https://gist.github.com/Spirik/1bab5ef9eeb1ffad3e1594e44936464c) + [sprites-u8g2-custom.h](https://gist.github.com/Spirik/64b416ace162f81e2c399fcf780a8d95)**  
 Using set of custom icons and user-defined callback to override icon of a specific button (available since GEM ver. 1.8.0). "GEM - Custom Icons" version of this example (using U8g2 version of GEM) available on [Wokwi](https://wokwi.com/projects/464259857527523329).
+
+* **[test_99_gem-agfx_sh1106_custom-sprites.ino](https://gist.github.com/Spirik/05d7b9b5f1dd32cf499f7f44106710de) + [sprites-adafruit-gfx-custom.h](https://gist.github.com/Spirik/2cc7e53903497bb1379d4ba7f9eff5d3)**  
+Adafruit GFX version of the privious example.
