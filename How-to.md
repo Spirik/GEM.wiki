@@ -24,10 +24,12 @@ The following is a small reference on how to do common tasks when creating a men
 * [Create `float` option select](#create-float-option-select)
 * [Create `double` option select](#create-double-option-select)
 * [Create `char[n]` option select](#create-charn-option-select)
+* [Change options list of a select](#change-option-list-of-a-select)
 * [Create `byte` value spinner](#create-byte-value-spinner)
 * [Create `int` value spinner](#create-int-value-spinner)
 * [Create `float` value spinner](#create-float-value-spinner)
 * [Create `double` value spinner](#create-double-value-spinner)
+* [Add `produceOptionNameByIndexCallback()` callback](#add-produceoptionnamebyindexcallback-callback)
 * [Add menu item callback (basic)](#add-menu-item-callback-basic)
 * [Add menu item callback (with callback arguments)](#add-menu-item-callback-with-callback-arguments)
 * [Add menu item preview callback](#add-menu-item-preview-callback)
@@ -656,6 +658,35 @@ Add menu item to existing menu page (generally in `setup()` function of the sket
 menuPageMain.addMenuItem(menuItemName);
 ```
 
+## Change options list of a select
+
+It is possible to change option list of a select after it was created using `GEMSelect::setOptions()` method. It can be useful when creating different sets of options for different languages, e.g.:
+
+```cpp
+// Variable that stores index of a selected language
+byte lang = 0;
+
+// Create variable that will be editable through option select and create associated option select
+byte thing = 0;
+SelectOptionByte selectThingOptions[][3] = {
+  {{"Apple", 0}, {"Bear", 1}, {"Cat", 2}},      // English
+  {{"Pomme", 0}, {"Ourse", 1}, {"Chatte", 2}},  // French
+  {{"Яблоко", 0}, {"Медведь", 1}, {"Кот", 2}}   // Russian
+};
+GEMSelect selectThing(sizeof(selectThingOptions[lang])/sizeof(SelectOptionByte), selectThingOptions[lang]);
+
+...
+
+// Change language to French and update options list accordingly
+lang = 1;
+selectThing.setOptions(selectThingOptions[lang]);
+
+```
+
+Make sure that size and type of substitution options array is compatible with initial one.
+
+> _Related examples_: [test_105_gem-u8g2_sh1106_language.ino](https://gist.github.com/Spirik/5dc51d179a0eb98cb53db19fbc0e3e10)
+
 ## Create `byte` value spinner
 
 Define `byte` variable:
@@ -843,6 +874,117 @@ That will result in `-1.05` being displayed as a value of the menu item (and tha
 > See [Floating-point variables](https://github.com/Spirik/GEM#floating-point-variables) section of Readme for more details on `float` and `double` variables support.
 
 > _Related examples_: [test_73_gem-u8g2_sh1106_encoder_spinner-example.ino](https://gist.github.com/Spirik/7d028fe10894da584262cb91729f7072) (GEM - Spinners! on [Wokwi](https://wokwi.com/projects/410889496248755201))
+
+## Add `produceOptionNameByIndexCallback()` callback
+
+It is possible to define a callback function that will be called before option name of a select (or option value of a spinner) is printed on the screen. Potentially can be used to override option name being printed (by returning new option name as `char*` string from a callback), e.g. to form it dynamically based on index of an option. If `void` is returned from the callback function, default option name is printed.  Callback function should expect the following arguments to be passed to it when it is executed:  
+    * `pSelect` - pointer to `GEMselect` object this callback is attached to;  
+    * `index` - index of an option that is about to be printed on screen;  
+    * `menuItem` - pointer to corresponding `GEMItem` object.
+
+### GEMSelect
+
+Create your select as usual:
+
+```cpp
+byte toggleFlag = 0;
+SelectOptionByte mySelectOptions[] = {{"On", 1}, {"Off", 0}};
+GEMSelect mySelect(sizeof(mySelectOptions)/sizeof(SelectOptionByte), mySelectOptions);
+```
+
+Later in the sketch (e.g. during menu setup) set callback by calling `setProduceOptionNameByIndexCallback()` method of your select object:
+
+```cpp
+mySelect.setProduceOptionNameByIndexCallback(produceMySelectOptionNameByIndex);
+```
+
+Or attach callback directly in a constructor when creating select:
+
+```cpp
+const char* produceMySelectOptionNameByIndex(GEMSelect*, int, GEMItem*);  // Forward declaration
+GEMSelect mySelect(sizeof(mySelectOptions)/sizeof(SelectOptionByte), mySelectOptions, false, produceMySelectOptionNameByIndex);
+```
+
+And define its function:
+
+```cpp
+const char* produceMySelectOptionNameByIndex(GEMSelect* pSelect, int index, GEMItem* menuItem) {
+  const GEMItem* currentMenuItem = menu.getCurrentMenuPage()->getCurrentMenuItem();
+  if (menuItem == currentMenuItem && menu.isEditMode()) {
+    Serial.print(F("Index: "));
+    Serial.print(index);
+    Serial.print(F(" | Default value: "));
+    Serial.print(pSelect->getOptionNameByIndex(index));
+    Serial.print(F(" | Options type: "));
+    Serial.print(pSelect->getType());
+    Serial.print(F(" | Options count: "));
+    Serial.print(pSelect->getLength());
+    Serial.print(F(" | Avail. value length: "));
+    Serial.println(menu.getMenuItemValueLength());
+  }
+  // Return new (overriden) value...
+  const char* alternativeOptions[] = {"Foo", "Bar"};
+  return alternativeOptions[index];
+  // ...or return nullptr to print default value
+  // return nullptr;
+}
+```
+
+### GEMSpinner
+
+Create your spinner as usual:
+
+```cpp
+int interval = 100;
+GEMSpinnerBoundariesInt spinnerIntervalBoundaries = { .step = 50, .min = 50, .max = 150 };
+GEMSpinner spinnerInterval(spinnerIntervalBoundaries, GEM_LOOP);
+```
+
+Later in the sketch (e.g. during menu setup) set callback by calling `setProduceOptionNameByIndexCallback()` method of your spinner object:
+
+```cpp
+spinnerInterval.setProduceOptionNameByIndexCallback(produceSpinnerIntervalOptionNameByIndex);
+```
+
+Or attach callback directly in a constructor when creating spinner:
+
+```cpp
+const char* produceSpinnerIntervalOptionNameByIndex(GEMSelect*, int, GEMItem*);
+GEMSpinner spinnerInterval(spinnerIntervalBoundaries, GEM_LOOP, produceSpinnerIntervalOptionNameByIndex);
+```
+
+And define its function:
+
+```cpp
+const char* produceSpinnerIntervalOptionNameByIndex(GEMSpinner* pSpinner, int index, GEMItem* menuItem) {
+  const GEMItem* currentMenuItem = menu.getCurrentMenuPage()->getCurrentMenuItem();
+  if (menuItem == currentMenuItem && menu.isEditMode()) {
+    Serial.print(F("Index: "));
+    Serial.print(index);
+    
+    Serial.print(F(" | Default value: "));
+    
+    // void* pLinkedVariable = currentMenuItem->getLinkedVariablePointer();
+    // GEMSpinnerValue valueTmp = pSpinner->getOptionNameByIndex(pLinkedVariable, index);
+    // - or -
+    GEMSpinnerValue valueTmp = pSpinner->getOptionNameByIndex(&interval, index);
+    
+    Serial.print(valueTmp.valInt);
+    
+    Serial.print(F(" | Options type: "));
+    Serial.print(pSpinner->getType());
+    Serial.print(F(" | Options count: "));
+    Serial.print(pSpinner->getLength());
+    Serial.print(F(" | Avail. value length: "));
+    Serial.println(menu.getMenuItemValueLength());
+  }
+  // Return new (overriden) value...
+  const char* alternativeOptions[] = {"Foo", "Bar", "Tar"};
+  return alternativeOptions[index];
+  // ...or return nullptr to print default value
+  // return nullptr;
+}
+```
 
 ## Add menu item callback (basic)
 
@@ -1697,3 +1839,6 @@ Using set of custom icons and user-defined callback to override icon of a specif
 
 * **[test_99_gem-agfx_sh1106_custom-sprites.ino](https://gist.github.com/Spirik/05d7b9b5f1dd32cf499f7f44106710de) + [sprites-adafruit-gfx-custom.h](https://gist.github.com/Spirik/2cc7e53903497bb1379d4ba7f9eff5d3)**  
 Adafruit GFX version of the privious example.
+
+* **[test_105_gem-u8g2_sh1106_language.ino](https://gist.github.com/Spirik/5dc51d179a0eb98cb53db19fbc0e3e10)**  
+Example of UI localization using `GEMSelect::setOptions()` method (available since GEM ver. 1.8.1).
