@@ -24,7 +24,7 @@ The following is a small reference on how to do common tasks when creating a men
 * [Create `float` option select](#create-float-option-select)
 * [Create `double` option select](#create-double-option-select)
 * [Create `char[n]` option select](#create-charn-option-select)
-* [Change options list of a select](#change-option-list-of-a-select)
+* [Change options list of a select](#change-options-list-of-a-select)
 * [Create `byte` value spinner](#create-byte-value-spinner)
 * [Create `int` value spinner](#create-int-value-spinner)
 * [Create `float` value spinner](#create-float-value-spinner)
