@@ -685,7 +685,7 @@ selectThing.setOptions(selectThingOptions[lang]);
 
 Make sure that size and type of substitution options array is compatible with initial one.
 
-> _Related examples_: [test_105_gem-u8g2_sh1106_language.ino](https://gist.github.com/Spirik/5dc51d179a0eb98cb53db19fbc0e3e10)
+> _Related examples_: [test_105_gem-u8g2_sh1106_language.ino](https://gist.github.com/Spirik/5dc51d179a0eb98cb53db19fbc0e3e10) (GEM - Localization on [Wokwi](https://wokwi.com/projects/474307667307242497))
 
 ## Create `byte` value spinner
 
@@ -1841,4 +1841,4 @@ Using set of custom icons and user-defined callback to override icon of a specif
 Adafruit GFX version of the privious example.
 
 * **[test_105_gem-u8g2_sh1106_language.ino](https://gist.github.com/Spirik/5dc51d179a0eb98cb53db19fbc0e3e10)**  
-Example of UI localization using `GEMSelect::setOptions()` method (available since GEM ver. 1.8.1).
+Example of UI localization using `GEMSelect::setOptions()` method (available since GEM ver. 1.8.1). Slightly modified "GEM - Localization" version of this example (using U8g2 version of GEM) available on [Wokwi](https://wokwi.com/projects/474307667307242497).
