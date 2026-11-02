@@ -20,6 +20,8 @@
   * [[Adafruit GFX|Test-bench-with-rotary-encoder-for-Adafruit-GFX-version]]
 * [[Example 05: Encoder|Example-05:-Encoder]]
 * [[Example 06: Todo List|Example-06:-Todo-List]]
+## Projects
+* [[no_DICE|no_DICE]]
 ## Optional shields
 * [[Shields|Shields]]
   * [[Keys shield|Keys-shield]]

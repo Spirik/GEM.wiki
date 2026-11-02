@@ -31,6 +31,10 @@ This wiki extends the information provided in [Readme](https://github.com/Spirik
 * [[Example 05: Encoder|Example-05:-Encoder]] (control menu with rotary encoder)
 * [[Example 06: Todo List|Example-06:-Todo-List]] (dynamic menu items management, individual appearance of menu pages, items traversing, custom splash)
 
+## Projects
+
+* [[no_DICE|no_DICE]] (Arduino-based dice throwing and coin flipping simulator with 3D-printed enclosure)
+
 ## Optional shields
 
 * [[Shields|Shields]]
