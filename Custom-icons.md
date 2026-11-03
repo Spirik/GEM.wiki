@@ -227,4 +227,4 @@ void setupMenu() {
 
 Using `GEMAppearance` potentially allows for different icon sets to be used on different menu pages.
 
-> _Related examples_: [test_98_gem-u8g2_sh1106_custom-sprites.ino](https://gist.github.com/Spirik/1bab5ef9eeb1ffad3e1594e44936464c) + [sprites-u8g2-custom.h](https://gist.github.com/Spirik/64b416ace162f81e2c399fcf780a8d95) ([Wokwi](https://wokwi.com/projects/464259857527523329))
+> _Related examples_: [test_98_gem-u8g2_sh1106_custom-sprites.ino](https://gist.github.com/Spirik/1bab5ef9eeb1ffad3e1594e44936464c) + [sprites-u8g2-custom.h](https://gist.github.com/Spirik/64b416ace162f81e2c399fcf780a8d95) ([Wokwi](https://wokwi.com/projects/464259857527523329)); [test_99_gem-agfx_sh1106_custom-sprites.ino](https://gist.github.com/Spirik/05d7b9b5f1dd32cf499f7f44106710de) + [sprites-adafruit-gfx-custom.h](https://gist.github.com/Spirik/2cc7e53903497bb1379d4ba7f9eff5d3)
